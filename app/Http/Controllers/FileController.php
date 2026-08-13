@@ -47,7 +47,7 @@ class FileController extends Controller
                 'file.required' => __('validation.required', ['attribute' => 'arquivo']),
                 'file.mimes' => __('validation.mimes', ['attribute' => 'arquivo', 'values' => 'PDF, DOC, DOCX, JPG, PNG, MP4']),
                 'file.max' => __('validation.max.file', ['attribute' => 'arquivo', 'max' => '20480']),
-                'upload_type.in' => __('validation.in', ['attribute' => 'tipo de upload']),
+                'upload_type.in' => 'The selected upload type is invalid.',
             ]
         );
 
@@ -57,7 +57,7 @@ class FileController extends Controller
         try {
             // 2. Determinar el directorio y el nuevo nombre del archivo
             $directory = $validated['upload_type'] ?? 'uploads';
-            $newFileName = $this->generateNextFilename($directory, $file->getClientOriginalExtension());
+            $newFileName = $this->getNextFilename($directory, $file->getClientOriginalExtension());
 
             // Guardar el archivo con el nuevo nombre
             $path = $file->storeAs($directory, $newFileName, 'public');
@@ -86,7 +86,7 @@ class FileController extends Controller
             }
 
             // Log del error y mensaje al usuario
-            \Log::error('Fallo en la subida de archivo: ' . $e->getMessage());
+            \Log::error('File upload failed: ' . $e->getMessage());
             return back()->withInput()->with('error', __('Something went wrong.'));
         }
     }
@@ -98,7 +98,7 @@ class FileController extends Controller
      * @param string $extension
      * @return string
      */
-    private function generateNextFilename(string $directory, string $extension): string
+    private function getNextFilename(string $directory, string $extension): string
     {
         $numbers = collect(Storage::disk('public')->files($directory))
             ->map(fn (string $path) => (int) pathinfo($path, PATHINFO_FILENAME))
