@@ -1,8 +1,7 @@
 <x-app-layout>
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-8">
             <!-- Tarjeta de Bienvenida -->
-            <div class="bg-white rounded-3xl shadow-md overflow-hidden">
+        <div class="bg-white rounded-3xl shadow-md overflow-hidden">
                 <div class="p-10">
                     <div class="flex flex-col justify-between">
                         <div>
@@ -44,75 +43,75 @@
             </div>
 
             <!-- Grid de Tarjetas de Navegación -->
-            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @php
-                    $cardBaseClasses = 'block p-6 rounded-3xl from-ibrsp-dark to-ibrsp-slate bg-gradient-cards text-white min-h-[160px] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between';
-                    $iconWrapperClasses = 'w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4';
-                @endphp
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 w-full">
 
                 <!-- Pedidos de Oração -->
-                <a href="#" class="{{ $cardBaseClasses }}">
-                    <div>
-                        <div class="{{ $iconWrapperClasses }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold">Pedidos de Oração</h2>
-                        <p class="font-sans text-sm text-gray-300 mt-1">Compartilhe e interceda</p>
+            <a href="#" class="flex flex-col min-h-[200px] md:min-h-[250px] p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-[#1c2c3b] to-[#4a5e6f] shadow-lg active:scale-[0.98] md:hover:-translate-y-1.5 transition-all duration-300 border border-white/5 relative overflow-hidden group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-auto border border-white/10">
+                        <svg class="w-8 h-8 text-white stroke-2 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                <div class="mt-auto">
+                    <h3 class="text-xl md:text-[1.35rem] font-serif font-semibold text-white mb-1 md:mb-2 tracking-wide">Pedidos de Oração</h3>
+                    <p class="text-sm md:text-[0.95rem] text-gray-300 font-sans leading-relaxed">Compartilhe seu pedido e interceda pelos irmãos.</p>
                     </div>
                 </a>
 
                 <!-- Materiais Oficiais -->
-                <a href="{{ route('files.index') }}" class="{{ $cardBaseClasses }}">
-                    <div>
-                        <div class="{{ $iconWrapperClasses }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold">Materiais Oficiais</h2>
-                        <p class="font-sans text-sm text-gray-300 mt-1">Acesse arquivos e estudos</p>
+            <a href="{{ route('files.index') }}" class="flex flex-col min-h-[200px] md:min-h-[250px] p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-[#1c2c3b] to-[#4a5e6f] shadow-lg active:scale-[0.98] md:hover:-translate-y-1.5 transition-all duration-300 border border-white/5 relative overflow-hidden group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-auto border border-white/10">
+                        <svg class="w-8 h-8 text-white stroke-2 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+                        </svg>
+                    </div>
+                    <div class="mt-auto">
+                        <h3 class="text-xl md:text-[1.35rem] font-serif font-semibold text-white mb-1 md:mb-2 tracking-wide">Materiais Oficiais</h3>
+                        <p class="text-sm md:text-[0.95rem] text-gray-300 font-sans leading-relaxed">Acesse arquivos e estudos</p>
                     </div>
                 </a>
 
                 <!-- Diretório de Membros -->
-                <a href="#" class="{{ $cardBaseClasses }}">
-                    <div>
-                        <div class="{{ $iconWrapperClasses }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h3"/><path d="M7 12h10"/><path d="M7 17h7"/></svg>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold">Diretório de Membros</h2>
-                        <p class="font-sans text-sm text-gray-300 mt-1">Encontre contatos</p>
+                <a href="{{ route('membros.index') }}" class="flex flex-col min-h-[200px] md:min-h-[250px] p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-ibrsp-dark to-ibrsp-slate shadow-lg hover:-translate-y-1 hover:shadow-2xl active:scale-[0.98] transition-all duration-300 border border-slate-700/60 relative overflow-hidden group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-auto border border-white/10">
+                        <svg class="w-10 h-10 text-white stroke-2 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-1a4 4 0 00-5-3.87M17 20H7m10 0v-1c0-.94-.33-1.8-.88-2.47M7 20H2v-1a4 4 0 015-3.87M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    </div>
+                    <div class="mt-auto">
+                        <h3 class="text-xl md:text-[1.35rem] font-serif font-semibold text-white mb-1 md:mb-2 tracking-wide">Diretório de Membros</h3>
+                        <p class="text-sm md:text-[0.95rem] text-gray-300 font-sans leading-relaxed">Encontre contatos</p>
                     </div>
                 </a>
 
                 <!-- Galeria de Fotos -->
-                <a href="#" class="{{ $cardBaseClasses }}">
-                    <div>
-                        <div class="{{ $iconWrapperClasses }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold">Galeria de Fotos</h2>
-                        <p class="font-sans text-sm text-gray-300 mt-1">Nossos momentos</p>
+                <a href="#" class="flex flex-col min-h-[200px] md:min-h-[250px] p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-[#1c2c3b] to-[#4a5e6f] shadow-lg active:scale-[0.98] md:hover:-translate-y-1.5 transition-all duration-300 border border-white/5 relative overflow-hidden group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-auto border border-white/10">
+                        <svg class="w-8 h-8 text-white stroke-2 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    </div>
+                    <div class="mt-auto">
+                        <h3 class="text-xl md:text-[1.35rem] font-serif font-semibold text-white mb-1 md:mb-2 tracking-wide">Galeria de Fotos</h3>
+                        <p class="text-sm md:text-[0.95rem] text-gray-300 font-sans leading-relaxed">Nossos momentos</p>
                     </div>
                 </a>
 
                 <!-- Mural da Comunidade -->
-                <a href="#" class="{{ $cardBaseClasses }}">
-                    <div>
-                        <div class="{{ $iconWrapperClasses }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold">Mural da Comunidade</h2>
-                        <p class="font-sans text-sm text-gray-300 mt-1">Avisos e interações</p>
+                <a href="#" class="flex flex-col min-h-[200px] md:min-h-[250px] p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-[#1c2c3b] to-[#4a5e6f] shadow-lg active:scale-[0.98] md:hover:-translate-y-1.5 transition-all duration-300 border border-white/5 relative overflow-hidden group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-auto border border-white/10">
+                        <svg class="w-8 h-8 text-white stroke-2 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                    </div>
+                    <div class="mt-auto">
+                        <h3 class="text-xl md:text-[1.35rem] font-serif font-semibold text-white mb-1 md:mb-2 tracking-wide">Mural da Comunidade</h3>
+                        <p class="text-sm md:text-[0.95rem] text-gray-300 font-sans leading-relaxed">Avisos e interações</p>
                     </div>
                 </a>
 
                 <!-- Meu Perfil -->
-                <a href="{{ route('profile.edit') }}" class="{{ $cardBaseClasses }}">
-                    <div>
-                        <div class="{{ $iconWrapperClasses }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold">Meu Perfil</h2>
-                        <p class="font-sans text-sm text-gray-300 mt-1">Edite suas informações</p>
+                <a href="{{ route('profile.edit') }}" class="flex flex-col min-h-[200px] md:min-h-[250px] p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-[#1c2c3b] to-[#4a5e6f] shadow-lg active:scale-[0.98] md:hover:-translate-y-1.5 transition-all duration-300 border border-white/5 relative overflow-hidden group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-auto border border-white/10">
+                        <svg class="w-8 h-8 text-white stroke-2 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="mt-auto">
+                        <h3 class="text-xl md:text-[1.35rem] font-serif font-semibold text-white mb-1 md:mb-2 tracking-wide">Meu Perfil</h3>
+                        <p class="text-sm md:text-[0.95rem] text-gray-300 font-sans leading-relaxed">Edite suas informações</p>
                     </div>
                 </a>
             </div>
@@ -131,16 +130,16 @@
                 </div>
 
                 <!-- Bento Grid de Anuncios -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 w-full mt-6 md:mt-8">
                     <!-- Columna Izquierda: Anuncio Destacado -->
                     <div class="md:col-span-2">
-                        <div class="bg-ibrsp-dark text-white rounded-3xl p-8 h-full flex flex-col justify-between relative overflow-hidden">
+                        <div class="relative overflow-hidden bg-gradient-to-br from-[#000B18] to-[#002845] rounded-[1.5rem] md:rounded-[2rem] p-6 sm:p-8 md:p-10 shadow-xl flex flex-col justify-between min-h-[280px] md:min-h-[340px] lg:col-span-2 group border border-[#003459]">
                             <!-- Watermark -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute -right-4 -top-4 w-48 h-48 text-white/5"><path d="M15 3h6v6"/><path d="M10 3.93A9 9 0 1 0 20.07 14"/><path d="M9 21H3v-6"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute -right-10 -top-10 md:-right-6 md:-top-6 w-40 h-40 md:w-56 md:h-56 text-white/5 transition-all duration-500 group-hover:scale-110"><path d="M15 3h6v6"/><path d="M10 3.93A9 9 0 1 0 20.07 14"/><path d="M9 21H3v-6"/></svg>
                             
                             <div>
                                 <span class="inline-block bg-white/10 text-white font-semibold text-xs px-3 py-1 rounded-full mb-4">Destaque</span>
-                                <h3 class="font-serif text-3xl font-bold mb-3">Nova série de estudos sobre o livro de Romanos</h3>
+                                <h2 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-white mb-3 md:mb-4 leading-tight tracking-wide">Nova série de estudos sobre o livro de Romanos</h2>
                                 <p class="font-sans text-gray-300 max-w-xl">
                                     A partir do próximo domingo, iniciaremos uma jornada profunda pelos ensinamentos do apóstolo Paulo na carta aos Romanos. Prepare seu coração!
                                 </p>

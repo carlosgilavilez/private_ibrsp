@@ -10,6 +10,13 @@ class Arquivo extends Model
     use HasFactory;
 
     /**
+     * The database table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'files';
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
@@ -22,4 +29,12 @@ class Arquivo extends Model
         'size',
         'mime_type',
     ];
+
+    /**
+     * Get the user that uploaded the file.
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

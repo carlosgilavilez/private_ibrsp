@@ -17,10 +17,10 @@
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-ibrsp-light">
-            <!-- Navbar -->
-            <nav class="bg-ibrsp-dark shadow-md">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex items-center justify-between h-20">
+            <!-- Header con gradiente extendido y glassmorphism -->
+            <header class="sticky top-0 z-50 w-full bg-gradient-to-r from-[#000B18]/95 via-[#00192D]/90 via-65% to-[#003459]/80 backdrop-blur-md border-b border-white/10 shadow-sm transition-all">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex items-center justify-between px-6 py-4">
                         <!-- Lado Izquierdo: Logo y Nombre -->
                         <div class="flex items-center">
                             <a href="{{ route('dashboard') }}" class="flex-shrink-0 flex items-center space-x-3">
@@ -45,6 +45,11 @@
                                 Início
                             </a>
 
+                            <a href="{{ route('membros.index') }}" class="hidden sm:flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-full text-sm font-medium transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-1a4 4 0 00-5-3.87M17 20H7m10 0v-1c0-.94-.33-1.8-.88-2.47M7 20H2v-1a4 4 0 015-3.87M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                Diretório
+                            </a>
+
                             <!-- Avatar del Usuario -->
                             <div class="h-10 w-10 bg-ibrsp-slate rounded-full flex items-center justify-center border-2 border-white/20">
                                 <span class="text-white font-semibold">
@@ -55,7 +60,7 @@
                         </div>
                     </div>
                 </div>
-            </nav>
+            </header>
 
             <!-- Page Heading -->
             @isset($header)
