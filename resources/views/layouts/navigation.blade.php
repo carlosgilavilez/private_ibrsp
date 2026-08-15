@@ -12,10 +12,14 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('membros.index')" :active="request()->routeIs('membros.index')">
-                        Diretório de Membros
+                    <x-nav-link :href="route('membros.index')" :active="request()->routeIs('membros.*')">
+                        Diretório
                     </x-nav-link>
-                    {{-- Aquí irán los futuros enlaces de navegación del menú principal --}}
+                    @role('Admin')
+                        <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                            Gestão de Usuários
+                        </x-nav-link>
+                    @endrole
                 </div>
             </div>
 
@@ -68,10 +72,14 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('membros.index')" :active="request()->routeIs('membros.index')">
-                Diretório de Membros
+            <x-responsive-nav-link :href="route('membros.index')" :active="request()->routeIs('membros.*')">
+                Diretório
             </x-responsive-nav-link>
-            {{-- Responsive Links --}}
+            @role('Admin')
+                <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                    Gestão de Usuários
+                </x-responsive-nav-link>
+            @endrole
         </div>
 
         <!-- Responsive Settings Options -->

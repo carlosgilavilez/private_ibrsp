@@ -50,12 +50,46 @@
                                 Diretório
                             </a>
 
-                            <!-- Avatar del Usuario -->
-                            <div class="h-10 w-10 bg-ibrsp-slate rounded-full flex items-center justify-center border-2 border-white/20">
-                                <span class="text-white font-semibold">
-                                    {{-- Obtiene las iniciales del usuario --}}
-                                    {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
-                                </span>
+                            @hasanyrole('Admin|Administrador')
+                                <a href="{{ route('users.index') }}" class="hidden sm:flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-full text-sm font-medium transition">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-1a6 6 0 00-5.176-5.97m-2.276-1.153A9.042 9.042 0 01M8 10c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4-4-1.79-4-4z" /></svg>
+                                    Gestão de Usuários
+                                </a>
+                            @endhasanyrole
+
+                            <!-- Contenedor Alpine.js para el Dropdown -->
+                            <div x-data="{ open: false }" class="relative ml-4">
+
+                                <!-- Botón del Avatar (Iniciales o Foto) -->
+                                <button @click="open = !open" class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-700 text-white font-bold border-2 border-transparent hover:border-blue-400 hover:bg-slate-600 transition-all duration-200 focus:outline-none">
+                                    {{ substr(Auth::user()->name, 0, 2) }}
+                                </button>
+
+                                <!-- Menú Desplegable -->
+                                <div x-show="open"
+                                     @click.away="open = false"
+                                     x-transition:enter="transition ease-out duration-200"
+                                     x-transition:enter-start="transform opacity-0 scale-95"
+                                     x-transition:enter-end="transform opacity-100 scale-100"
+                                     x-transition:leave="transition ease-in duration-75"
+                                     x-transition:leave-start="transform opacity-100 scale-100"
+                                     x-transition:leave-end="transform opacity-0 scale-95"
+                                     class="absolute right-0 mt-2 w-48 bg-slate-800 rounded-md shadow-lg py-1 border border-slate-700 ring-1 ring-black ring-opacity-5 z-50"
+                                     style="display: none;">
+
+                                    <!-- Editar Perfil -->
+                                    <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+                                        Editar Perfil
+                                    </a>
+
+                                    <!-- Cerrar Sesión -->
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+                                            Sair
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>

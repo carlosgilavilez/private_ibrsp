@@ -21,11 +21,22 @@ Route::middleware('auth')->group(function () {
     Route::get('/membros', [MembroController::class, 'index'])->name('membros.index');
 });
 
-// Rutas para la gestión de archivos
-Route::middleware(['auth', 'role:Administrador|Líder'])->group(function () {
+// Rutas para Líderes y Administradores (usando la clase completa del middleware para evitar errores)
+Route::middleware(['auth', \Spatie\Permission\Middleware\RoleMiddleware::class . ':Admin|Administrador|Líder'])->group(function () {
+    // Gestión de archivos
     Route::get('/files/upload', [FileController::class, 'create'])->name('files.create');
     Route::post('/files', [FileController::class, 'store'])->name('files.store');
-    // Aquí se añadirán más rutas para listar, editar, eliminar, etc.
+
+    // Gestión de miembros
+    Route::get('/membros/{membro}/edit', [MembroController::class, 'edit'])->name('membros.edit');
+    Route::put('/membros/{membro}', [MembroController::class, 'update'])->name('membros.update');
+});
+
+// Rutas para la gestión de usuarios (CRUD completo para Admins, usando la clase completa del middleware)
+Route::middleware(['auth', 'verified', \Spatie\Permission\Middleware\RoleMiddleware::class . ':Admin|Administrador'])->group(function () {
+    Route::resource('users', \App\Http\Controllers\UserController::class)->except([
+        'show' // El método show no es necesario por ahora
+    ]);
 });
 
 require __DIR__.'/auth.php';
