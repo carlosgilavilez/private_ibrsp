@@ -1,0 +1,21 @@
+# IBRSP · Área de membros
+
+Formulários é o módulo principal; Orações fica dentro dele. Preservar audiência dos pedidos e privacidade de respostas e anexos. Onde houver arquivos, oferecer pré-visualização autenticada dentro do sistema, usando visores locais.
+
+Carlos exige continuidade: terminar e verificar uma tarefa e seguir com as demais já autorizadas. Um bloqueio do Drive não bloqueia a implementação independente. Registrar a dependência concreta e o estado de cada tarefa. Respeitar interrupções obrigatórias das ferramentas e retomar pendentes no próximo turno. Preferir Codex; Chrome existente foi autorizado para a consulta do Drive da igreja. Contas abertas num navegador não comprovam login no outro.
+
+Este projeto pertence à Igreja Batista Reformada de São Paulo. A aplicação é Laravel 12/Blade e deve permanecer em português brasileiro. A web pública de referência é https://reformadasp.org/. Igreja Palma é somente uma referência: não compartilhar bases, documentos ou identidades entre as igrejas.
+
+Antes de continuar, ler `docs/ESTADO_PROJETO.md`. Consultar `docs/REQUISITOS_E_FONTES.md` para o alcance e `docs/OPERACAO.md` para instalação e testes. As quatro skills canônicas estão em `skills/ibrsp-*`; suas cópias pessoais são instaladas por `scripts/install-skills.ps1`.
+
+Preservar alterações locais e arquivos originais. Credenciais ficam em `.env` e nos arquivos privados de implantação. Nunca copiar valores de senhas para skills, documentação, commits ou relatórios. O repositório remoto foi encontrado público em 27/11/2026: não incluir diretórios de membros, fotos, bancos ou fontes particulares.
+
+Carlos corrigiu o alcance em 27/11/2026: o ambiente de revisão deve estar na URL temporária do Hostinger, com conteúdo real verificado nos grupos WhatsApp IBRSP, e usar o degradê de fundo da web pública. Localhost é ferramenta de desenvolvimento, não entrega. A página https://reformadasp.org/membros/ é o ponto proposto de integração com WordPress; validar login e cookies antes de publicar um iframe.
+
+Separar conteúdos reais dos exemplos. Antes de importar dados reais, preparar configuração sem `IBRSP_DEMO=true` e preservar a procedência em arquivo privado. Participantes de grupos não equivalem automaticamente a membros confirmados. Guardar arquivos privados em `storage/app/private` e servir por rotas autenticadas. Não criar registro público. Manter os papéis Admin, Líder e Membro e compatibilidade com nomes antigos até migrá-los de forma verificada.
+
+O diretório já foi fornecido por Carlos: CSV `Diretorio_Membros_IBRSP_Completo.csv`, Word `DIRETRIO.docx` e retratos em `storage/app/private/project-archive/sources`. São 98 fichas, inclusive e-mails compartilhados e uma pessoa sem e-mail. Não declarar que falta essa fonte nem manter o diretório vazio por uma restrição inferida. A tabela `members` guarda fichas independentemente das contas `users`; importar o diretório não cria credenciais. Inventariar arquivos privados com `rg --files --hidden --no-ignore` no caminho específico, pois o Git os ignora.
+
+Ao concluir trabalho significativo, atualizar estado, evidências de testes, pendências e decisões no documento canônico; sincronizar as skills quando suas instruções mudarem. Não declarar publicado, entregue por e-mail ou migrado sem verificar o resultado correspondente.
+
+Navegador: Carlos exige manter abertas apenas as URLs em trabalho. Fechar páginas de referência já usadas, prévias substituídas, duplicadas e sessões vencidas assim que deixarem de ser necessárias; manter somente a entrega e os fluxos ativos.

@@ -33,6 +33,7 @@ class ProfileController extends Controller
         }
 
         $request->user()->save();
+        \App\Models\Member::where('user_id', $request->user()->id)->update(['name' => $request->user()->name, 'email' => $request->user()->email]);
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -42,6 +43,7 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        abort_if($request->user()->isAdministrator() && \App\Models\User::administrators()->count() <= 1, 403, 'Mantenha ao menos um administrador ativo.');
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);

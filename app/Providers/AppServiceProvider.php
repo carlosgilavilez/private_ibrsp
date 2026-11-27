@@ -19,6 +19,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        if ($publicPath = config('ibrsp.public_path')) {
+            $this->app->usePublicPath(base_path($publicPath));
+        }
     }
 }

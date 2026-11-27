@@ -24,13 +24,18 @@ class RolesAndAdminSeeder extends Seeder
             ]);
         }
 
-        $user = User::updateOrCreate(
-            ['email' => 'a.carlosgil.a@gmail.com'],
-            [
-                'name' => 'Carlos Gil',
-                'password' => Hash::make('Ibrsp.2129'),
-            ],
-        );
+        $email = config('ibrsp.admin_email');
+        $password = config('ibrsp.admin_password');
+        if (! $email || ! $password) {
+            return;
+        }
+
+        // Executar novamente não redefine a senha de uma conta existente.
+        $user = User::firstOrCreate(['email' => $email], [
+            'name' => 'Administrador IBRSP',
+            'password' => $password,
+            'email_verified_at' => now(),
+        ]);
 
         $user->assignRole('Admin');
     }

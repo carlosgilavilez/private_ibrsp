@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Member;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -30,7 +31,7 @@ class UserController extends Controller
         $roles = Role::query()
             ->where('guard_name', 'web')
             ->whereIn('name', self::ASSIGNABLE_ROLES)
-            ->orderByRaw("FIELD(name, 'Admin', 'Líder', 'Membro')")
+            ->orderByRaw("CASE name WHEN 'Admin' THEN 0 WHEN 'Líder' THEN 1 ELSE 2 END")
             ->get();
 
         return view('users.create', compact('roles'));
@@ -52,6 +53,11 @@ class UserController extends Controller
         ]);
 
         $user->assignRole($validated['role']);
+        if (! in_array($user->email, config('ibrsp.directory_hidden_emails', []), true)) {
+            $matches = Member::whereNull('user_id')->where('name', $user->name)->where('email', $user->email)->get();
+            if ($matches->count() === 1) { $matches->first()->update(['user_id' => $user->id]); }
+            else { Member::create(['user_id' => $user->id, 'name' => $user->name, 'email' => $user->email]); }
+        }
 
         return redirect()->route('users.index')->with('status', 'Usuário criado com sucesso.');
     }
@@ -61,7 +67,7 @@ class UserController extends Controller
         $roles = Role::query()
             ->where('guard_name', 'web')
             ->whereIn('name', self::ASSIGNABLE_ROLES)
-            ->orderByRaw("FIELD(name, 'Admin', 'Líder', 'Membro')")
+            ->orderByRaw("CASE name WHEN 'Admin' THEN 0 WHEN 'Líder' THEN 1 ELSE 2 END")
             ->get();
 
         return view('users.edit', compact('user', 'roles'));
@@ -70,7 +76,7 @@ class UserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         // SUPER CRÍTICO: Proteger al superadministrador
-        if ($user->email === 'a.carlosgil.a@gmail.com' && $request->role !== 'Admin') {
+        if ($user->isAdministrator() && $request->role !== 'Admin' && User::administrators()->count() <= 1) {
             abort(403, 'Ação não permitida. Este é o Superadministrador do sistema.');
         }
 
@@ -93,6 +99,7 @@ class UserController extends Controller
         }
 
         $user->syncRoles($validated['role']);
+        Member::where('user_id', $user->id)->update(['name' => $user->name, 'email' => $user->email]);
 
         return redirect()->route('users.index')->with('status', 'Usuário atualizado com sucesso.');
     }
@@ -100,7 +107,7 @@ class UserController extends Controller
     public function destroy(User $user): RedirectResponse
     {
         // SUPER CRÍTICO: Proteger al superadministrador de ser eliminado
-        if ($user->email === 'a.carlosgil.a@gmail.com') {
+        if ($user->id === auth()->id() || ($user->isAdministrator() && User::administrators()->count() <= 1)) {
             abort(403, 'Ação não permitida. Este é o Superadministrador do sistema.');
         }
 

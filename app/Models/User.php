@@ -3,7 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
+// use Database\Factories\UserFactory; // Comentado por el usuario para desbloquear artisan
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -12,7 +13,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasRoles;
+    use HasFactory, Notifiable, HasRoles, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -27,6 +28,8 @@ class User extends Authenticatable
         'telefone',
         'aniversario',
         'endereco',
+        'profissao',
+        'filhos',
     ];
 
     /**
@@ -50,5 +53,26 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function isAdministrator(): bool
+    {
+        return $this->hasAnyRole(['Admin', 'Administrador']);
+    }
+
+    public function canManageContent(): bool
+    {
+        return $this->hasAnyRole(['Admin', 'Administrador', 'Líder', 'Lider']);
+    }
+
+    public function scopeDirectory($query)
+    {
+        return $query->whereNotIn('email', config('ibrsp.directory_hidden_emails', []))
+            ->whereHas('roles', fn ($q) => $q->whereIn('name', ['Membro', 'Miembro', 'Admin', 'Administrador', 'Líder', 'Lider']));
+    }
+
+    public function scopeAdministrators($query)
+    {
+        return $query->whereHas('roles', fn ($q) => $q->whereIn('name', ['Admin', 'Administrador']));
     }
 }

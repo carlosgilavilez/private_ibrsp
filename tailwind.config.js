@@ -12,10 +12,10 @@ export default {
     theme: {
         extend: {
             colors: {
-                'ibrsp-dark': '#00192D',
-                'ibrsp-slate': '#003459',
-                'ibrsp-light': '#F8FAFC',
-                'ibrsp-badge': '#E2E8F0',
+                'ibrsp-dark': '#293D2B',
+                'ibrsp-slate': '#43583D',
+                'ibrsp-light': '#F6F8F4',
+                'ibrsp-badge': '#DCE3D9',
             },
             fontFamily: {
                 sans: ['Inter', ...defaultTheme.fontFamily.sans],

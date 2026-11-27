@@ -1,37 +1,23 @@
 <x-app-layout>
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 md:py-12">
-        <a href="{{ route('files.index') }}" class="inline-flex items-center text-sm font-semibold text-ibrsp-slate hover:text-ibrsp-dark mb-6"><svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>Voltar aos materiais</a>
-        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sm:p-10">
-            <span class="inline-block bg-ibrsp-badge text-ibrsp-slate font-semibold text-xs px-3 py-1 rounded-full mb-4">Administração</span>
-            <h1 class="font-serif text-4xl font-bold text-ibrsp-dark">Novo material</h1>
-            <p class="mt-2 text-gray-500">Envie um arquivo para a área exclusiva de membros.</p>
-            <form method="POST" action="{{ route('files.store') }}" enctype="multipart/form-data" class="mt-8 space-y-6">
-                @csrf
-                <div>
-                    <x-input-label for="file" value="Arquivo" />
-                    <input id="file" name="file" type="file" required accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.mp4" class="mt-2 block w-full rounded-xl border-gray-300 text-sm text-gray-600 file:mr-4 file:rounded-lg file:border-0 file:bg-ibrsp-badge file:px-4 file:py-2 file:font-semibold file:text-ibrsp-slate hover:file:bg-[#dbe8b5] focus:border-ibrsp-slate focus:ring-ibrsp-slate" />
-                    <x-input-error :messages="$errors->get('file')" class="mt-2" />
-                    <p class="mt-2 text-xs text-gray-400">PDF, DOC, DOCX, JPG, JPEG, PNG ou MP4. Tamanho máximo: 20 MB.</p>
-                </div>
-                <div>
-                    <x-input-label for="upload_type" value="Categoria" />
-                    <select id="upload_type" name="upload_type" class="mt-2 block w-full rounded-xl border-gray-300 text-gray-700 focus:border-ibrsp-slate focus:ring-ibrsp-slate">
-                        <option value="geral" @selected(old('upload_type') === 'geral')>Materiais gerais</option>
-                        <option value="galeria" @selected(old('upload_type') === 'galeria')>Galeria</option>
-                        <option value="membros" @selected(old('upload_type') === 'membros')>Membros</option>
-                    </select>
-                    <x-input-error :messages="$errors->get('upload_type')" class="mt-2" />
-                </div>
-                <div>
-                    <x-input-label for="description" value="Descrição (opcional)" />
-                    <textarea id="description" name="description" rows="4" class="mt-2 block w-full rounded-xl border-gray-300 text-gray-700 focus:border-ibrsp-slate focus:ring-ibrsp-slate">{{ old('description') }}</textarea>
-                    <x-input-error :messages="$errors->get('description')" class="mt-2" />
-                </div>
-                <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end pt-2">
-                    <a href="{{ route('files.index') }}" class="inline-flex justify-center px-5 py-3 rounded-full border border-gray-300 font-semibold text-gray-600 hover:bg-gray-50">Cancelar</a>
-                    <button type="submit" class="inline-flex justify-center px-5 py-3 rounded-full bg-ibrsp-slate text-white font-semibold hover:bg-ibrsp-dark transition-colors">Enviar material</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    <div class="page-heading"><div><p class="eyebrow">Biblioteca</p><h1>Adicionar material</h1><p class="muted">Compartilhe um arquivo ou indique um link para a comunidade.</p></div><a class="btn" href="{{ route('files.index') }}">Voltar à biblioteca</a></div>
+    <form class="panel form-card form-grid" method="POST" action="{{ route('files.store') }}" enctype="multipart/form-data">
+        @csrf
+        <div class="field-wrap full"><label for="name">Título do material</label><input class="field" id="name" name="name" value="{{ old('name') }}" maxlength="200" required></div>
+        <div class="field-wrap"><label for="category">Área</label><select class="field" id="category" name="category">
+@foreach(\App\Models\Arquivo::CATEGORIES as $key=>$label)
+@if(auth()->user()->canManageContent() || $key==='comunhao')<option value="{{ $key }}" @selected(old('category',request('category','ebd'))===$key)>{{ $label }}</option>
+@endif
+@endforeach</select></div>
+        <div class="field-wrap"><label for="series">Série ou curso (opcional)</label><input class="field" id="series" name="series" value="{{ old('series') }}" maxlength="200"></div>
+        <div class="field-wrap"><label for="lesson_date">Data da aula (opcional)</label><input class="field" id="lesson_date" name="lesson_date" type="date" value="{{ old('lesson_date') }}"></div>
+        <div class="field-wrap"><label for="speaker">Professor ou pregador (opcional)</label><input class="field" id="speaker" name="speaker" value="{{ old('speaker') }}" maxlength="200"></div>
+        <div class="field-wrap full"><label for="description">Descrição (opcional)</label><textarea class="field" id="description" name="description" maxlength="3000">{{ old('description') }}</textarea></div>
+        <div class="field-wrap full"><label for="file">Arquivo</label><input class="field" type="file" id="file" name="file" accept=".pdf,.docx,.pptx,.jpg,.jpeg,.png,.webp,.mp3,.mp4,.txt,.csv"><p class="help">PDF, DOCX, PPTX, imagem, MP3, MP4, TXT ou CSV, com pré-visualização. Máximo de 20 MB. Para DOC ou PPT antigos, salve uma cópia em DOCX, PPTX ou PDF.</p></div>
+        <div class="field-wrap full"><label for="external_url">Ou um link</label><input class="field" type="url" id="external_url" name="external_url" value="{{ old('external_url') }}" placeholder="https://" maxlength="2000"><p class="help">Use um arquivo ou um link. Links externos mantêm as permissões do serviço de origem.</p></div>
+        @if(auth()->user()->canManageContent())<fieldset class="full"><legend class="form-label">Downloads</legend><input type="hidden" name="downloads_enabled" value="0"><label class="check-label"><input type="checkbox" name="downloads_enabled" value="1" @checked(old('downloads_enabled','1')==='1')>Permitir download do arquivo</label><p class="help">Se não selecionar um perfil abaixo, o download fica disponível a todos os membros autenticados.</p><div class="checkbox-grid" style="margin-top:12px">
+@foreach(['Membro','Líder','Admin'] as $role)<label class="check-label"><input type="checkbox" name="download_roles[]" value="{{ $role }}" @checked(in_array($role,old('download_roles',[])))>{{ $role }}</label>
+@endforeach</div></fieldset>
+@endif
+        <div class="full actions"><button class="btn btn-primary" type="submit">Adicionar à biblioteca</button><a class="btn" href="{{ route('files.index') }}">Cancelar</a></div>
+    </form>
 </x-app-layout>

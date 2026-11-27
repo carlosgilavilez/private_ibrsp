@@ -1,47 +1,22 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
+    <div class="login-card">
+        <div class="module-icon"><x-icon name="lock"/></div>
+        <p class="eyebrow">Bem-vindo à IBRSP</p>
+        <h1>Área de membros</h1>
+        <p class="muted" style="margin-top:14px">Entre para acompanhar a vida da nossa igreja.</p>
+        @if(config('ibrsp.demo'))<div class="demo-banner" style="border:0;border-radius:7px;margin-top:20px">Demonstração com dados fictícios</div>
+@elseif(config('ibrsp.review'))<div class="demo-banner" style="border:0;border-radius:7px;margin-top:20px">Área de membros em preparação</div>
+@endif
+        <x-auth-session-status class="mb-4" :status="session('status')" />
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
+            <div class="field-wrap"><label for="email">E-mail</label><input class="field" id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"><x-input-error :messages="$errors->get('email')" class="mt-2"/></div>
+            <div class="field-wrap"><label for="password">Senha</label><input class="field" id="password" type="password" name="password" required autocomplete="current-password"><x-input-error :messages="$errors->get('password')" class="mt-2"/></div>
+            <label class="check-label" for="remember"><input id="remember" type="checkbox" name="remember">Manter minha sessão neste dispositivo</label>
+            <button class="btn btn-primary" type="submit">Entrar</button>
+            <p style="margin-top:18px;text-align:center"><a class="text-link" href="{{ route('password.request') }}">Esqueci minha senha</a></p>
+        </form>
+        <p class="login-foot">O acesso é concedido pela administração da igreja. Se ainda não recebeu suas credenciais, fale com a equipe responsável.</p>
+        <p style="margin-top:20px"><a class="text-link" href="https://reformadasp.org/">Site da igreja</a></p>
+    </div>
 </x-guest-layout>

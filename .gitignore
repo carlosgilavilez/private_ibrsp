@@ -3,6 +3,9 @@
 .env
 .env.backup
 .env.production
+.env.*
+!.env.example
+!.env.production.example
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -22,3 +25,16 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Dados e fontes particulares da igreja
+/*.csv
+/*.docx
+/*.rtf
+/*.zip
+/DIRETÓRIO*/
+/Maqueta/
+/database/*.sqlite*
+/database/import/
+/storage/app/*
+!/storage/app/.gitignore
+/artifacts/

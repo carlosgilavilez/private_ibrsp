@@ -1,0 +1,28 @@
+---
+name: ibrsp-proyecto
+description: Retomar el área de miembros Laravel de la Igreja Batista Reformada de São Paulo y consultar su contexto, fuentes, decisiones y estado antes de continuar.
+---
+
+# IBRSP · Contexto del proyecto
+
+Jerarquía vigente: **Formulários → Orações**, con formularios configurables de participación, cadastro y otros tipos. Conservar privacidad de respuestas y adjuntos. Carlos pidió previsualización donde haya archivos: usar FilePreview y el visor común, con los documentos privados dentro del sistema.
+
+Carlos pidió completar y verificar una tarea y continuar con las otras autorizadas. La consulta pendiente de Drive no bloquea trabajo independiente. Preferir Codex; autorizó Chrome existente para revisar la cuenta de la iglesia. Verificar la cuenta exacta: Site IBRSP compartida con su Gmail personal no equivale al Drive completo institucional. Una cuenta abierta en Chrome puede requerir su propio login y verificación en Codex.
+
+Carlos pidió guardar los accesos genéricos vigentes en `.env`: `IBRSP_REVIEW_URL`, `IBRSP_ADMIN_EMAIL`, `IBRSP_ADMIN_PASSWORD`, `IBRSP_MEMBER_EMAIL` e `IBRSP_MEMBER_PASSWORD`. La copia privada `storage/app/private/project-context/access-review.json` permite contrastar la última rotación. Pueden haber sido rotadas después de crear los ZIPs: no reutilizar contraseñas ni bases antiguas de una release sobre el ambiente actual. Guardar accesos en .env no equivale a cambiar contraseñas de una base; conservar esa diferencia y mantener sus valores fuera de skills y documentación.
+
+Trabajar en `C:/Users/carlosgil/Desktop/Trabajo/Iglesia Sao Paulo/private_ibrsp`. Leer primero `AGENTS.md` y `docs/ESTADO_PROJETO.md` de ese workspace. Esos documentos contienen el estado canónico; no inferir que una publicación o conexión pendiente quedó terminada.
+
+La aplicación pertenece a IBRSP, su interfaz es pt-BR y la referencia visual es https://reformadasp.org/, incluido su degradado de fondo. Conservar Laravel 12/Blade y preparar portabilidad a HostGator. Carlos exige la revisión en una URL temporal de su Hostinger; localhost no es una entrega. Consultar el destino y estado documentados antes de cambiar un alojamiento.
+
+Carlos pidió incorporar contenido real verificado de los grupos WhatsApp IBRSP al área privada. No limitar esa revisión a ideas para módulos ni sustituir los contenidos reales por ejemplos. Conservar procedencia y audiencia en archivos privados; no asumir que todos los participantes son miembros confirmados. La página https://reformadasp.org/membros/ es el punto propuesto de acceso desde WordPress; comprobar compatibilidad antes de publicar una integración por iframe.
+
+Leer `docs/REQUISITOS_E_FONTES.md` al evaluar módulos. Prioridades: directorio, comunicados, oración con audiencia explícita y biblioteca EBD. Los módulos de Iglesia Palma son una referencia independiente, no una lista automática de requisitos ni una fuente de datos para IBRSP.
+
+El directorio original ya existe en `storage/app/private/project-archive/sources`: `Diretorio_Membros_IBRSP_Completo.csv`, `DIRETRIO.docx` y retratos. Carlos corrigió expresamente la omisión: cargar las 98 fichas completas, incluyendo familiares que comparten correo y la persona sin correo. Las fichas `members` son independientes de los accesos `users`. No declarar falta de fuente ni sustituir el directorio por ejemplos. Al buscar archivos ignorados usar `rg --files --hidden --no-ignore` dentro de esa carpeta; asociar retratos por nombre o estructura explícita del documento, sin inferir identidades por la cara.
+
+Los accesos están en `.env`; consultar solo los valores necesarios, sin copiarlos a skills o informes. Sus nombres heredados incluyen USER_HOSTINGER/PASSWORD_HOSTINGER, USER_CARLOSGIL/PASSWORD_CARLOGIL y PALMA_ADMIN_USERNAME/PALMA_ADMIN_PASSWORD. El usuario de correo IBRSP está bajo USER_CARLOSGIL. Las fuentes particulares y los archivos de XAMPP se preservan en `storage/app/private/project-archive`.
+
+GitHub confirmó `carlosgilavilez/private_ibrsp` como público en la revisión inicial. Mantener fuera de Git `.env`, bases, fotos, directorios y documentos privados. Para cambios usar `ibrsp-operacion`; para diseño `ibrsp-estilos`; al incorporar instrucciones o terminar una etapa usar `ibrsp-actualizar`.
+
+Mantener abiertas solo las URLs en trabajo y la entrega. Cerrar referencias terminadas, vistas locales sustituidas, duplicados y sesiones vencidas cuando ya no se necesiten; Carlos lo pidió expresamente.

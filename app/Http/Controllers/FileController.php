@@ -1,109 +1,107 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Arquivo;
-use Illuminate\Http\RedirectResponse;
+use App\Support\FilePreview;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class FileController extends Controller
 {
-    /**
-     * Muestra una lista de los archivos.
-     */
-    public function index(): View
+    public function index(Request $request): View
     {
-        // Usamos with('user') para precargar la relación y evitar N+1 queries.
-        $files = Arquivo::with('user')->latest()->get();
-
-        return view('files.index', ['files' => $files]);
+        $category = $request->query('category');
+        $search = trim((string) $request->query('search'));
+        $files = Arquivo::with('user')
+            ->when(array_key_exists((string) $category, Arquivo::CATEGORIES), fn ($q) => $q->where('category', $category))
+            ->when($search, fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', '%'.$search.'%')->orWhere('series', 'like', '%'.$search.'%')->orWhere('description', 'like', '%'.$search.'%')))
+            ->latest()->paginate(12)->withQueryString();
+        return view('files.index', compact('files', 'category', 'search'));
     }
 
-    /**
-     * Muestra el formulario para crear un nuevo archivo.
-     */
     public function create(): View
     {
         return view('files.create');
     }
 
-    /**
-     * Guarda un nuevo archivo en el almacenamiento y en la base de datos.
-     */
     public function store(Request $request): RedirectResponse
     {
-        // 1. Validar los datos del formulario
-        $validated = $request->validate(
-            [
-                'file' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png,mp4', 'max:20480'], // max 20MB
-                'description' => ['nullable', 'string', 'max:255'],
-                'upload_type' => ['nullable', 'string', 'in:membros,galeria,geral'], // Define los directorios permitidos
-            ],
-            [
-                'file.required' => __('validation.required', ['attribute' => 'arquivo']),
-                'file.mimes' => __('validation.mimes', ['attribute' => 'arquivo', 'values' => 'PDF, DOC, DOCX, JPG, PNG, MP4']),
-                'file.max' => __('validation.max.file', ['attribute' => 'arquivo', 'max' => '20480']),
-                'upload_type.in' => 'The selected upload type is invalid.',
-            ]
-        );
-
-        $file = $validated['file'];
-
-        DB::beginTransaction();
-        try {
-            // 2. Determinar el directorio y el nuevo nombre del archivo
-            $directory = $validated['upload_type'] ?? 'uploads';
-            $newFileName = $this->getNextFilename($directory, $file->getClientOriginalExtension());
-
-            // Guardar el archivo con el nuevo nombre
-            $path = $file->storeAs($directory, $newFileName, 'public');
-            
-            // 3. Crear el registro en la base de datos
-            Arquivo::create([
-                'user_id' => Auth::id(),
-                'name' => $newFileName,
-                'description' => $validated['description'] ?? null,
-                'path' => $path,
-                'size' => $file->getSize(),
-                'mime_type' => $file->getMimeType(),
-            ]);
-
-            DB::commit();
-
-            // 4. Redirigir al usuario a una página de éxito (por ahora, el dashboard)
-            // con un mensaje de confirmación.
-            return redirect()->route('dashboard')->with('status', __('File uploaded successfully!'));
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-            // Si ya se subió un archivo, lo eliminamos para evitar huérfanos
-            if (isset($path) && Storage::disk('public')->exists($path)) {
-                Storage::disk('public')->delete($path);
-            }
-
-            // Log del error y mensaje al usuario
-            \Log::error('File upload failed: ' . $e->getMessage());
-            return back()->withInput()->with('error', __('Something went wrong.'));
+        $categories = $request->user()->canManageContent() ? array_keys(Arquivo::CATEGORIES) : ['comunhao'];
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:200'],
+            'file' => ['required_without:external_url', 'nullable', 'file', 'mimes:'.FilePreview::UPLOAD_TYPES, 'max:20480'],
+            'external_url' => ['required_without:file', 'nullable', 'url:http,https', 'max:2000'],
+            'category' => ['required', Rule::in($categories)],
+            'description' => ['nullable', 'string', 'max:3000'],
+            'series' => ['nullable', 'string', 'max:200'],
+            'speaker' => ['nullable', 'string', 'max:200'],
+            'lesson_date' => ['nullable', 'date'],
+            'downloads_enabled' => ['sometimes', 'boolean'],
+            'download_roles' => ['nullable', 'array'],
+            'download_roles.*' => [Rule::in(['Admin', 'Líder', 'Membro'])],
+        ]);
+        if ($request->hasFile('file') && $request->filled('external_url')) {
+            return back()->withErrors(['file' => 'Escolha um arquivo ou um link, um de cada vez.'])->withInput();
         }
+        $path = null;
+        try {
+            if ($request->hasFile('file')) {
+                $file = $request->file('file');
+                $path = $file->store('materiais', 'local');
+                if (! $path) {
+                    throw new \RuntimeException('Storage failure');
+                }
+            }
+            Arquivo::create([
+                'name' => $data['name'], 'description' => $data['description'] ?? null,
+                'category' => $data['category'], 'series' => $data['series'] ?? null,
+                'speaker' => $data['speaker'] ?? null, 'lesson_date' => $data['lesson_date'] ?? null,
+                'external_url' => $data['external_url'] ?? null,
+                'user_id' => $request->user()->id, 'disk' => 'local', 'path' => $path,
+                'mime_type' => isset($file) ? $file->getMimeType() : null,
+                'size' => isset($file) ? $file->getSize() : 0,
+                'downloads_enabled' => $request->user()->canManageContent() ? $request->boolean('downloads_enabled', true) : true,
+                'download_roles' => $request->user()->canManageContent() ? ($data['download_roles'] ?? null) : null,
+            ]);
+        } catch (\Throwable $exception) {
+            if ($path) {
+                Storage::disk('local')->delete($path);
+            }
+            report($exception);
+            return back()->withInput()->withErrors(['file' => 'Não foi possível salvar o material. Tente novamente.']);
+        }
+        return redirect()->route('files.index', ['category' => $data['category']])->with('status', 'Material adicionado à biblioteca.');
     }
 
-    /**
-     * Genera el siguiente nombre de archivo numérico para un directorio dado.
-     *
-     * @param string $directory
-     * @param string $extension
-     * @return string
-     */
-    private function getNextFilename(string $directory, string $extension): string
+    public function show(Arquivo $file): View
     {
-        $numbers = collect(Storage::disk('public')->files($directory))
-            ->map(fn (string $path) => (int) pathinfo($path, PATHINFO_FILENAME))
-            ->filter(fn (int $number) => $number > 0);
+        return view('files.show', compact('file'));
+    }
 
-        return (($numbers->max() ?? 0) + 1) . '.' . $extension;
+    public function download(Request $request, Arquivo $file): StreamedResponse
+    {
+        abort_unless($file->canBeDownloadedBy($request->user()), 403);
+        abort_unless($file->path && $file->disk === 'local' && Storage::disk('local')->exists($file->path), 404);
+        $extension = pathinfo($file->path, PATHINFO_EXTENSION);
+        $filename = \Illuminate\Support\Str::slug($file->name).'.'.$extension;
+        return Storage::disk('local')->download($file->path, $filename, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    public function preview(Arquivo $file): BinaryFileResponse
+    {
+        abort_unless($file->path && $file->disk === 'local', 404);
+        return FilePreview::response($file->path);
+    }
+
+    public function destroy(Request $request, Arquivo $file): RedirectResponse
+    {
+        abort_unless($file->canBeEditedBy($request->user()), 403);
+        $file->delete();
+        return redirect()->route('files.index')->with('status', 'Material arquivado.');
     }
 }

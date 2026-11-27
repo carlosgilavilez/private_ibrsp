@@ -17,9 +17,7 @@ class RolesAndPermissionsSeeder extends Seeder
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
         // Crear Roles
-        Role::create(['name' => 'Administrador']);
-        Role::create(['name' => 'Lider']);
-        Role::create(['name' => 'Miembro']);
+        $this->call(RolesAndAdminSeeder::class);
 
         // Aquí podrías crear permisos también, por ejemplo:
         // Permission::create(['name' => 'gestionar usuarios']);
