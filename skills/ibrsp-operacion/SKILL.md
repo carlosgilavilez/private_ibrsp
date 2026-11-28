@@ -5,6 +5,10 @@ description: Automatizar diagnóstico, desarrollo, verificación, preparación e
 
 # IBRSP · Operación
 
+Para actualizar esta interfaz móvil, scripts/package-mobile-update.py empaqueta únicamente la lista explícita de código/vistas/build y la geometría privada de retratos ya instalada; excluye banco, .env y fotos. Construir antes con npm run build, comprobar las vistas Blade y aplicar fuera de public_html. Verificar el hash CSS nuevo, la cuenta Membro y las rutas privadas tras extraer. Conservar los cambios paralelos de otros chats y sus encuadres; consultar el estado actualizado antes de empaquetar.
+
+Directorio: mantener paginate(40) y comprobar la búsqueda al cambiar de página. Los retratos usan geometría de encuadre privada en storage/app/private/membros/portrait-framing.json y app/Support/MemberPortraits.php; incluir ambos, la vista y el build al desplegar cambios de retratos. El JSON y las fotos quedan fuera de Git y public_html. No sustituir los originales ni la base para aplicar encuadres; sin configuración, la vista muestra la imagen completa.
+
 Formulários agrupa Orações y formularios configurables. Conservar las URLs de oración, audiencia miembros/liderazgo y autorizaciones del servidor. Los adjuntos de respuestas son privados para autor/liderazgo; los archivos de apoyo siguen la visibilidad del formulario. Nuevos cambios deben preservar los formularios y respuestas ya creados; el ZIP inicial de Formularios antecede al modelo guardado en el navegador.
 
 Visores comunes en FilePreview, componente file-preview y resources/js/file-preview.js. PDF.js, docx-preview y office-kit son locales y cargan por rutas autenticadas; nunca suministrar URLs privadas a visores externos. Word necesita un contenedor separado para sus estilos: renderAsync vacía ese contenedor. Preservar la cabecera CSP del iframe. Un iframe sin scripts muestra canvas como contenido alternativo: para PDF se pinta fuera y se muestra la imagen dentro del iframe. Verificar contenido visible, además de ready.

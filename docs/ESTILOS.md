@@ -25,6 +25,12 @@ Verificar 1440, 1024, 768 e 390 px, menu por teclado, foco visível, rótulos e 
 
 Corrigir o problema observado e verificar novamente a tela afetada. Registrar dimensão, rota e resultado em `ESTADO_PROJETO.md`; não afirmar inspeção responsive só porque existem media queries.
 
+## Retratos do diretório — correção de 27/11/2026
+
+Carlos pediu rostos maiores e escala mais uniforme, aproximando ou afastando cada imagem. O círculo de 56 px com alinhamento no topo cortava rostos nas fotografias verticais. O marco passa a ter 144 × 144 px com cantos arredondados, e o cabeçalho quebra linhas quando necessário. A geometria de cada retrato é privada, em `storage/app/private/membros/portrait-framing.json`; `App\Support\MemberPortraits` aplica posição e escala via CSS. Os 85 originais permanecem intactos, servidos pela rota autenticada existente. Fotos sem configuração usam contain, com imagem completa. Uma foto de grupo conserva todos os participantes: não inferir qual deles corresponde à ficha. A qualidade depende do original; não gerar rostos ou detalhes artificiais.
+
+A paginação solicitada é de 40 fichas por página, publicada e verificada com 40/40/18 fichas. Os 85 enquadramentos foram inspecionados em folhas privadas. No Hostinger, os casos das capturas de Carlos foram conferidos visualmente em escritorio e móvel; o diretório passou sem transbordamento em 1440/1024/768/390 px. Marcos de 144 px confirmados, viewport restaurado. Consultar o estado para o pacote e as evidências.
+
 Em 27/11/2026, o degradê foi publicado e confirmado por CSS computado no Hostinger; a mesma expressão aparece na sidebar e nas boas-vindas. Login e mensagem 403 também usam a identidade comum. O banner de revisão e a saudação genérica foram verificados após atualizar os templates Blade. O PDF real foi baixado pelo perfil de membro e seu hash coincide com o original. A inspeção completa das quatro larguras ainda deve ser registrada separadamente quando executada no remoto.
 
 ## Verificação de Formulários e arquivos em 27/11/2026
@@ -34,3 +40,19 @@ Formulários contém o cartão Orações; o modelo de participação é identifi
 No servidor, Formulários, edição do modelo, novo pedido, diretório e Word foram medidos em 1440, 1024, 768, 730 e 390 px: sem transbordamento horizontal. PDF foi medido em 1440, 1024, 768 e 390 px, também sem transbordamento. O viewport foi restaurado e as capturas móvel/Word/PPTX/PDF foram inspecionadas. Não extrapolar essas medidas para telas ainda não revisadas.
 
 A paginação agora quebra os botões em linhas. hidden prevalece sobre o display da classe btn, para ocultar Tentar novamente quando a prévia está pronta. O PDF usa imagem por página com navegação e ampliação; uma imagem visível foi confirmada no navegador integrado, além do estado ready. Word preserva o estilo de leitura responsive do quadro e os originais continuam disponíveis.
+
+## Aplicação amigável em telefone — 27/11/2026
+
+Preferência de Carlos: toda a aplicação elegante e amigável em telefone, com testes. Conservar degradê, superfícies claras, foco visível e retratos aprovados. Meu perfil usa os componentes do portal, sem modo escuro automático herdado de Breeze. O diálogo tem identificação acessível e retorno de foco.
+
+Até 700 px: conta legível, ações de 44 px, campos de texto de 16 px/48 px de altura, opções de oração em uma coluna, filtros empilhados e cabeçalhos/ações que quebram linhas. Até 480 px, cartões do início em uma coluna com ícone lateral. Acesso compacto sem abrir o teclado automaticamente. PPTX mede 240 px de altura em 320 px e 242 px em 390 px, evitando o vazio anterior e conservando navegação/zoom.
+
+| Inspeção remota | Dimensões | Medidas aprovadas |
+| --- | --- | --- |
+| 22 rotas Admin | 320/360/390/430 × 844 | 88 |
+| 9 rotas Membro | 320/360/390/430 × 844 | 36 |
+| Login, recuperação e redefinição | 320/360/390/430 × 844 | 12 |
+| PDF, PPTX e DOCX reais | 320/390 × 844 | 6 |
+| Início, diretório, formulários, novo pedido, biblioteca, perfil | 844×390, 768×1024, 1440×900 | 18 |
+
+Total: 160 medidas sem transbordamento horizontal, ações principais menores que 44 px ou campos de texto menores que 16 px. Viewport emulado em Codex, complementado por capturas e interações de menu, validação vazia, perguntas, busca, diálogo e restrições. Não equivale a aparelhos físicos ou à inspeção de todos os documentos. Nenhuma resposta fictícia foi criada no servidor.

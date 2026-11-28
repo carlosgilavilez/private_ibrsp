@@ -5,6 +5,12 @@ description: Diseñar e inspeccionar los estilos de toda el área de miembros IB
 
 # IBRSP · Diseño e inspección
 
+Carlos pidió que toda la aplicación resulte elegante y amigable en teléfono. Revisar acceso, recuperación, inicio, comunicados, directorio, Formulários/Orações, biblioteca, perfil y administración en 320, 360, 390 y 430 px, con cuentas Admin/Membro. Medir innerWidth real antes de registrar la anchura: el override puede afectar a otra pestaña seleccionada. Añadir una revisión horizontal y conservar la presentación de tableta/escritorio. Las comprobaciones con viewport son emulación, no pruebas en un teléfono físico.
+
+Conservar el degradado, superficies claras, campos de texto de al menos 16 px y zonas táctiles principales de al menos 44 px. En teléfono, acceso compacto sin foco automático que abra el teclado, tarjetas del inicio legibles, filtros apilados, títulos completos y acciones que envuelvan sus líneas. No reintroducir las clases oscuras de Breeze en el perfil. Los visores de diapositivas usan una altura compacta; comprobar texto, navegación y ampliación con archivos reales. Abrir/cancelar diálogos y validar campos vacíos sin alterar datos reales ni credenciales.
+
+Carlos corrigió el directorio el 27/11/2026: retratos más grandes, rostros completos y escala visual uniforme ajustando el encuadre de cada foto. El círculo de 56 px con object-position:top cortaba rostros. Conservar el marco de 144 px, revisar acercamiento/alejamiento por imagen y preservar los originales. Los encuadres están en storage/app/private/membros/portrait-framing.json, asociados al archivo ya verificado; MemberPortraits los aplica mediante CSS. Sin encuadre, mostrar la foto completa. No inventar detalle, cambiar identidades ni elegir una persona de una foto grupal sin fuente que la identifique. El directorio carga 40 fichas por página.
+
 Formulários debe contener visualmente Orações y los demás formularios; revisar menú activo y breadcrumbs, sin restaurar Oração como módulo superior. Inspeccionar creador, respuestas, anexos y biblioteca con archivos reales. Un visor que dice ready o muestra un iframe vacío no está validado: comprobar páginas/slides, lectura, ampliación y captura visual. Mantener los visores privados dentro del sistema.
 
 Comprobar que los controles con hidden sigan ocultos aunque usen la clase btn. En Word conservar el estilo responsive del iframe fuera del contenedor que vacía docx-preview. La paginación debe envolver sus botones en anchos intermedios y móviles.

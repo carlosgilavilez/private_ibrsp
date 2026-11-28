@@ -5,6 +5,10 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 # IBRSP · Contexto del proyecto
 
+Carlos exige una experiencia elegante y amigable en teléfono para toda la aplicación, con pruebas de navegación y formularios por perfil. La referencia reusable está en ibrsp-estilos; consultar docs/ESTILOS.md y el estado para las anchuras y pantallas efectivamente verificadas, conservando el degradado y los retratos aprobados.
+
+Preferencias del directorio confirmadas el 27/11/2026: 40 fichas por página y retratos mayores, con rostros completos y encuadre individual para equilibrar su escala. Consultar ibrsp-estilos y docs/ESTILOS.md antes de retocar fotos; preservar originales y asociaciones verificadas.
+
 Jerarquía vigente: **Formulários → Orações**, con formularios configurables de participación, cadastro y otros tipos. Conservar privacidad de respuestas y adjuntos. Carlos pidió previsualización donde haya archivos: usar FilePreview y el visor común, con los documentos privados dentro del sistema.
 
 Carlos pidió completar y verificar una tarea y continuar con las otras autorizadas. La consulta pendiente de Drive no bloquea trabajo independiente. Preferir Codex; autorizó Chrome existente para revisar la cuenta de la iglesia. Verificar la cuenta exacta: Site IBRSP compartida con su Gmail personal no equivale al Drive completo institucional. Una cuenta abierta en Chrome puede requerir su propio login y verificación en Codex.

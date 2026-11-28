@@ -2,6 +2,8 @@
 
 Atualizado em 27/11/2026. Responsável: Carlos Gil. Laravel 12/Blade, interface pt-BR.
 
+Execução retomada por Carlos em 27/11/2026 com a instrução «continua». A pausa ao final deste documento é histórica; continuar as tarefas autorizadas a partir do estado comprovado.
+
 ## Entrega comprovada
 
 Aplicação em https://diverse-lightsalmon-goose-67.hostingersite.com/login. Módulo novo em https://diverse-lightsalmon-goose-67.hostingersite.com/formularios. Login de administrador e membro novamente verificados. Localhost não é entrega.
@@ -12,7 +14,7 @@ Os acessos genéricos vigentes estão no .env local, em IBRSP_REVIEW_URL, IBRSP_
 
 ## Conteúdo e módulos
 
-- Diretório com 98 fichas reais e 85 retratos, fonte original de julho de 2025 já fornecida por Carlos: CSV, Word e fotos em `storage/app/private/project-archive/sources`. Todos os sete campos de cada ficha e os hashes dos retratos foram conferidos. E-mails compartilhados e uma pessoa sem e-mail foram preservados. Treze fichas sem retrato identificado usam iniciais. A tabela members é independente de users; importar fichas não cria contas.
+- Diretório com 98 fichas reais e 85 retratos, fonte original de julho de 2025 já fornecida por Carlos: CSV, Word e fotos em `storage/app/private/project-archive/sources`. Todos os sete campos de cada ficha e os hashes dos retratos foram conferidos. E-mails compartilhados e uma pessoa sem e-mail foram preservados. Treze fichas sem retrato identificado usam iniciais. A tabela members é independente de users; importar fichas não cria contas. Carlos pediu 40 fichas por página e retratos maiores: ambos publicados e verificados, com marcos de 144 px e enquadramentos individuais privados.
 - Biblioteca com 66 registros ativos: 61 arquivos originais de EBD (55 PPTX, cinco PDF e um DOCX), cartaz histórico de oração de 24/11/2026, formulário original e links reais de pregações/entrevista. Arquivos privados no servidor. Procedência e hashes em `project-context/source-20261127`. Quatro comunicados reais publicados. Exemplos anteriores arquivados; cinco contas Exemplo arquivadas.
 - **Formulários publicado:** substitui Oração no menu principal e no cartão do início. **Orações fica dentro de Formulários**, com envio e acompanhamento dos pedidos; URLs /oracao preservadas, breadcrumb e menu ativo indicam a hierarquia. Audiência continua membros ou somente liderança/autor.
 - Liderança cria formulários de participação, cadastro, pesquisa ou outros. Perguntas curtas/longas, uma ou várias opções, número, data e arquivo; campos obrigatórios, prazo, rascunho/aberto/encerrado, arquivos de apoio, respostas e CSV privado. Uma resposta por conta; perguntas com respostas são preservadas. Respostas e anexos são vistos pelo autor e pela liderança. Arquivar preserva registros e binários.
@@ -41,6 +43,8 @@ Workspace original: `C:/Users/carlosgil/Desktop/Trabajo/Iglesia Sao Paulo/privat
 
 Carlos pediu enviar os cambios a GitHub. Repositório `carlosgilavilez/private_ibrsp` é público. A cópia original contém uma referência interna refs/codex/turn-diffs/checkpoints para objeto ausente, que bloqueou fetch. Foi preparada cópia Git limpa em `storage/app/private/git-publish-20261127`, preservando as referências originais. Destino da atualização: branch `codex/formularios-previsualizaciones`; consultar também o relatório privado de envio e confirmar o head remoto antes de retomar Git. Uma senha histórica foi retirada do seeder atual; o histórico público anterior não foi reescrito.
 
+Após Carlos retomar com «continua», o workspace original foi alinhado ao commit b3d936b na branch codex/formularios-previsualizaciones por bundle, preservando as referências antigas e os arquivos de trabalho. A nota de pausa abaixo descreve o estado anterior à retomada. Retratos e interface móvel são alterações posteriores.
+
 ## Fontes, navegador e pendências
 
 WhatsApp: IBR SP, EBD IBRSP e parte de Site IBRSP lidos parcialmente; não declarar histórico completo. Drive compartilhado Site IBRSP e documento Estrutura Inicial foram lidos em Codex com o Gmail pessoal. No Chrome autorizado, a conta batistareformadasp foi confirmada; encontrados Inscrição no evento, Formulário sem título e Atualização de cadastro. Inscrição no evento foi lido: ainda é modelo com datas/contatos de exemplo. Os dois outros formulários ainda não tiveram seus campos verificados. Fontes de ANDAPEF não são automaticamente formulários da igreja.
@@ -52,3 +56,45 @@ Preferir Codex; Chrome existente foi autorizado para esta consulta do Drive. Man
 WordPress /membros/ ainda não foi alterado. Há trecho de botão de acesso em docs/wordpress-membros.html; iframe não é exigência e sua autenticação entre domínios não foi validada. SMTP, pedidos reais individuais, leitura dos outros formulários do Drive, integração WordPress e migração/testes MySQL em HostGator continuam pendentes. Não transferir funções/dados de Igreja Palma.
 
 As quatro skills canônicas ficam em skills/ibrsp-*. Atualizar e sincronizar suas cópias pessoais ao concluir instruções reutilizáveis. Carlos pediu continuidade: concluir e verificar uma tarefa e seguir com as demais autorizadas; registrar bloqueios específicos e avançar nas partes independentes. Respeitar interrupções obrigatórias da ferramenta e retomar os pendentes no turno seguinte.
+
+## Pausa anterior solicitada por Carlos — 27/11/2026
+
+Carlos pidió pausar para apagar el equipo. No continuar desarrollo, navegador, Git ni nuevas autenticaciones hasta que indique retomar. Formulários, Orações y los visores PDF/Word/PowerPoint ya están publicados y verificados en Hostinger. Las cuatro skills están sincronizadas y validadas. GitHub recibió el commit b3d936b84bb5b0907302ba4bb1df54909cab6242 en codex/formularios-previsualizaciones; el head remoto fue comprobado y la copia privada de publicación quedó limpia.
+
+La alineación de rama/índice del workspace original NO se ejecutó: la revisión automática la rechazó al recibir la pausa, por modificar metadatos Git después de esa instrucción. Se preservaron las referencias originales. El workspace original sigue en main con sus cambios locales; la copia limpia privada contiene el commit publicado. Un bundle privado del commit quedó preparado. No repetir ni intentar eludir ese rechazo mientras siga vigente la pausa.
+
+Al retomar: revisar los campos pendientes del Drive de la iglesia usando el Chrome existente autorizado; actualizar la procedencia conforme a lo efectivamente leído. Evaluar la alineación Git local y guardar esta nota de continuidad. El modelo de participación sigue en borrador y no se publicó ninguna actividad ficticia. La web temporal no depende de que esta laptop permanezca encendida.
+
+## Retomada: paginação e retratos — 27/11/2026
+
+Carlos retomou explicitamente o trabalho, pediu 40 fichas por página e, após enviar duas capturas, retratos maiores com rostos completos e escala visual mais uniforme, aproximando ou afastando cada foto. Pediu também atualizar as skills. Esta solicitação encerrou a pausa para esses ajustes; a consulta pendente do Drive e a organização Git não foram executadas nesta etapa.
+
+**Publicado e verificado em https://diverse-lightsalmon-goose-67.hostingersite.com/membros:** paginação de 40 fichas, páginas com 40/40/18 registros (98 ao todo), e busca preservada ao navegar. Testada busca por `a`: 95 resultados, página 2 com 40 fichas e parâmetro conservado.
+
+Retratos ampliados de 56 px circulares para marcos de 144 × 144 px com cantos arredondados. O alinhamento no topo cortava os rostos. `app/Support/MemberPortraits.php` lê a geometria privada de `storage/app/private/membros/portrait-framing.json`; a vista aplica aproximação/posição individual por CSS, sem alterar os 85 originais ou as suas associações. Fotos sem geometria aparecem completas; as 13 iniciais continuam. A imagem de grupo preserva todas as pessoas, sem inferir identidade. Todos os 85 enquadramentos foram inspecionados em folhas privadas; os casos das capturas de Carlos foram também inspecionados no navegador remoto.
+
+Verificação remota autenticada como administrador: 35/35/15 fotografias com enquadramento nas três páginas. Inspeção em 1440/1024/768/390 px: zero transbordamento horizontal, marcos de 144 px, nomes quebrando linhas e colunas 3/2/2/1. Capturas de escritorio e móvel inspecionadas. As imagens usam carregamento adiado: marco vazio antes de terminar a requisição não foi aceito como verificação visual. Viewport restaurado; Hostinger encerrado e apenas o diretório permanece aberto em Codex.
+
+24 testes do PortalAccessTest/127 asserções passaram; sintaxe PHP e compilação Blade passaram; build Vite concluído. PHPUnit precisou executar fora do isolamento Windows pelo problema já documentado de leitura de vendor/autoload.php. Depois da inspeção de escritorio, o tamanho inicial de 112 px foi ampliado para 144 px; o build final e a publicação correspondente foram conferidos no navegador.
+
+Pacote final `ibrsp-member-portraits-20261128-021044.zip`, SHA256 `ed99917fca6b4f0d6e334912b993ca3072d08c5e722fb5047b3a6ad8c40a47ed`. O nome usa UTC; a execução ocorreu em 27/11 no fuso de Carlos. Contém apenas código, ativos e geometria privada dos retratos, sem .env, banco ou fotografias. Aplicado fora de public_html pelo File Manager; dados, APP_KEY, contas, formulários e originais preservados. Evidências e relatórios privados em `project-context/portraits-20261127`.
+
+As quatro skills canônicas foram atualizadas, validadas com quick_validate.py e sincronizadas para as cópias pessoais com SHA256 conferido. Preferências registradas também em requisitos e estilos. As outras pendências documentadas (Drive, SMTP, WordPress, HostGator e alinhamento Git local) continuam pendentes.
+
+## Interface móvel completa — 27/11/2026
+
+Carlos pediu toda a aplicação elegante e amigável em telefone, com testes. **Publicado no domínio temporário:** acesso compacto sem foco automático; cartões do início em uma coluna com ícone lateral; filtros empilhados; títulos completos; áreas de toque adequadas; campos de texto de 16 px; opções de oração em uma coluna. Degradê e retratos de 144 px/40 fichas foram preservados.
+
+Meu perfil deixou os estilos escuros herdados de Breeze e usa os mesmos painéis, botões e campos do portal. O diálogo de desativação tem identificação acessível e devolve o foco quando cancelado. Perguntas não se parte ao lado do botão de modelo. O visor PPTX tem altura compacta no telefone; PDF e Word mantêm visores privados.
+
+**160 verificações remotas de geometria:** 22 rotas Admin × 4 larguras = 88; nove rotas Membro × 4 = 36; login/recuperação/redefinição × 4 = 12; três visores reais × 2 = 6; seis rotas comuns em horizontal/tableta/escritorio = 18. innerWidth medido: 320, 360, 390 e 430 px. Regressão em 844×390, 768×1024 e 1440×900. Zero transbordamento horizontal, botões principais medidos abaixo de 44 px ou campos de texto visíveis abaixo de 16 px. São viewports emulados em Codex; nenhum telefone físico/Safari foi usado.
+
+Interações confirmadas: login/saída Admin e Membro; menu por toque e Enter; validação vazia sem criar pedidos; audiência inicial somente liderança; modelo/inclusão/movimentação/remoção de perguntas sem salvar; busca com resultado real; retrato carregado e inspecionado após o carregamento adiado; diálogo aberto/cancelado sem desativar conta. Membro não vê criação/rascunho/administração e recebe Acesso restrito em quatro URLs de liderança. Não foram alteradas senhas, enviados e-mails nem criadas respostas de teste no servidor.
+
+Capturas de acesso, início, menu, criador, perfil, diálogo, diretório, restrição e visores inspecionadas. PDF id 2: página 2 de 9 e ampliação, imagem visível; PPTX id 7: slide 2 de 67 e ampliação; Word id 42: texto legível. Visores prontos e sem transbordamento em 320/390 px com conta Membro. Essas amostras não comprovam todos os documentos ou aparelhos físicos.
+
+60 testes Laravel/314 asserções passaram; Blade/build Vite passaram; diff sem erros de espaços. Release final `ibrsp-mobile-ui-20261128-022437.zip`, SHA256 `bb6cbb8fa6a834647965681e450dff143be648240d5bc2f53b1afdc670e85630`, 956220 bytes. Nome em UTC; execução local 27/11. Extraída fora de public_html; CSS `app-1kadSLjT.css` confirmado. Inclui código/ativos e geometria de retratos já autorizada, sem banco, .env ou fotos. Contas, APP_KEY, arquivos e modelo existentes preservados. Relatórios privados em `project-context/mobile-20261127`.
+
+Pendências anteriores preservadas: dois formulários do Drive da igreja, SMTP/recuperação efetiva, integração WordPress e migração/testes HostGator. A revisão móvel não depende delas. A recuperação continua avisando que o envio de e-mail ainda não está ativo.
+
+As quatro skills foram atualizadas com os critérios móveis, validadas e sincronizadas com SHA256 conferido. Viewport restaurado; entrega aberta no início com conta Membro. Referências, Gmail vencido e painel Hostinger encerrados. Duas abas antigas de erro localhost restauradas pela ferramenta não puderam ser encerradas: o resolvedor bloqueia a página interna data: antes de fornecer seu controle, e a janela nativa não expôs esses controles. Limpeza dessas duas abas permanece pendente; não são a entrega.

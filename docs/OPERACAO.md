@@ -92,4 +92,6 @@ PDF.js usa um worker .mjs publicado no build; public/.htaccess inclui o tipo Jav
 
 scripts/package-frontend-update.py gera pacote de código/ativos sem banco e sem .env, com timestamps UTC. Inclui os avisos de licenças dos visores. É o pacote adequado para ajustes visuais depois da criação de formulários no servidor. O pacote inicial ibrsp-forms inclui snapshot anterior ao modelo id 1: nunca reaplicar seu banco sobre a base corrente.
 
+scripts/package-mobile-update.py inclui a lista explícita de componentes, perfil, acesso, criador, diretório, build e geometria privada dos retratos já aprovados. Não inclui banco, .env ou fotos. Para mudanças móveis, construir os ativos, compilar Blade, empacotar e conferir o CSS novo no servidor. Testar 320/360/390/430 px medindo innerWidth real; o viewport pode afetar outra aba selecionada. Restaurar o viewport ao terminar. Não usar o pacote antigo de retratos para substituir o build móvel posterior.
+
 O Git copiado de XAMPP apresentou bad object numa referência interna de checkpoints do Codex. A cópia limpa de publicação foi preparada no caminho privado documentado no estado. Não publicar storage/app/private nem alterar referências históricas sem avaliar o contexto. Carlos autorizou enviar as alterações a GitHub; manter senhas e fontes da igreja fora da publicação.

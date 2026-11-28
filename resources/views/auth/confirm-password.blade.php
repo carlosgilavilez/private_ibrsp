@@ -1,5 +1,7 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
+    <div class="login-card">
+    <p class="eyebrow">Minha conta</p><h1>Confirmar acesso</h1>
+    <div class="help">
         {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
     </div>
 
@@ -24,4 +26,6 @@
             </x-primary-button>
         </div>
     </form>
+    <p class="login-foot"><a class="text-link" href="{{ route('dashboard') }}">Voltar ao início</a></p>
+    </div>
 </x-guest-layout>

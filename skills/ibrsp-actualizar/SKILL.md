@@ -5,6 +5,10 @@ description: Guardar instrucciones, correcciones, decisiones, resultados y pendi
 
 # IBRSP · Actualización y continuidad
 
+Registrar la preferencia por toda la aplicación elegante y amigable en teléfono, con resultados por ruta, perfil y anchura efectivamente medida. Distinguir medición de geometría, captura visual, interacción y prueba en dispositivo físico; no llamar teléfono real a un viewport emulado. Guardar reportes de QA sin valores de formularios, nombres, fotos, respuestas o contactos privados. Conservar el estado de otras tareas mientras se ejecuta esta revisión.
+
+Registrar y preservar las preferencias del directorio: 40 fichas por página y retratos de mayor tamaño con encuadres individuales y rostros completos. Diferenciar geometría preparada, inspección local y resultado publicado. Los mapas de encuadre y sus referencias visuales son privados; no incluir nombres, fotos ni datos de las fichas en las skills.
+
 Conservar Formulários como módulo principal y Orações dentro de él, formularios de participación configurables y previsualización donde haya archivos. Registrar separado modelo/borrador, actividad real, respuesta recibida y publicación; no convertir una plantilla de Drive con fechas de ejemplo en un evento de la iglesia.
 
 Carlos corrigió la continuidad: terminar/verificar una tarea y seguir con las demás autorizadas. Registrar bloqueos por tarea y conservar la autorización vigente; el acceso pendiente a Drive no convierte el resto del proyecto en bloqueado. Anotar el navegador y la cuenta realmente comprobados sin confundir sesiones de Chrome/Codex.

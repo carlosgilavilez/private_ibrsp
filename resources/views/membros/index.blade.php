@@ -10,8 +10,8 @@
         @forelse($membros as $membro)
         <article class="member-card">
             <div class="member-head">
-@if($membro->foto && Storage::disk('local')->exists('membros/'.basename($membro->foto)))<img class="member-photo" src="{{ route('membros.photo',$membro) }}" alt="Foto de {{ $membro->name }}">
-@else<span class="avatar member-photo" aria-hidden="true">{{ mb_substr($membro->name,0,1) }}</span>
+@if($membro->foto && Storage::disk('local')->exists('membros/'.basename($membro->foto)))<span class="member-portrait" style="{{ $portraitStyles[basename($membro->foto)] ?? '' }}"><img class="member-photo {{ isset($portraitStyles[basename($membro->foto)]) ? 'member-photo-framed' : '' }}" src="{{ route('membros.photo',$membro) }}" alt="Foto de {{ $membro->name }}" width="144" height="144" loading="lazy" decoding="async"></span>
+@else<span class="avatar member-portrait member-initial" aria-hidden="true">{{ mb_substr($membro->name,0,1) }}</span>
 @endif<h3>{{ $membro->name }}</h3></div>
             <dl>@if($membro->email)<div><dt>E-mail</dt><dd><a href="mailto:{{ $membro->email }}">{{ $membro->email }}</a></dd></div>@endif
 @foreach(['telefone'=>'Telefone','aniversario'=>'Aniversário','endereco'=>'Endereço','profissao'=>'Profissão','filhos'=>'Família / filhos'] as $field=>$label)

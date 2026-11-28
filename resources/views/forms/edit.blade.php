@@ -15,7 +15,7 @@
             <div class="field-wrap full"><label for="closes_at">Receber respostas até (opcional)</label><input class="field" id="closes_at" type="datetime-local" name="closes_at" value="{{ old('closes_at',$form->closes_at?->format('Y-m-d\TH:i')) }}"><p class="help">Horário de Brasília. Sem prazo, o formulário recebe respostas enquanto estiver aberto.</p></div>
         </section>
         <section class="stack" aria-labelledby="questions-title">
-            <div class="section-heading"><h2 id="questions-title">Perguntas</h2>@if(!$locked)<button class="btn" type="button" @click="participationTemplate()">Usar modelo de participação</button>@endif</div>
+            <div class="section-heading form-builder-heading"><h2 id="questions-title">Perguntas</h2>@if(!$locked)<button class="btn" type="button" @click="participationTemplate()">Usar modelo de participação</button>@endif</div>
             <p class="help">O nome e a conta do membro são registrados com a resposta.</p>
             @if($locked)<div class="panel"><p class="muted">As perguntas são preservadas porque este formulário já recebeu respostas.</p><ol class="question-summary">@foreach($form->fields as $field)<li>{{ $field['label'] }} · {{ \App\Models\CommunityForm::FIELD_TYPES[$field['type']] }}</li>@endforeach</ol></div>
             @else

@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <div class="login-card">
+    <p class="eyebrow">Minha conta</p><h1>Definir nova senha</h1><p class="help">Escolha uma senha exclusiva para sua conta.</p>
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 
@@ -36,4 +38,6 @@
             </x-primary-button>
         </div>
     </form>
+    <p class="login-foot"><a class="text-link" href="{{ route('login') }}">Voltar ao acesso</a></p>
+    </div>
 </x-guest-layout>

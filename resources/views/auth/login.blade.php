@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="login-card">
-        <div class="module-icon"><x-icon name="lock"/></div>
+        <div class="module-icon login-icon"><x-icon name="lock"/></div>
         <p class="eyebrow">Bem-vindo à IBRSP</p>
         <h1>Área de membros</h1>
         <p class="muted" style="margin-top:14px">Entre para acompanhar a vida da nossa igreja.</p>
@@ -10,7 +10,7 @@
         <x-auth-session-status class="mb-4" :status="session('status')" />
         <form method="POST" action="{{ route('login') }}">
             @csrf
-            <div class="field-wrap"><label for="email">E-mail</label><input class="field" id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"><x-input-error :messages="$errors->get('email')" class="mt-2"/></div>
+            <div class="field-wrap"><label for="email">E-mail</label><input class="field" id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false"><x-input-error :messages="$errors->get('email')" class="mt-2"/></div>
             <div class="field-wrap"><label for="password">Senha</label><input class="field" id="password" type="password" name="password" required autocomplete="current-password"><x-input-error :messages="$errors->get('password')" class="mt-2"/></div>
             <label class="check-label" for="remember"><input id="remember" type="checkbox" name="remember">Manter minha sessão neste dispositivo</label>
             <button class="btn btn-primary" type="submit">Entrar</button>

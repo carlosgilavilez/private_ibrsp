@@ -2,6 +2,10 @@
 
 ## Prioridade definida por Carlos
 
+27/11/2026: toda a aplicação deve ser elegante e amigável em telefone. Revisar e testar todos os módulos, com Admin/Membro, largura pequena e grande, sem transbordamentos, títulos comprimidos ou ações difíceis de tocar. Conservar o degradê e os retratos aprovados. Ver resultados e limites de emulação em docs/ESTILOS.md e docs/ESTADO_PROJETO.md.
+
+Diretório, correção de 27/11/2026: carregar 40 fichas por página para reduzir a paginação; ampliar os retratos e uniformizar o enquadramento dos rostos, aproximando ou afastando cada imagem quando necessário. Preservar originais, associações verificadas e privacidade. Atualizar e sincronizar as skills correspondentes.
+
 Área de membros de IBRSP em português, identidade coerente com a web, demonstração no hosting próprio com domínio temporário, transferência posterior a HostGator, manutenção de contexto por quatro skills: projeto, operação automatizada, atualização e inspeção de estilos.
 
 Correções expressas de 27/11/2026: entregar em URL temporária Hostinger, não localhost; incorporar os conteúdos reais verificáveis dos grupos WhatsApp IBRSP dentro da área autenticada; reproduzir o degradê de fundo da web original. Carlos propôs https://reformadasp.org/membros/ como entrada no WordPress, possivelmente por iframe. A compatibilidade de autenticação ainda precisa ser comprovada. Não atribuir membresia ou permissões apenas pela participação em grupos.

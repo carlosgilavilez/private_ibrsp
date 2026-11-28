@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Member;
+use App\Support\MemberPortraits;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -39,7 +40,7 @@ class MembroController extends Controller
     /**
      * Muestra una lista paginada de los miembros activos, con funcionalidad de búsqueda.
      */
-    public function index(Request $request): View
+    public function index(Request $request, MemberPortraits $portraits): View
     {
         // $search = trim((string) $request->query('search'));
 
@@ -48,7 +49,7 @@ class MembroController extends Controller
         $membros = Member::directory()
             ->when($search, fn ($q) => $q->where('name', 'like', '%'.$search.'%'))
             ->orderBy('name')
-            ->paginate(12)->withQueryString();
+            ->paginate(40)->withQueryString();
 
         // La vista original no tenía búsqueda, así que la eliminamos por ahora para que coincida.
         // Si se necesita búsqueda, el código anterior es un buen punto de partida.
@@ -56,7 +57,9 @@ class MembroController extends Controller
         // ->paginate(15)
         // ->withQueryString();
 
-        return view('membros.index', compact('membros', 'search'));
+        $portraitStyles = $portraits->styles();
+
+        return view('membros.index', compact('membros', 'search', 'portraitStyles'));
     }
 
     /**
