@@ -7,7 +7,7 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 Carlos pidió una vista más minimalista y formularios de oración/inscripción en ventanas modales con fondo semitransparente. Mantener acceso autenticado, privacidad y validación dentro del diálogo; conservar una página funcional si JavaScript no está disponible. Consultar el estado para distinguir diseño local y publicación comprobada.
 
-La entrada también debe ser minimalista: Carlos señaló exceso de texto. Conservar logo y acceso en una tarjeta centrada con el degradado original, sin bloques promocionales; mantener las ayudas y mensajes funcionales imprescindibles.
+Entrada: Carlos quiere conservar el formulario a un lado como estaba originalmente, con el panel verde/logo al otro; rechazó la tarjeta centrada. Reducir texto y adornos sin sustituir esa distribución. En móvil, logo compacto encima del formulario. Mantener el degradado y ayudas funcionales imprescindibles.
 
 Las cuentas genéricas de revisión deben tener nombres genéricos: el administrador vigente se llama Administrador IBRSP. No usar el nombre personal de Carlos en esa cuenta ni atribuirle personalmente los comunicados importados. Conservar los nombres reales del directorio y los vínculos de autoría; la cabecera y los comunicados leen el nombre de users.
 
@@ -18,6 +18,8 @@ Preferencias del directorio confirmadas el 27/11/2026: 40 fichas por página y r
 Corrección vigente del 28/11/2026: dos módulos principales, **Orações** (corazón) y **Participação em atividades**. Formulários deja de ser el módulo principal. Orações incluye formulario, seguimiento, impresión y descarga PDF según audiencia; actividades conserva los formularios configurables y sus respuestas privadas. Mantener previsualización autenticada con FilePreview donde haya archivos.
 
 El administrador genérico necesita «Ver como membro», con permisos efectivos de miembro en el servidor y regreso a administración. La vista usa la misma cuenta y una preferencia de sesión; no cambia roles, identidad ni contraseñas. No mostrarle pedidos privados ajenos, borradores o gestión administrativa durante esa vista.
+
+Al alternar Admin/Membro, Carlos exige permanecer en la página del módulo actual, conservando filtros, paginación y ancla. Início se mantiene en Início, pero no es el destino general del botón. Si la pantalla es exclusiva de administración, usar la vista accesible del mismo módulo; Usuarios remite al perfil propio cuando se entra como miembro. El regreso desde un 403 debe restaurar la página administrativa solicitada.
 
 Carlos pidió un poco de gris suave en fondos y bordes, manteniendo predominante el verde y el degradado original. Para WhatsApp eligió publicar automáticamente los avisos detectados y funcionar con su computadora apagada. Consultar el estado de la conexión real: una tarea de Codex o un lector de la laptop no satisface esa independencia. Conservar procedencia y evitar duplicados sin convertir motivos privados de oración en comunicados.
 

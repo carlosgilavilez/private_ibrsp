@@ -2,7 +2,9 @@
 
 ## Prioridade definida por Carlos
 
-28/11/2026, correção da entrada: reduzir o excesso de texto também na página de acesso. Conservar o logo e o formulário como foco, com o degradê aprovado e um cartão compacto; remover blocos promocionais sem eliminar mensagens funcionais ou ações de acesso.
+28/11/2026: o botão Admin/Membro conserva a página/módulo atual em ambas as direções, incluindo filtros, paginação e âncora. Não redirecionar sempre ao início. Se a página de gestão não existir para membros, escolher a vista permitida do mesmo módulo; preservar privacidade. Usuários e acessos remete ao perfil próprio no modo membro.
+
+28/11/2026, correção vigente da entrada: Carlos rejeitou o cartão central e pediu conservar o formulário ao lado, como na distribuição original. Painel verde/logo à esquerda e formulário à direita em escritorio; reduzir textos e adornos nessa estrutura, preservando degradê, mensagens funcionais e ações de acesso. Em telefone, logo compacto sobre o formulário.
 
 28/11/2026: visual um pouco mais minimalista, com menos adornos e textos repetidos. Pedido de oração e inscrição nas atividades devem abrir em pop-up com fundo semitransparente, validação na própria janela, foco/teclado acessíveis e uso confortável em telefone. Preservar autenticação, audiência, anexos e acesso normal sem JavaScript.
 

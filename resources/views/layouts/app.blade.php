@@ -26,11 +26,11 @@
             <span class="topbar-note">Igreja Batista Reformada de São Paulo</span>
             <div class="account"><span class="avatar" aria-hidden="true">{{ mb_substr(auth()->user()->name,0,1) }}</span><a class="account-name" href="{{ route('profile.edit') }}">{{ auth()->user()->name }}</a><form method="POST" action="{{ route('logout') }}">
 @csrf<button class="text-link" type="submit">Sair</button></form>
-                @if(auth()->user()->isAdministrator())<form class="account-view-switch" method="POST" action="{{ route('member-view.start') }}">@csrf<button class="btn" type="submit"><x-icon name="users"/>Ver como membro</button></form>@endif
+                @if(auth()->user()->isAdministrator())<form data-member-view-switch class="account-view-switch" method="POST" action="{{ route('member-view.start') }}">@csrf<input type="hidden" name="return_to" value="{{ request()->getRequestUri() }}"><button class="btn" type="submit"><x-icon name="users"/>Ver como membro</button></form>@endif
             </div>
         </header>
         @if(auth()->user()->isViewingAsMember())
-            <div class="member-view-banner" role="status"><div><strong>Visualizando como membro</strong><p>Você está usando a área com o acesso de um membro padrão.</p></div><form method="POST" action="{{ route('member-view.stop') }}">@csrf @method('DELETE')<button class="btn" type="submit">Voltar à administração</button></form></div>
+            <div class="member-view-banner" role="status"><div><strong>Visualizando como membro</strong><p>Você está usando a área com o acesso de um membro padrão.</p></div><form data-member-view-switch method="POST" action="{{ route('member-view.stop') }}">@csrf @method('DELETE')<input type="hidden" name="return_to" value="{{ request()->getRequestUri() }}"><button class="btn" type="submit">Voltar à administração</button></form></div>
         @endif
         <main id="conteudo" class="page">
             @if(session('status') || session('success'))<div class="flash" role="status">{{ session('status') === 'profile-updated' ? 'Perfil atualizado.' : (session('status') === 'password-updated' ? 'Senha atualizada.' : (session('status') ?? session('success'))) }}</div>

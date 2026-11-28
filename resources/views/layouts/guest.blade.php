@@ -10,11 +10,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-<div class="guest guest-minimal">
-    <main class="guest-content">
-        <a class="entry-brand" href="https://reformadasp.org/"><img src="{{ asset('images/logo-ibrsp.png') }}" alt="Igreja Batista Reformada de São Paulo"></a>
-        {{ $slot }}
-    </main>
+<div class="guest guest-lateral">
+    <aside class="guest-brand">
+        <a href="https://reformadasp.org/"><img class="brand-logo" src="{{ asset('images/logo-ibrsp.png') }}" alt="Igreja Batista Reformada de São Paulo"></a>
+        <div class="guest-message"><h2>Caminhamos juntos,<br> firmados na mesma fé.</h2></div>
+        <p class="brand-footer">Soli Deo Gloria</p>
+    </aside>
+    <main class="guest-content">{{ $slot }}</main>
 </div>
 </body>
 </html>

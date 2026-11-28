@@ -26,6 +26,7 @@ paths = [
     'app/Http/Controllers/CommunityFormController.php', 'app/Http/Controllers/PrayerRequestController.php',
     'app/Support/PrayerPdf.php', 'routes/web.php', 'composer.json', 'composer.lock',
     'resources/views/layouts/app.blade.php', 'resources/views/layouts/portal-nav.blade.php',
+    'resources/views/layouts/guest.blade.php', 'resources/views/auth/login.blade.php',
     'resources/views/errors/403.blade.php', 'resources/views/dashboard.blade.php',
     'resources/views/forms/attachment.blade.php', 'resources/views/forms/edit.blade.php',
     'resources/views/forms/index.blade.php', 'resources/views/forms/responses.blade.php',

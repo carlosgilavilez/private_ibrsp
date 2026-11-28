@@ -9,6 +9,8 @@ Instrucción permanente de Carlos del 28/11/2026: mantener siempre actualizadas 
 
 Conservar la nueva preferencia minimalista, incluida la entrada con poco texto, y los formularios de oración/inscripción en pop-up con fondo semitransparente. Registrar pruebas de teclado, pantalla pequeña, errores que conservan los campos y envío real en base de ensayo; no confundir esos datos sintéticos con datos de la iglesia. Reducir texto promocional no elimina avisos funcionales como revisión, datos ficticios o correo inactivo.
 
+La tarjeta central de acceso fue rechazada por Carlos: sustituir esa instrucción anterior por la distribución lateral original, formulario a la derecha y panel verde/logo a la izquierda. Registrar minimalismo como reducción de texto en esa estructura; no presentar la versión centrada como aprobada.
+
 Conservar la corrección de identidad: las cuentas genéricas de revisión usan nombres genéricos, con Administrador IBRSP para la cuenta administrativa. Al registrar una corrección, distinguir nombre de la cuenta, autoría relacionada y ficha real del directorio; no sustituir datos reales ni publicar credenciales.
 
 Registrar la preferencia por toda la aplicación elegante y amigable en teléfono, con resultados por ruta, perfil y anchura efectivamente medida. Distinguir medición de geometría, captura visual, interacción y prueba en dispositivo físico; no llamar teléfono real a un viewport emulado. Guardar reportes de QA sin valores de formularios, nombres, fotos, respuestas o contactos privados. Conservar el estado de otras tareas mientras se ejecuta esta revisión.
@@ -18,6 +20,8 @@ Registrar y preservar las preferencias del directorio: 40 fichas por página y r
 La corrección del 28/11/2026 sustituye la jerarquía anterior: **Orações** (corazón) y **Participação em atividades** son módulos principales separados. Formulários deja de ser su padre. Registrar formulario, seguimiento e impresión/PDF de oraciones con audiencia, formularios de actividades y previsualización autenticada donde haya archivos. Distinguir modelo/borrador, actividad real, respuesta y publicación; no convertir una plantilla de Drive con ejemplos en un evento real.
 
 Conservar «Ver como membro» para el administrador genérico, con restricciones efectivas de miembro sin cambiar su rol real. Registrar por separado implementación, pruebas y publicación. Guardar el gris suave pedido en fondos/bordes, con verde y degradado predominantes. Para WhatsApp, guardar las decisiones de publicación automática y funcionamiento con la computadora apagada; distinguir receptor preparado, servicio permanente instalado y sesión realmente conectada. No declarar automatización activa sin recepción comprobada.
+
+Registrar la corrección del botón de vista: conservar la página/módulo, filtros, paginación y ancla al cambiar en ambas direcciones; Início solo continúa en Início cuando ese era el contexto. Diferenciar el caso común del destino permitido de una pantalla exclusiva de administración, sin relajar privacidad.
 
 Carlos corrigió la continuidad: terminar/verificar una tarea y seguir con las demás autorizadas. Registrar bloqueos por tarea y conservar la autorización vigente; el acceso pendiente a Drive no convierte el resto del proyecto en bloqueado. Anotar el navegador y la cuenta realmente comprobados sin confundir sesiones de Chrome/Codex.
 

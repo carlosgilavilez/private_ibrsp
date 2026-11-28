@@ -4,6 +4,8 @@ Correção vigente de Carlos em 28/11/2026: separar em dois módulos principais,
 
 Carlos exige continuidade: terminar e verificar uma tarefa e seguir com as demais já autorizadas. Um bloqueio do Drive não bloqueia a implementação independente. Registrar a dependência concreta e o estado de cada tarefa. Respeitar interrupções obrigatórias das ferramentas e retomar pendentes no próximo turno. Preferir Codex; Chrome existente foi autorizado para a consulta do Drive da igreja. Contas abertas num navegador não comprovam login no outro.
 
+Entrada: Carlos rejeitou o cartão central; conservar painel verde/logo à esquerda e formulário à direita, com menos texto. Ao alternar Admin/Membro, conservar a página do módulo, filtros, paginação e âncora; não redirecionar sempre ao início. Para telas exclusivas da administração, usar a vista permitida do módulo e preservar privacidade.
+
 Este projeto pertence à Igreja Batista Reformada de São Paulo. A aplicação é Laravel 12/Blade e deve permanecer em português brasileiro. A web pública de referência é https://reformadasp.org/. Igreja Palma é somente uma referência: não compartilhar bases, documentos ou identidades entre as igrejas.
 
 Antes de continuar, ler `docs/ESTADO_PROJETO.md`. Consultar `docs/REQUISITOS_E_FONTES.md` para o alcance e `docs/OPERACAO.md` para instalação e testes. As quatro skills canônicas estão em `skills/ibrsp-*`; suas cópias pessoais são instaladas por `scripts/install-skills.ps1`.

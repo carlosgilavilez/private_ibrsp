@@ -279,23 +279,18 @@ input[type=checkbox],input[type=radio] { color:var(--green); border-color:#a6b39
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; scroll-behavior:auto!important; } }
 
-.guest.guest-minimal { display:flex; align-items:center; justify-content:center; min-height:100vh; min-height:100svh; padding:32px 24px; background-color:var(--green-dark); background-image:var(--brand-gradient); }
-.guest-minimal .guest-content { display:block; width:100%; max-width:440px; padding:32px 34px 24px; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 16px 48px #15231822; }
-.entry-brand { display:block; width:230px; max-width:100%; margin:0 auto 26px; }
-.entry-brand img { display:block; width:100%; height:auto; }
-.guest-minimal .login-card { max-width:none; }
-.guest-minimal h1 { text-align:center; font-size:1.85rem; }
-.login-review { margin-top:8px; color:var(--muted); font-size:.8125rem; text-align:center; line-height:1.6; }
-.guest-minimal .login-card form { margin-top:24px; }
+.guest-lateral .guest-brand h2 { margin:0; font-size:clamp(2.1rem,3.6vw,3.4rem); }
+.guest-lateral h1 { font-size:2.1rem; }
+.login-review { margin-top:8px; color:var(--muted); font-size:.8125rem; line-height:1.6; }
+.guest-lateral .login-card form { margin-top:24px; }
 .login-options { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 14px; font-size:.8125rem; }
 .login-options .check-label,.login-options .text-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 0; }
-.guest-minimal .login-card .btn-primary { min-height:48px; margin-top:16px; }
-.login-site-link { display:flex; justify-content:center; margin-top:16px; font-size:.8125rem; }
+.guest-lateral .login-card .btn-primary { min-height:48px; margin-top:16px; }
+.login-site-link { display:flex; margin-top:16px; font-size:.8125rem; }
 .login-site-link .text-link { display:inline-flex; align-items:center; min-height:44px; }
-@media (max-width:480px) {
-    .guest.guest-minimal { padding:24px 16px; }
-    .guest-minimal .guest-content { padding:28px 24px 20px; border-radius:12px; }
-    .entry-brand { width:210px; margin-bottom:24px; }
-    .guest-minimal h1 { font-size:1.7rem; }
+@media (max-width:700px) {
+    .guest-lateral .guest-message { display:none; }
+    .guest-lateral .guest-brand { padding:20px 24px; gap:0; }
+    .guest-lateral .guest-content { flex:1; padding:28px 24px 36px; }
+    .guest-lateral h1 { font-size:1.9rem; }
 }
-@media (max-width:359px) { .guest-minimal .guest-content { padding:24px 20px 16px; } }
