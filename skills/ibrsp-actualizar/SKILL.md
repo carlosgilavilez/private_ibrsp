@@ -7,7 +7,7 @@ description: Guardar instrucciones, correcciones, decisiones, resultados y pendi
 
 Instrucción permanente de Carlos del 28/11/2026: mantener siempre actualizadas las skills. Incorporar nuevas instrucciones y correcciones en el mismo avance, sin esperar a que vuelva a pedirlo. Tras trabajo significativo actualizar el estado comprobado, revisar las cuatro skills y sincronizar/validar las modificadas; no repetir todo el diario ni cambiar archivos sin necesidad. Esta obligación no significa que una conexión o publicación pendiente esté terminada.
 
-Conservar la nueva preferencia minimalista y los formularios de oración/inscripción en pop-up con fondo semitransparente. Registrar pruebas de teclado, pantalla pequeña, errores que conservan los campos y envío real en base de ensayo; no confundir esos datos sintéticos con datos de la iglesia.
+Conservar la nueva preferencia minimalista, incluida la entrada con poco texto, y los formularios de oración/inscripción en pop-up con fondo semitransparente. Registrar pruebas de teclado, pantalla pequeña, errores que conservan los campos y envío real en base de ensayo; no confundir esos datos sintéticos con datos de la iglesia. Reducir texto promocional no elimina avisos funcionales como revisión, datos ficticios o correo inactivo.
 
 Conservar la corrección de identidad: las cuentas genéricas de revisión usan nombres genéricos, con Administrador IBRSP para la cuenta administrativa. Al registrar una corrección, distinguir nombre de la cuenta, autoría relacionada y ficha real del directorio; no sustituir datos reales ni publicar credenciales.
 

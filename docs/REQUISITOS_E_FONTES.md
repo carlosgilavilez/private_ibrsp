@@ -2,6 +2,8 @@
 
 ## Prioridade definida por Carlos
 
+28/11/2026, correção da entrada: reduzir o excesso de texto também na página de acesso. Conservar o logo e o formulário como foco, com o degradê aprovado e um cartão compacto; remover blocos promocionais sem eliminar mensagens funcionais ou ações de acesso.
+
 28/11/2026: visual um pouco mais minimalista, com menos adornos e textos repetidos. Pedido de oração e inscrição nas atividades devem abrir em pop-up com fundo semitransparente, validação na própria janela, foco/teclado acessíveis e uso confortável em telefone. Preservar autenticação, audiência, anexos e acesso normal sem JavaScript.
 
 28/11/2026: manter sempre atualizadas as quatro skills depois de instruções, correções e avanços significativos, com estado comprovado e sincronização das modificadas. Verde predominante e degradê original, com um pouco de cinza suave. O administrador genérico deve poder ver a aplicação como membro comum, com restrições efetivas de membro e retorno à administração.

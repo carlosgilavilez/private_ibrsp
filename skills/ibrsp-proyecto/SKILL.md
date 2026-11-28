@@ -7,6 +7,8 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 Carlos pidió una vista más minimalista y formularios de oración/inscripción en ventanas modales con fondo semitransparente. Mantener acceso autenticado, privacidad y validación dentro del diálogo; conservar una página funcional si JavaScript no está disponible. Consultar el estado para distinguir diseño local y publicación comprobada.
 
+La entrada también debe ser minimalista: Carlos señaló exceso de texto. Conservar logo y acceso en una tarjeta centrada con el degradado original, sin bloques promocionales; mantener las ayudas y mensajes funcionales imprescindibles.
+
 Las cuentas genéricas de revisión deben tener nombres genéricos: el administrador vigente se llama Administrador IBRSP. No usar el nombre personal de Carlos en esa cuenta ni atribuirle personalmente los comunicados importados. Conservar los nombres reales del directorio y los vínculos de autoría; la cabecera y los comunicados leen el nombre de users.
 
 Carlos exige una experiencia elegante y amigable en teléfono para toda la aplicación, con pruebas de navegación y formularios por perfil. La referencia reusable está en ibrsp-estilos; consultar docs/ESTILOS.md y el estado para las anchuras y pantallas efectivamente verificadas, conservando el degradado y los retratos aprobados.
@@ -18,6 +20,10 @@ Corrección vigente del 28/11/2026: dos módulos principales, **Orações** (cor
 El administrador genérico necesita «Ver como membro», con permisos efectivos de miembro en el servidor y regreso a administración. La vista usa la misma cuenta y una preferencia de sesión; no cambia roles, identidad ni contraseñas. No mostrarle pedidos privados ajenos, borradores o gestión administrativa durante esa vista.
 
 Carlos pidió un poco de gris suave en fondos y bordes, manteniendo predominante el verde y el degradado original. Para WhatsApp eligió publicar automáticamente los avisos detectados y funcionar con su computadora apagada. Consultar el estado de la conexión real: una tarea de Codex o un lector de la laptop no satisface esa independencia. Conservar procedencia y evitar duplicados sin convertir motivos privados de oración en comunicados.
+
+Carlos espera que un aviso nuevo del grupo autorizado llegue al sistema sin pedirlo cada vez. Distinguir acceso a su WhatsApp de vigilancia permanente: una sesión abierta no mantiene al agente ejecutándose ni crea el disparador de recepción. Explicar el estado instalado con claridad; no prometer que se está mirando continuamente por disponer de acceso al navegador.
+
+Carlos preguntó por un sistema separado conectado a su WhatsApp y al hosting. La propuesta investigada es puente en VPS → receptor autenticado en Laravel → Comunicados, manteniendo el portal en el hosting vigente. WAHA es un candidato, no una elección aprobada: conexión por QR y webhooks, cliente no oficial con riesgo de bloqueo. La API oficial de grupos tiene requisitos y límites; consultar docs/OPERACAO.md. La pregunta no autoriza contratar un VPS ni vincular una nueva sesión.
 
 Carlos pidió completar y verificar una tarea y continuar con las otras autorizadas. También exige mantener siempre actualizadas las skills: después de instrucciones, correcciones o avances importantes, aplicar ibrsp-actualizar y sincronizar las copias personales cuando cambien sus instrucciones. La consulta pendiente de Drive no bloquea trabajo independiente. Preferir Codex; autorizó Chrome existente para revisar la cuenta de la iglesia. Verificar la cuenta exacta: Site IBRSP compartida con su Gmail personal no equivale al Drive completo institucional. Una cuenta abierta en Chrome puede requerir su propio login y verificación en Codex.
 

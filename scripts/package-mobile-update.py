@@ -4,8 +4,11 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import hashlib
 import json
+import sys
 
 root = Path(__file__).resolve().parent.parent
+assert set(sys.argv[1:]) <= {'--entry-only'}, 'Unknown option'
+entry_only = '--entry-only' in sys.argv
 now = datetime.now(timezone.utc)
 paths = [
     'app/Http/Controllers/MembroController.php',
@@ -30,16 +33,19 @@ paths = [
     'resources/views/components/auth-session-status.blade.php',
     'resources/views/components/modal.blade.php',
 ]
+if entry_only:
+    paths = ['resources/css/app.css', 'resources/views/layouts/guest.blade.php', 'resources/views/auth/login.blade.php']
 files = {'ibrsp-app/' + p: root / p for p in paths}
 # The framing map is private presentation metadata for portraits already on this server.
 framing = root / 'storage/app/private/membros/portrait-framing.json'
-if framing.is_file():
+if not entry_only and framing.is_file():
     files['ibrsp-app/storage/app/private/membros/portrait-framing.json'] = framing
 files.update({'public_html/build/' + p.relative_to(root / 'public/build').as_posix(): p
               for p in (root / 'public/build').rglob('*') if p.is_file()})
 release_dir = root / 'storage/app/private/releases'
 release_dir.mkdir(parents=True, exist_ok=True)
-output = release_dir / f'ibrsp-mobile-ui-{now:%Y%m%d-%H%M%S}.zip'
+prefix = 'ibrsp-entry-ui' if entry_only else 'ibrsp-mobile-ui'
+output = release_dir / f'{prefix}-{now:%Y%m%d-%H%M%S}.zip'
 with ZipFile(output, 'x', compression=ZIP_DEFLATED) as archive:
     for name, source in files.items():
         assert '.env' not in name and not name.endswith(('.sqlite', '.db'))
@@ -50,8 +56,10 @@ report = {
     'archive': str(output), 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
     'bytes': output.stat().st_size, 'files': len(files),
     'database_included': False, 'environment_included': False,
+    'entry_only': entry_only,
+    'css': json.loads((root / 'public/build/manifest.json').read_text(encoding='utf-8'))['resources/css/app.css']['file'],
 }
-report_dir = root / 'storage/app/private/project-context/mobile-20261127'
+report_dir = root / ('storage/app/private/project-context/entry-20261128' if entry_only else 'storage/app/private/project-context/mobile-20261127')
 report_dir.mkdir(parents=True, exist_ok=True)
 (report_dir / 'release-report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 print(json.dumps(report, indent=2))
