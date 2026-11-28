@@ -81,6 +81,8 @@ Foi perguntado se Carlos tem outro servidor ou prefere avaliar um VPS novo. Refe
 
 **Skills: obrigação permanente.** Carlos reafirmou «Actuliza siempre las skills» em 28/11. Atualizar estado depois de cada avanço importante/instrução, revisar as quatro skills, corrigir decisões substituídas e validar/sincronizar as modificadas, sem esperar outra solicitação. As quatro foram atualizadas com as decisões vigentes, validadas com quick_validate.py e sincronizadas para as cópias pessoais com SHA256 conferido, inclusive após os pedidos de pop-ups/minimalismo.
 
+**GitHub desta etapa:** código e skills enviados na branch codex/formularios-previsualizaciones, commit `717c56aa2c2358e36f01f524de092c909a68fdde`, head remoto conferido. A revisão de 218 arquivos encontrou zero correspondências com segredos privados; nenhum banco, fonte, foto ou release foi versionado. O relatório privado `project-context/activities-20261128/git-publication.json` guarda também o head final de documentação e o resultado do alinhamento de metadados local, preservando arquivos e referências históricas.
+
 ## Pausa anterior solicitada por Carlos — 27/11/2026
 
 Carlos pidió pausar para apagar el equipo. No continuar desarrollo, navegador, Git ni nuevas autenticaciones hasta que indique retomar. Formulários, Orações y los visores PDF/Word/PowerPoint ya están publicados y verificados en Hostinger. Las cuatro skills están sincronizadas y validadas. GitHub recibió el commit b3d936b84bb5b0907302ba4bb1df54909cab6242 en codex/formularios-previsualizaciones; el head remoto fue comprobado y la copia privada de publicación quedó limpia.
