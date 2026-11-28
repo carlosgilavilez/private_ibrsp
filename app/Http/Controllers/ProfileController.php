@@ -43,7 +43,7 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        abort_if($request->user()->isAdministrator() && \App\Models\User::administrators()->count() <= 1, 403, 'Mantenha ao menos um administrador ativo.');
+        abort_if($request->user()->isAdministratorAccount() && \App\Models\User::administrators()->count() <= 1, 403, 'Mantenha ao menos um administrador ativo.');
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);

@@ -34,60 +34,60 @@ class CommunityFormsTest extends TestCase
 
     public function test_forms_and_attachments_require_authentication(): void
     {
-        foreach (['/formularios', '/formularios/novo', '/formularios/1', '/formularios/1/respostas', '/formularios/1/exportar', '/formularios/arquivos/1', '/formularios/arquivos/1/visualizar', '/formularios/arquivos/1/download'] as $url) {
+        foreach (['/atividades', '/atividades/novo', '/atividades/1', '/atividades/1/respostas', '/atividades/1/exportar', '/atividades/arquivos/1', '/atividades/arquivos/1/visualizar', '/atividades/arquivos/1/download'] as $url) {
             $this->get($url)->assertRedirect('/login');
         }
     }
 
-    public function test_prayer_lives_under_the_forms_module(): void
+    public function test_prayers_and_activity_participation_are_separate_modules(): void
     {
-        $this->actingAs($this->person())->get('/formularios')->assertOk()->assertSee('Formulários')->assertSee('Orações')->assertSee(route('prayers.create'), false);
-        $this->get('/oracao')->assertOk()->assertSee(route('forms.index'), false)->assertSee('Orações');
-        $this->get('/oracao/novo')->assertOk()->assertSee(route('forms.index'), false);
+        $this->actingAs($this->person())->get('/atividades')->assertOk()->assertSee('Participação em atividades')->assertDontSee('form-tile-prayer');
+        $this->get('/oracao')->assertOk()->assertSee('Orações')->assertSee(route('prayers.create'), false)->assertSee('Imprimir pedidos')->assertSee('Baixar PDF');
+        $this->get('/oracao/novo')->assertOk()->assertSee(route('prayers.index'), false);
     }
 
     public function test_only_leadership_can_create_manage_and_read_all_responses(): void
     {
         $form = $this->form($this->person('Admin'));
         $this->actingAs($this->person());
-        $this->get('/formularios/novo')->assertForbidden();
-        $this->post('/formularios', [])->assertForbidden();
-        $this->get('/formularios/'.$form->id.'/editar')->assertForbidden();
-        $this->put('/formularios/'.$form->id, [])->assertForbidden();
-        $this->get('/formularios/'.$form->id.'/respostas')->assertForbidden();
-        $this->get('/formularios/'.$form->id.'/exportar')->assertForbidden();
-        $this->delete('/formularios/'.$form->id)->assertForbidden();
+        $this->get('/atividades/novo')->assertForbidden();
+        $this->post('/atividades', [])->assertForbidden();
+        $this->get('/atividades/'.$form->id.'/editar')->assertForbidden();
+        $this->put('/atividades/'.$form->id, [])->assertForbidden();
+        $this->get('/atividades/'.$form->id.'/respostas')->assertForbidden();
+        $this->get('/atividades/'.$form->id.'/exportar')->assertForbidden();
+        $this->delete('/atividades/'.$form->id)->assertForbidden();
     }
 
     public function test_leader_can_prepare_draft_with_custom_questions_and_publish_it(): void
     {
-        $this->actingAs($this->person('Líder'))->get('/formularios/novo')->assertOk();
+        $this->actingAs($this->person('Líder'))->get('/atividades/novo')->assertOk();
         $payload = ['title' => 'Confirmação de participação', 'category' => 'participacao', 'status' => 'rascunho', 'fields' => [
             ['label' => 'Dias de participação', 'type' => 'checkboxes', 'required' => '1', 'options' => "Sábado\nDomingo\nSábado"],
             ['label' => 'Observações', 'type' => 'textarea', 'required' => '0'],
         ]];
-        $this->post('/formularios', $payload)->assertSessionHasNoErrors()->assertRedirect();
+        $this->post('/atividades', $payload)->assertSessionHasNoErrors()->assertRedirect();
         $form = CommunityForm::firstOrFail();
         $this->assertSame(['Sábado', 'Domingo'], $form->fields[0]['options']);
         $this->assertTrue($form->fields[0]['required']);
-        $this->get('/formularios/'.$form->id)->assertOk();
-        $this->put('/formularios/'.$form->id, $payload + [])->assertSessionHasNoErrors();
-        $this->actingAs($this->person())->get('/formularios')->assertDontSee($form->title);
-        $this->get('/formularios/'.$form->id)->assertForbidden();
-        $this->actingAs($this->person('Admin'))->put('/formularios/'.$form->id, array_replace($payload,['status' => 'aberto']))->assertSessionHasNoErrors();
-        $this->actingAs($this->person())->get('/formularios/'.$form->id)->assertOk()->assertSee('Dias de participação');
+        $this->get('/atividades/'.$form->id)->assertOk();
+        $this->put('/atividades/'.$form->id, $payload + [])->assertSessionHasNoErrors();
+        $this->actingAs($this->person())->get('/atividades')->assertDontSee($form->title);
+        $this->get('/atividades/'.$form->id)->assertForbidden();
+        $this->actingAs($this->person('Admin'))->put('/atividades/'.$form->id, array_replace($payload,['status' => 'aberto']))->assertSessionHasNoErrors();
+        $this->actingAs($this->person())->get('/atividades/'.$form->id)->assertOk()->assertSee('Dias de participação');
     }
 
     public function test_required_questions_options_and_single_response_are_enforced(): void
     {
         $form = $this->form($this->person('Admin'));
         $this->actingAs($this->person());
-        $this->post('/formularios/'.$form->id.'/responder', [])->assertSessionHasErrors('answers.f_participar');
-        $this->post('/formularios/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Opção inventada']])->assertSessionHasErrors('answers.f_participar');
-        $this->post('/formularios/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim', 'intruso' => 'valor']])->assertSessionHasErrors('answers');
-        $this->post('/formularios/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim']])->assertSessionHasNoErrors()->assertRedirect('/formularios/'.$form->id);
-        $this->get('/formularios/'.$form->id)->assertOk()->assertSee('Sua resposta')->assertSee('Sim');
-        $this->post('/formularios/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Não']])->assertSessionHasErrors('answers');
+        $this->post('/atividades/'.$form->id.'/responder', [])->assertSessionHasErrors('answers.f_participar');
+        $this->post('/atividades/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Opção inventada']])->assertSessionHasErrors('answers.f_participar');
+        $this->post('/atividades/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim', 'intruso' => 'valor']])->assertSessionHasErrors('answers');
+        $this->post('/atividades/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim']])->assertSessionHasNoErrors()->assertRedirect('/atividades/'.$form->id);
+        $this->get('/atividades/'.$form->id)->assertOk()->assertSee('Sua resposta')->assertSee('Sim');
+        $this->post('/atividades/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Não']])->assertSessionHasErrors('answers');
         $this->assertDatabaseCount('form_responses', 1);
         $this->assertSame('Sim', $form->responses()->firstOrFail()->answers['f_participar']);
     }
@@ -100,31 +100,31 @@ class CommunityFormsTest extends TestCase
             ['key' => 'f_texto', 'label' => 'Observação', 'type' => 'text', 'required' => true, 'options' => []],
             ['key' => 'f_arquivo', 'label' => 'Documento', 'type' => 'file', 'required' => true, 'options' => []],
         ]);
-        $this->actingAs($author)->post('/formularios/'.$form->id.'/responder', ['answers' => [
+        $this->actingAs($author)->post('/atividades/'.$form->id.'/responder', ['answers' => [
             'f_texto' => 'RESPOSTA PRIVADA DE TESTE', 'f_arquivo' => UploadedFile::fake()->create('documento.pdf', 1, 'application/pdf'),
         ]])->assertSessionHasNoErrors();
         $attachment = FormAttachment::firstOrFail();
         Storage::disk('local')->assertExists($attachment->path);
-        $this->get('/formularios/arquivos/'.$attachment->id)->assertOk()->assertSee('Pré-visualização');
-        $this->get('/formularios/arquivos/'.$attachment->id.'/visualizar')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
-        $this->actingAs($this->person())->get('/formularios/'.$form->id)->assertOk()->assertDontSee('RESPOSTA PRIVADA DE TESTE');
-        foreach (['', '/visualizar', '/download'] as $suffix) $this->get('/formularios/arquivos/'.$attachment->id.$suffix)->assertForbidden();
-        $this->actingAs($admin)->get('/formularios/'.$form->id.'/respostas')->assertOk()->assertSee('RESPOSTA PRIVADA DE TESTE');
-        $this->get('/formularios/arquivos/'.$attachment->id.'/download')->assertOk();
+        $this->get('/atividades/arquivos/'.$attachment->id)->assertOk()->assertSee('Pré-visualização');
+        $this->get('/atividades/arquivos/'.$attachment->id.'/visualizar')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->actingAs($this->person())->get('/atividades/'.$form->id)->assertOk()->assertDontSee('RESPOSTA PRIVADA DE TESTE');
+        foreach (['', '/visualizar', '/download'] as $suffix) $this->get('/atividades/arquivos/'.$attachment->id.$suffix)->assertForbidden();
+        $this->actingAs($admin)->get('/atividades/'.$form->id.'/respostas')->assertOk()->assertSee('RESPOSTA PRIVADA DE TESTE');
+        $this->get('/atividades/arquivos/'.$attachment->id.'/download')->assertOk();
     }
 
     public function test_supporting_files_follow_form_visibility(): void
     {
         Storage::fake('local');
         $admin = $this->person('Admin');
-        $this->actingAs($admin)->post('/formularios', ['title' => 'Preparação reservada', 'category' => 'outro', 'status' => 'rascunho', 'fields' => [['label' => 'Pergunta', 'type' => 'text']], 'attachments' => [UploadedFile::fake()->create('apoio.pdf', 1, 'application/pdf')]])->assertSessionHasNoErrors();
+        $this->actingAs($admin)->post('/atividades', ['title' => 'Preparação reservada', 'category' => 'outro', 'status' => 'rascunho', 'fields' => [['label' => 'Pergunta', 'type' => 'text']], 'attachments' => [UploadedFile::fake()->create('apoio.pdf', 1, 'application/pdf')]])->assertSessionHasNoErrors();
         $form = CommunityForm::firstOrFail(); $file = FormAttachment::firstOrFail();
-        $this->actingAs($this->person())->get('/formularios/arquivos/'.$file->id.'/visualizar')->assertForbidden();
+        $this->actingAs($this->person())->get('/atividades/arquivos/'.$file->id.'/visualizar')->assertForbidden();
         $form->update(['status' => 'aberto']);
-        $this->get('/formularios/arquivos/'.$file->id)->assertOk()->assertSee('Pré-visualização');
-        $this->get('/formularios/arquivos/'.$file->id.'/visualizar')->assertOk();
+        $this->get('/atividades/arquivos/'.$file->id)->assertOk()->assertSee('Pré-visualização');
+        $this->get('/atividades/arquivos/'.$file->id.'/visualizar')->assertOk();
         $form->delete();
-        $this->get('/formularios/arquivos/'.$file->id.'/visualizar')->assertForbidden();
+        $this->get('/atividades/arquivos/'.$file->id.'/visualizar')->assertForbidden();
         Storage::disk('local')->assertExists($file->path);
     }
 
@@ -133,10 +133,10 @@ class CommunityFormsTest extends TestCase
         $form = $this->form($this->person('Admin'));
         $this->actingAs($this->person());
         $form->update(['closes_at' => now()->subMinute()]);
-        $this->post('/formularios/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim']])->assertForbidden();
+        $this->post('/atividades/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim']])->assertForbidden();
         $form->update(['closes_at' => null, 'status' => 'encerrado']);
-        $this->get('/formularios/'.$form->id)->assertOk()->assertSee('não está recebendo');
-        $this->post('/formularios/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim']])->assertForbidden();
+        $this->get('/atividades/'.$form->id)->assertOk()->assertSee('não está recebendo');
+        $this->post('/atividades/'.$form->id.'/responder', ['answers' => ['f_participar' => 'Sim']])->assertForbidden();
         $this->assertDatabaseCount('form_responses', 0);
     }
 
@@ -146,14 +146,14 @@ class CommunityFormsTest extends TestCase
         $member = $this->person(); $member->update(['name' => '=1+1']);
         $form->responses()->create(['user_id' => $member->id, 'answers' => ['f_participar' => 'Sim']]);
         $original = $form->fields;
-        $this->actingAs($admin)->put('/formularios/'.$form->id, ['title' => 'Atualizado', 'category' => 'participacao', 'status' => 'encerrado', 'fields' => [['label' => 'Substituição indevida', 'type' => 'text']]])->assertSessionHasNoErrors();
+        $this->actingAs($admin)->put('/atividades/'.$form->id, ['title' => 'Atualizado', 'category' => 'participacao', 'status' => 'encerrado', 'fields' => [['label' => 'Substituição indevida', 'type' => 'text']]])->assertSessionHasNoErrors();
         $this->assertSame($original, $form->fresh()->fields);
-        $export = $this->get('/formularios/'.$form->id.'/exportar')->assertOk();
+        $export = $this->get('/atividades/'.$form->id.'/exportar')->assertOk();
         $rows = explode("\n", trim($export->streamedContent()));
         $values = str_getcsv($rows[1], ';', '"', '');
         $this->assertSame("'=1+1", $values[1]);
         $this->assertSame('Sim', $values[2]);
-        $this->put('/formularios/'.$form->id, ['title' => 'Atualizado', 'category' => 'participacao', 'status' => 'rascunho'])->assertSessionHasErrors('status');
+        $this->put('/atividades/'.$form->id, ['title' => 'Atualizado', 'category' => 'participacao', 'status' => 'rascunho'])->assertSessionHasErrors('status');
     }
 
     public function test_office_previews_are_local_authenticated_and_not_served_as_html(): void

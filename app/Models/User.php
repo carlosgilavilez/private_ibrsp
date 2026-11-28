@@ -57,12 +57,36 @@ class User extends Authenticatable
 
     public function isAdministrator(): bool
     {
+        return $this->hasPortalRole(['Admin', 'Administrador']);
+    }
+
+    public function isAdministratorAccount(): bool
+    {
         return $this->hasAnyRole(['Admin', 'Administrador']);
+    }
+
+    public function isViewingAsMember(): bool
+    {
+        $request = request();
+
+        return $this->isAdministratorAccount()
+            && $request->hasSession()
+            && $request->user()?->is($this)
+            && $request->session()->get('member_view_user_id') === $this->getAuthIdentifier();
+    }
+
+    public function hasPortalRole(array $roles): bool
+    {
+        if ($this->isViewingAsMember()) {
+            return in_array('Membro', $roles, true) || in_array('Miembro', $roles, true);
+        }
+
+        return $this->hasAnyRole($roles);
     }
 
     public function canManageContent(): bool
     {
-        return $this->hasAnyRole(['Admin', 'Administrador', 'Líder', 'Lider']);
+        return $this->hasPortalRole(['Admin', 'Administrador', 'Líder', 'Lider']);
     }
 
     public function scopeDirectory($query)

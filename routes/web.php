@@ -5,11 +5,12 @@ use App\Http\Controllers\CommunityFormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\MembroController;
+use App\Http\Controllers\MemberViewController;
 use App\Http\Controllers\PrayerRequestController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\PrivateResponse;
+use App\Http\Middleware\PortalRole;
 use Illuminate\Support\Facades\Route;
-use Spatie\Permission\Middleware\RoleMiddleware;
 
 Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'login'));
 
@@ -19,25 +20,40 @@ Route::middleware(['auth', PrivateResponse::class])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::post('/visualizacao/membro', [MemberViewController::class, 'start'])->name('member-view.start');
+    Route::delete('/visualizacao/membro', [MemberViewController::class, 'stop'])->name('member-view.stop');
+
     Route::get('/membros', [MembroController::class, 'index'])->name('membros.index');
     Route::get('/membros/{membro}/foto', [MembroController::class, 'photo'])->name('membros.photo');
     Route::get('/comunicados', [AnnouncementController::class, 'index'])->name('announcements.index');
 
-    Route::get('/formularios', [CommunityFormController::class, 'index'])->name('forms.index');
-    Route::get('/formularios/novo', [CommunityFormController::class, 'create'])->name('forms.create');
-    Route::post('/formularios', [CommunityFormController::class, 'store'])->name('forms.store');
-    Route::get('/formularios/arquivos/{attachment}', [CommunityFormController::class, 'attachment'])->name('forms.attachment');
-    Route::get('/formularios/arquivos/{attachment}/visualizar', [CommunityFormController::class, 'preview'])->name('forms.preview');
-    Route::get('/formularios/arquivos/{attachment}/download', [CommunityFormController::class, 'download'])->name('forms.download');
-    Route::get('/formularios/{form}/editar', [CommunityFormController::class, 'edit'])->name('forms.edit');
-    Route::put('/formularios/{form}', [CommunityFormController::class, 'update'])->name('forms.update');
-    Route::get('/formularios/{form}/respostas', [CommunityFormController::class, 'responses'])->name('forms.responses');
-    Route::get('/formularios/{form}/exportar', [CommunityFormController::class, 'export'])->name('forms.export');
-    Route::post('/formularios/{form}/responder', [CommunityFormController::class, 'submit'])->name('forms.submit');
-    Route::delete('/formularios/{form}', [CommunityFormController::class, 'destroy'])->name('forms.destroy');
-    Route::get('/formularios/{form}', [CommunityFormController::class, 'show'])->name('forms.show');
+    Route::get('/atividades', [CommunityFormController::class, 'index'])->name('forms.index');
+    Route::get('/atividades/novo', [CommunityFormController::class, 'create'])->name('forms.create');
+    Route::post('/atividades', [CommunityFormController::class, 'store'])->name('forms.store');
+    Route::get('/atividades/arquivos/{attachment}', [CommunityFormController::class, 'attachment'])->name('forms.attachment');
+    Route::get('/atividades/arquivos/{attachment}/visualizar', [CommunityFormController::class, 'preview'])->name('forms.preview');
+    Route::get('/atividades/arquivos/{attachment}/download', [CommunityFormController::class, 'download'])->name('forms.download');
+    Route::get('/atividades/{form}/editar', [CommunityFormController::class, 'edit'])->name('forms.edit');
+    Route::put('/atividades/{form}', [CommunityFormController::class, 'update'])->name('forms.update');
+    Route::get('/atividades/{form}/respostas', [CommunityFormController::class, 'responses'])->name('forms.responses');
+    Route::get('/atividades/{form}/exportar', [CommunityFormController::class, 'export'])->name('forms.export');
+    Route::post('/atividades/{form}/responder', [CommunityFormController::class, 'submit'])->name('forms.submit');
+    Route::delete('/atividades/{form}', [CommunityFormController::class, 'destroy'])->name('forms.destroy');
+    Route::get('/atividades/{form}', [CommunityFormController::class, 'show'])->name('forms.show');
+
+    // Preservar links antigos e formulários já abertos durante a atualização.
+    Route::get('/formularios/{path?}', function (\Illuminate\Http\Request $request, ?string $path = null) {
+        $destination = '/atividades'.($path ? '/'.$path : '');
+        return redirect($destination.($request->getQueryString() ? '?'.$request->getQueryString() : ''));
+    })->where('path', '.*');
+    Route::post('/formularios', [CommunityFormController::class, 'store']);
+    Route::put('/formularios/{form}', [CommunityFormController::class, 'update']);
+    Route::post('/formularios/{form}/responder', [CommunityFormController::class, 'submit']);
+    Route::delete('/formularios/{form}', [CommunityFormController::class, 'destroy']);
 
     Route::get('/oracao', [PrayerRequestController::class, 'index'])->name('prayers.index');
+    Route::get('/oracao/imprimir', [PrayerRequestController::class, 'print'])->name('prayers.print');
+    Route::get('/oracao/pdf', [PrayerRequestController::class, 'pdf'])->name('prayers.pdf');
     Route::get('/oracao/novo', [PrayerRequestController::class, 'create'])->name('prayers.create');
     Route::post('/oracao', [PrayerRequestController::class, 'store'])->name('prayers.store');
     Route::get('/oracao/{prayer}/editar', [PrayerRequestController::class, 'edit'])->name('prayers.edit');
@@ -55,7 +71,7 @@ Route::middleware(['auth', PrivateResponse::class])->group(function () {
     Route::delete('/materiais/{file}', [FileController::class, 'destroy'])->name('files.destroy');
 });
 
-Route::middleware(['auth', PrivateResponse::class, RoleMiddleware::class.':Admin|Administrador|Líder|Lider'])->group(function () {
+Route::middleware(['auth', PrivateResponse::class, PortalRole::class.':Admin|Administrador|Líder|Lider'])->group(function () {
     Route::get('/comunicados/novo', [AnnouncementController::class, 'create'])->name('announcements.create');
     Route::post('/comunicados', [AnnouncementController::class, 'store'])->name('announcements.store');
     Route::get('/comunicados/{announcement}/editar', [AnnouncementController::class, 'edit'])->name('announcements.edit');
@@ -72,7 +88,7 @@ Route::middleware(['auth', PrivateResponse::class, RoleMiddleware::class.':Admin
     Route::post('/membros/{membro}/restore', [MembroController::class, 'restore'])->withTrashed()->name('membros.restore');
 });
 
-Route::middleware(['auth', PrivateResponse::class, RoleMiddleware::class.':Admin|Administrador'])->group(function () {
+Route::middleware(['auth', PrivateResponse::class, PortalRole::class.':Admin|Administrador'])->group(function () {
     Route::resource('users', App\Http\Controllers\UserController::class)->except('show');
 });
 

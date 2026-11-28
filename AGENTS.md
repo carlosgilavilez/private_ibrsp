@@ -1,6 +1,6 @@
 # IBRSP · Área de membros
 
-Formulários é o módulo principal; Orações fica dentro dele. Preservar audiência dos pedidos e privacidade de respostas e anexos. Onde houver arquivos, oferecer pré-visualização autenticada dentro do sistema, usando visores locais.
+Correção vigente de Carlos em 28/11/2026: separar em dois módulos principais, Orações (ícone de coração) e Participação em atividades. Formulários deixa de ser o módulo principal. Orações contém seu formulário, acompanhamento, impressão e PDF dos pedidos, sempre respeitando audiência. Atividades conserva formulários configuráveis e respostas privadas. Preservar privacidade de respostas e anexos. Onde houver arquivos, oferecer pré-visualização autenticada dentro do sistema, usando visores locais. Verde e degradê permanecem predominantes, com um pouco de cinza suave em fundos e bordas.
 
 Carlos exige continuidade: terminar e verificar uma tarefa e seguir com as demais já autorizadas. Um bloqueio do Drive não bloqueia a implementação independente. Registrar a dependência concreta e o estado de cada tarefa. Respeitar interrupções obrigatórias das ferramentas e retomar pendentes no próximo turno. Preferir Codex; Chrome existente foi autorizado para a consulta do Drive da igreja. Contas abertas num navegador não comprovam login no outro.
 
@@ -16,6 +16,6 @@ Separar conteúdos reais dos exemplos. Antes de importar dados reais, preparar c
 
 O diretório já foi fornecido por Carlos: CSV `Diretorio_Membros_IBRSP_Completo.csv`, Word `DIRETRIO.docx` e retratos em `storage/app/private/project-archive/sources`. São 98 fichas, inclusive e-mails compartilhados e uma pessoa sem e-mail. Não declarar que falta essa fonte nem manter o diretório vazio por uma restrição inferida. A tabela `members` guarda fichas independentemente das contas `users`; importar o diretório não cria credenciais. Inventariar arquivos privados com `rg --files --hidden --no-ignore` no caminho específico, pois o Git os ignora.
 
-Ao concluir trabalho significativo, atualizar estado, evidências de testes, pendências e decisões no documento canônico; sincronizar as skills quando suas instruções mudarem. Não declarar publicado, entregue por e-mail ou migrado sem verificar o resultado correspondente.
+Instrução permanente de Carlos em 28/11/2026: manter sempre atualizadas as skills, sem esperar novo pedido. Ao incorporar instruções ou concluir trabalho significativo, atualizar estado, evidências, pendências e decisões; revisar as quatro skills e validar/sincronizar as modificadas. Não declarar publicado, entregue por e-mail ou migrado sem verificar o resultado correspondente.
 
 Navegador: Carlos exige manter abertas apenas as URLs em trabalho. Fechar páginas de referência já usadas, prévias substituídas, duplicadas e sessões vencidas assim que deixarem de ser necessárias; manter somente a entrega e os fluxos ativos.

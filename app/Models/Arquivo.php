@@ -61,6 +61,6 @@ class Arquivo extends Model
 
     public function canBeDownloadedBy(User $user): bool
     {
-        return $user->canManageContent() || ($this->downloads_enabled && (! $this->download_roles || $user->hasAnyRole($this->download_roles)));
+        return $user->canManageContent() || ($this->downloads_enabled && (! $this->download_roles || $user->hasPortalRole($this->download_roles)));
     }
 }

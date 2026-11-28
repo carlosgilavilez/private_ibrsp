@@ -76,7 +76,7 @@ class UserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         // SUPER CRÍTICO: Proteger al superadministrador
-        if ($user->isAdministrator() && $request->role !== 'Admin' && User::administrators()->count() <= 1) {
+        if ($user->isAdministratorAccount() && $request->role !== 'Admin' && User::administrators()->count() <= 1) {
             abort(403, 'Ação não permitida. Este é o Superadministrador do sistema.');
         }
 
@@ -107,7 +107,7 @@ class UserController extends Controller
     public function destroy(User $user): RedirectResponse
     {
         // SUPER CRÍTICO: Proteger al superadministrador de ser eliminado
-        if ($user->id === auth()->id() || ($user->isAdministrator() && User::administrators()->count() <= 1)) {
+        if ($user->id === auth()->id() || ($user->isAdministratorAccount() && User::administrators()->count() <= 1)) {
             abort(403, 'Ação não permitida. Este é o Superadministrador do sistema.');
         }
 

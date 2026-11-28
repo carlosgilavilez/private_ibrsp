@@ -65,7 +65,7 @@ Fontes em `skills/ibrsp-*`. Validar cada uma com `quick_validate.py` da skill-cr
 .\scripts\install-skills.ps1 -Destination 'C:/Users/carlosgil/.codex/skills'
 ```
 
-A sincronização copia somente as quatro skills IBRSP e confere SHA256. Depois de novas instruções, atualizar estado/requisitos/estilos e sincronizar as skills apenas se suas instruções reutilizáveis mudarem.
+A sincronização copia somente as quatro skills IBRSP e confere SHA256. Carlos exige mantê-las sempre atualizadas: depois de instruções, correções ou avanços significativos, atualizar o estado, revisar as quatro skills e validar/sincronizar as modificadas, sem aguardar novo pedido. Resultados detalhados ficam no estado; as skills guardam instruções reutilizáveis.
 
 ## Instalação remota vigente e atualizações
 
@@ -86,7 +86,13 @@ No navegador, manter apenas as URLs em uso e a entrega. Fechar referências, ses
 
 ## Formulários e visores publicados
 
-Formulários é o módulo principal e contém Orações. Os modelos CommunityForm, FormResponse e FormAttachment e a migração 000004 não substituem pedidos de oração existentes. Formulários com respostas preservam seu esquema; os anexos de respostas não pertencem à biblioteca pública da comunidade. Testar autor, outro membro e liderança para páginas, binários, download e CSV.
+Correção de 28/11: Orações e Participação em atividades são módulos principais separados. A estrutura anterior Formulários → Orações fica apenas como histórico. Os modelos CommunityForm, FormResponse e FormAttachment e a migração 000004 não substituem pedidos de oração existentes. /atividades é o caminho canônico novo, com compatibilidade de /formularios. Formulários com respostas preservam seu esquema; os anexos de respostas não pertencem à biblioteca pública da comunidade. Testar autor, outro membro e liderança para páginas, binários, download e CSV.
+
+Orações: /oracao/imprimir e /oracao/pdf usam a mesma consulta de audiência e estado da lista, incluindo todos os resultados do filtro. O administrador em vista de membro também segue essa audiência. Dompdf gera PDF no servidor com fonte Unicode local e sem recursos remotos; temporários/font cache em storage/app/private/pdf-temp. Conferir uma amostra sintética longa renderizada e o PDF remoto sem inserir pedidos fictícios. Ao atualizar vendor, usar composer.lock e instalação de produção sem --dev em cópia privada, sem carregar banco ou .env. Não reaplicar snapshots antigos.
+
+Pop-ups: resources/js/portal-forms.js monta o diálogo nativo compartilhado. GET com X-Portal-Dialog: 1 retorna fragmentos Blade depois da autorização normal; POST multipart com Accept: application/json usa as mesmas validações e devolve o destino confirmado. 422 conserva os campos e exibe erros dentro da janela; 401/419 pede novo acesso, sem reenviar automaticamente. Páginas sem JavaScript continuam funcionais. Partial fields/participation evita duplicar as regras de formulário. Testar envio com arquivo e privacidade em base sintética separada, nunca em uma atividade fictícia no servidor real.
+
+scripts/package-activities-update.py inclui código/build e, por padrão, vendor de produção preparado em storage/app/private/activities-pdf-runtime, com lock/auditoria conferidos. Depois de instalar essas dependências, --code-only publica somente código/ativos. Ambos excluem banco, .env e fontes privadas; o parcial não substitui a atualização inicial de vendor. Arquivos Blade recebem datas ZIP UTC. Ver o estado para a ordem e os hashes efetivamente publicados.
 
 PDF.js usa um worker .mjs publicado no build; public/.htaccess inclui o tipo JavaScript. Todos os renderizadores são instalados por npm ci e compilados com npm run build. O visor busca somente a rota privada do próprio sistema. O quadro sem scripts conserva CSP, bloqueia recursos externos e mostra o PDF como imagem renderizada no cliente. docx-preview recebe contêiner próprio para estilos, sem apagar a cabecera do iframe.
 
@@ -95,3 +101,11 @@ scripts/package-frontend-update.py gera pacote de código/ativos sem banco e sem
 scripts/package-mobile-update.py inclui a lista explícita de componentes, perfil, acesso, criador, diretório, build e geometria privada dos retratos já aprovados. Não inclui banco, .env ou fotos. Para mudanças móveis, construir os ativos, compilar Blade, empacotar e conferir o CSS novo no servidor. Testar 320/360/390/430 px medindo innerWidth real; o viewport pode afetar outra aba selecionada. Restaurar o viewport ao terminar. Não usar o pacote antigo de retratos para substituir o build móvel posterior.
 
 O Git copiado de XAMPP apresentou bad object numa referência interna de checkpoints do Codex. A cópia limpa de publicação foi preparada no caminho privado documentado no estado. Não publicar storage/app/private nem alterar referências históricas sem avaliar o contexto. Carlos autorizou enviar as alterações a GitHub; manter senhas e fontes da igreja fora da publicação.
+
+## Conexão permanente de WhatsApp — pendente
+
+Carlos escolheu publicação automática dos avisos do grupo autorizado e funcionamento com a computadora apagada. A sessão manual em Codex/Chrome não é o leitor permanente. No painel consultado em 28/11, não há VPS ativo listado. O hosting gerenciado tem 4 GB/4 núcleos e Node, mas a [documentação oficial dos limites Node](https://www.hostinger.com/support/hostinger-node-js-limits-for-web-and-cloud-plans/) não oferece bots/filas permanentes, Docker ou portas próprias; avaliar um VPS ou serviço compatível.
+
+A [oferta pública de VPS](https://www.hostinger.com/vps-hosting) consultada em 28/11 mostra KVM 1, 1 vCPU/4 GB, por US$155,76 antecipados para 24 meses, renovação anunciada de US$11,99/mês no mesmo prazo. É referência para decisão, não checkout ou compromisso; confirmar condições/moeda/impostos. Nenhuma compra foi realizada ou autorizada nesta etapa.
+
+A [API oficial de grupos WhatsApp](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/) exige elegibilidade e tem limites; não assumir que fornece leitura de um grupo existente da igreja. Antes de vincular qualquer conector, comprovar compatibilidade, autorização da conta e grupo e requisitos de sessão. Guardar IDs/credenciais no privado, aceitar só o grupo autorizado, deduplicar por ID de mensagem e conservar origem/data/alterações. Não enviar mensagens ao grupo nem publicar conversas pessoais ou motivos reservados. Só declarar ativo depois de receber um aviso real, confirmar publicação única e verificar recuperação/reinício do servidor sem a laptop.

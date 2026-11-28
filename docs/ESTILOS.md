@@ -7,13 +7,19 @@ A fonte visual é a web existente https://reformadasp.org/, lida no navegador em
 | Verde escuro do sistema | #293D2B |
 | Verde para ações | #43583D |
 | Sálvia já usado no projeto | #7A8C73 |
-| Fundo suave | #F6F8F4 |
+| Fundo cinza suave | #F3F4F3 |
+| Borda cinza | #DCDEDC |
+| Superfície neutra | #E9ECE9 |
 | Superfície | #FFFFFF |
 | Destaque amarelo da web | #EFBF00 |
 | Texto principal | #263329 |
-| Texto secundário | #627064 |
+| Texto secundário | #656D67 |
 
 O site de origem tem títulos serifados e corpo Open Sans; a aplicação usa Georgia e Arial como fontes locais, sem CDN de terceiros. Esta é uma adaptação inicial para revisão de Carlos, não uma aprovação final do desenho.
+
+Correção de Carlos em 28/11/2026: acrescentar um pouco de cinza por ser uma cor da igreja, mantendo o verde predominante. Tokens publicados e conferidos por CSS computado no Hostinger; degradê aprovado e painéis brancos preservados. Menu/início com dois módulos separados: Orações com coração e Participação em atividades. Faixa da vista de membro e impressão A4 conferidas, inclusive em larguras pequenas.
+
+Nova preferência em 28/11: visual um pouco mais minimalista e formulários de oração/inscrição em pop-up sobre fundo semitransparente. Publicado: texto e chamadas dos cartões mais breves, saudação simplificada e sem salto decorativo. Diálogo branco com borda cinza e backdrop verde/cinza a 58%, leve desfoque, cabeçalho e fechar sempre acessíveis e rolagem interna única. Validação conserva os campos; Tab/Shift+Tab circulam no diálogo e Escape devolve o foco. Orações e inscrição com arquivo foram enviadas em base privada de ensaio, sem exemplos no servidor da igreja. Diálogo remoto aprovado em 320/390/768/1440 px e horizontal 844×390, com captura móvel e início de escritorio inspecionados. Esses são viewports emulados, não aparelhos físicos.
 
 Correção de Carlos em 27/11/2026: usar o degradê de fundo da web pública. CSS computado observado na seção principal da home: `linear-gradient(104deg, rgb(84,92,61) 0%, rgba(97,122,74,.83) 37%, rgba(96,120,73,.66) 53%, rgba(92,111,69,.89) 74%, rgb(84,92,61) 100%)`. Token `--brand-gradient` aplicado localmente à marca do login, sidebar e cabeçalho de boas-vindas, sobre a base verde escura para conservar contraste de texto. Superfícies de leitura permanecem claras. Verificar build, publicação e resultado visual antes de marcar concluído.
 
@@ -35,7 +41,7 @@ Em 27/11/2026, o degradê foi publicado e confirmado por CSS computado no Hostin
 
 ## Verificação de Formulários e arquivos em 27/11/2026
 
-Formulários contém o cartão Orações; o modelo de participação é identificado como rascunho e só aparece para liderança. Menu ativo e breadcrumb conservam a hierarquia. Nenhum evento fictício foi anunciado.
+Na hierarquia então vigente, Formulários continha o cartão Orações. Essa disposição foi substituída pela correção de 28/11: módulos separados. O modelo de participação continua em rascunho e só aparece para liderança. Nenhum evento fictício foi anunciado.
 
 No servidor, Formulários, edição do modelo, novo pedido, diretório e Word foram medidos em 1440, 1024, 768, 730 e 390 px: sem transbordamento horizontal. PDF foi medido em 1440, 1024, 768 e 390 px, também sem transbordamento. O viewport foi restaurado e as capturas móvel/Word/PPTX/PDF foram inspecionadas. Não extrapolar essas medidas para telas ainda não revisadas.
 

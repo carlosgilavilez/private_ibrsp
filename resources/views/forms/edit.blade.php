@@ -3,7 +3,7 @@
         $locked = ($form->responses_count ?? 0) > 0;
         $initialFields = old('fields', array_map(fn($f)=>['label'=>$f['label'],'type'=>$f['type'],'required'=>$f['required'],'options'=>implode("\n",$f['options'] ?? [])], $form->fields ?? []));
     @endphp
-    <nav class="breadcrumbs" aria-label="Caminho da página"><a href="{{ route('forms.index') }}">Formulários</a><span aria-hidden="true">/</span><span>{{ $form->exists ? 'Editar' : 'Criar formulário' }}</span></nav>
+    <nav class="breadcrumbs" aria-label="Caminho da página"><a href="{{ route('forms.index') }}">Participação em atividades</a><span aria-hidden="true">/</span><span>{{ $form->exists ? 'Editar' : 'Criar formulário' }}</span></nav>
     <div class="page-heading"><div><p class="eyebrow">Organização da comunidade</p><h1>{{ $form->exists ? 'Editar formulário' : 'Criar formulário' }}</h1><p class="muted">Prepare as perguntas e escolha quando receber as respostas.</p></div></div>
     <form class="stack form-card" method="POST" enctype="multipart/form-data" action="{{ $form->exists ? route('forms.update',$form) : route('forms.store') }}" x-data="formBuilder({{ \Illuminate\Support\Js::from($initialFields) }})">
         @csrf @if($form->exists) @method('PUT') @endif

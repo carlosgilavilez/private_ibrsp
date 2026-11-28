@@ -28,6 +28,6 @@ class Member extends Model
 
     public function isAdministrator(): bool
     {
-        return $this->user?->isAdministrator() ?? false;
+        return $this->user?->isAdministratorAccount() ?? false;
     }
 }

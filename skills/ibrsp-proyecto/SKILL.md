@@ -5,15 +5,21 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 # IBRSP · Contexto del proyecto
 
+Carlos pidió una vista más minimalista y formularios de oración/inscripción en ventanas modales con fondo semitransparente. Mantener acceso autenticado, privacidad y validación dentro del diálogo; conservar una página funcional si JavaScript no está disponible. Consultar el estado para distinguir diseño local y publicación comprobada.
+
 Las cuentas genéricas de revisión deben tener nombres genéricos: el administrador vigente se llama Administrador IBRSP. No usar el nombre personal de Carlos en esa cuenta ni atribuirle personalmente los comunicados importados. Conservar los nombres reales del directorio y los vínculos de autoría; la cabecera y los comunicados leen el nombre de users.
 
 Carlos exige una experiencia elegante y amigable en teléfono para toda la aplicación, con pruebas de navegación y formularios por perfil. La referencia reusable está en ibrsp-estilos; consultar docs/ESTILOS.md y el estado para las anchuras y pantallas efectivamente verificadas, conservando el degradado y los retratos aprobados.
 
 Preferencias del directorio confirmadas el 27/11/2026: 40 fichas por página y retratos mayores, con rostros completos y encuadre individual para equilibrar su escala. Consultar ibrsp-estilos y docs/ESTILOS.md antes de retocar fotos; preservar originales y asociaciones verificadas.
 
-Jerarquía vigente: **Formulários → Orações**, con formularios configurables de participación, cadastro y otros tipos. Conservar privacidad de respuestas y adjuntos. Carlos pidió previsualización donde haya archivos: usar FilePreview y el visor común, con los documentos privados dentro del sistema.
+Corrección vigente del 28/11/2026: dos módulos principales, **Orações** (corazón) y **Participação em atividades**. Formulários deja de ser el módulo principal. Orações incluye formulario, seguimiento, impresión y descarga PDF según audiencia; actividades conserva los formularios configurables y sus respuestas privadas. Mantener previsualización autenticada con FilePreview donde haya archivos.
 
-Carlos pidió completar y verificar una tarea y continuar con las otras autorizadas. La consulta pendiente de Drive no bloquea trabajo independiente. Preferir Codex; autorizó Chrome existente para revisar la cuenta de la iglesia. Verificar la cuenta exacta: Site IBRSP compartida con su Gmail personal no equivale al Drive completo institucional. Una cuenta abierta en Chrome puede requerir su propio login y verificación en Codex.
+El administrador genérico necesita «Ver como membro», con permisos efectivos de miembro en el servidor y regreso a administración. La vista usa la misma cuenta y una preferencia de sesión; no cambia roles, identidad ni contraseñas. No mostrarle pedidos privados ajenos, borradores o gestión administrativa durante esa vista.
+
+Carlos pidió un poco de gris suave en fondos y bordes, manteniendo predominante el verde y el degradado original. Para WhatsApp eligió publicar automáticamente los avisos detectados y funcionar con su computadora apagada. Consultar el estado de la conexión real: una tarea de Codex o un lector de la laptop no satisface esa independencia. Conservar procedencia y evitar duplicados sin convertir motivos privados de oración en comunicados.
+
+Carlos pidió completar y verificar una tarea y continuar con las otras autorizadas. También exige mantener siempre actualizadas las skills: después de instrucciones, correcciones o avances importantes, aplicar ibrsp-actualizar y sincronizar las copias personales cuando cambien sus instrucciones. La consulta pendiente de Drive no bloquea trabajo independiente. Preferir Codex; autorizó Chrome existente para revisar la cuenta de la iglesia. Verificar la cuenta exacta: Site IBRSP compartida con su Gmail personal no equivale al Drive completo institucional. Una cuenta abierta en Chrome puede requerir su propio login y verificación en Codex.
 
 Carlos pidió guardar los accesos genéricos vigentes en `.env`: `IBRSP_REVIEW_URL`, `IBRSP_ADMIN_EMAIL`, `IBRSP_ADMIN_PASSWORD`, `IBRSP_MEMBER_EMAIL` e `IBRSP_MEMBER_PASSWORD`. La copia privada `storage/app/private/project-context/access-review.json` permite contrastar la última rotación. Pueden haber sido rotadas después de crear los ZIPs: no reutilizar contraseñas ni bases antiguas de una release sobre el ambiente actual. Guardar accesos en .env no equivale a cambiar contraseñas de una base; conservar esa diferencia y mantener sus valores fuera de skills y documentación.
 

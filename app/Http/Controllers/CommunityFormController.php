@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\CommunityForm;
 use App\Models\FormAttachment;
 use App\Models\FormResponse;
-use App\Models\PrayerRequest;
 use App\Support\FilePreview;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -22,7 +21,6 @@ class CommunityFormController extends Controller
     {
         return view('forms.index', [
             'forms' => CommunityForm::visibleTo($request->user())->withCount('responses')->latest()->paginate(12),
-            'prayerCount' => PrayerRequest::visibleTo($request->user())->where('status', 'em_oracao')->count(),
         ]);
     }
 
@@ -57,7 +55,7 @@ class CommunityFormController extends Controller
         abort_unless($form->canBeViewedBy($request->user()), 403);
         $form->load('attachments')->loadCount('responses');
         $response = $form->responses()->with('attachments')->where('user_id', $request->user()->id)->first();
-        return view('forms.show', compact('form', 'response'));
+        return view($request->header('X-Portal-Dialog') === '1' ? 'forms.dialog' : 'forms.show', compact('form', 'response'));
     }
 
     public function edit(Request $request, CommunityForm $form)
@@ -132,6 +130,10 @@ class CommunityFormController extends Controller
                 throw ValidationException::withMessages(['answers' => 'Sua resposta já foi recebida.']);
             }
             throw $e;
+        }
+        if ($request->expectsJson()) {
+            $request->session()->flash('status', 'Resposta recebida. Obrigado por participar!');
+            return response()->json(['redirect' => route('forms.show', $form)]);
         }
         return redirect()->route('forms.show', $form)->with('status', 'Resposta recebida. Obrigado por participar!');
     }

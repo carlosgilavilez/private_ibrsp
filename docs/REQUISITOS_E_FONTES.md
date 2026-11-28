@@ -2,6 +2,14 @@
 
 ## Prioridade definida por Carlos
 
+28/11/2026: visual um pouco mais minimalista, com menos adornos e textos repetidos. Pedido de oração e inscrição nas atividades devem abrir em pop-up com fundo semitransparente, validação na própria janela, foco/teclado acessíveis e uso confortável em telefone. Preservar autenticação, audiência, anexos e acesso normal sem JavaScript.
+
+28/11/2026: manter sempre atualizadas as quatro skills depois de instruções, correções e avanços significativos, com estado comprovado e sincronização das modificadas. Verde predominante e degradê original, com um pouco de cinza suave. O administrador genérico deve poder ver a aplicação como membro comum, com restrições efetivas de membro e retorno à administração.
+
+Correção vigente de 28/11/2026: **Orações** com coração e **Participação em atividades** são módulos principais separados. Formulários deixa de ser o módulo principal. Orações mantém formulário/acompanhamento e ganha impressão/PDF dos pedidos segundo audiência. Atividades mantém formulários configuráveis, respostas e anexos privados. Esta decisão substitui a hierarquia de 27/11 registrada no histórico.
+
+WhatsApp, decisão de 28/11/2026: publicar automaticamente os avisos detectados do grupo autorizado e funcionar com a computadora apagada. Precisa de conexão persistente em servidor, com procedência e deduplicação; não equivale à consulta manual anterior nem a uma tarefa local. Não publicar conversas pessoais ou pedidos privados de oração como comunicados. Estado da infraestrutura em ESTADO_PROJETO.md.
+
 28/11/2026: acessos genéricos devem usar nomes genéricos. O administrador de revisão é Administrador IBRSP; não usar o nome pessoal de Carlos na conta nem atribuir-lhe pessoalmente os comunicados importados. Preservar os autores relacionados e os nomes reais do diretório.
 
 27/11/2026: toda a aplicação deve ser elegante e amigável em telefone. Revisar e testar todos os módulos, com Admin/Membro, largura pequena e grande, sem transbordamentos, títulos comprimidos ou ações difíceis de tocar. Conservar o degradê e os retratos aprovados. Ver resultados e limites de emulação em docs/ESTILOS.md e docs/ESTADO_PROJETO.md.
@@ -37,9 +45,9 @@ Agenda de atividades, documentos institucionais com versões, álbuns de retiros
 
 Laravel/PHP 8.2 ou superior compatível com composer.lock; banco MySQL/MariaDB no destino definitivo, extensões verificadas; documento raiz somente público; `.env`, vendor, arquivos privados e backups fora dele; chave estável por ambiente; credenciais e URLs ajustadas ao destino; backup e restauração verificáveis. O teste em SQLite não substitui o teste da instalação MySQL em HostGator.
 
-## Instruções de 27/11/2026 — implementadas e verificadas
+## Histórico de 27/11/2026 — implementação então verificada
 
-- Módulo principal **Formulários** publicado. O formulário e o acompanhamento de pedidos de oração ficam dentro dele. Liderança pode criar formulários de participação, cadastro e pesquisa. O modelo de participação está em rascunho; o Drive institucional foi revisado parcialmente e não comprova uma atividade real para publicar.
+- Naquele momento, **Formulários → Orações** foi publicado. A hierarquia foi substituída pela correção de 28/11 acima; preservar os registros e o modelo em rascunho. O Drive institucional foi revisado parcialmente e não comprova uma atividade real para publicar.
 - Pré-visualização na biblioteca EBD e nos anexos de formulários, incluindo PDF, Word e PowerPoint, mantendo o acesso privado. PDF, Word e PowerPoint reais foram verificados no Hostinger.
 - A imagem de Sustainable Bolivia enviada durante este trabalho pertencia a outro chat, conforme Carlos confirmou. Não aplicar aquele pedido de alinhamento a IBRSP nem alterar Sustainable Bolivia neste chat.
 - Correção do diretório publicada e verificada no Hostinger: 98 fichas e 85 retratos associados pelos nomes dos arquivos ou pela estrutura explícita das linhas do Word. As fichas são independentes das contas de acesso; familiares com e-mail compartilhado e pessoa sem e-mail permanecem no diretório.

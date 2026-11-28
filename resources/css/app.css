@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --green:#43583d; --green-dark:#293d2b; --sage:#7a8c73; --sage-light:#edf1e9; --gold:#efbf00; --ink:#263329; --muted:#627064; --line:#dce3d9; --surface:#f6f8f4; --brand-gradient:linear-gradient(104deg, rgb(84,92,61) 0%, rgba(97,122,74,.83) 37%, rgba(96,120,73,.66) 53%, rgba(92,111,69,.89) 74%, rgb(84,92,61) 100%); }
+:root { --green:#43583d; --green-dark:#293d2b; --sage:#7a8c73; --sage-light:#edf0eb; --gold:#efbf00; --ink:#263329; --muted:#656d67; --line:#dcdedc; --surface:#f3f4f3; --neutral:#e9ece9; --brand-gradient:linear-gradient(104deg, rgb(84,92,61) 0%, rgba(97,122,74,.83) 37%, rgba(96,120,73,.66) 53%, rgba(92,111,69,.89) 74%, rgb(84,92,61) 100%); }
 [x-cloak] { display:none!important; }
 [hidden] { display:none!important; }
 html { color-scheme:light; -webkit-text-size-adjust:100%; }
@@ -12,7 +12,7 @@ a,button,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 .skip-link { position:fixed; top:-80px; left:20px; z-index:100; padding:12px 18px; background:#fff; color:var(--green-dark); }
 .skip-link:focus { top:12px; }
 .portal-shell { display:grid; grid-template-columns:244px minmax(0,1fr); min-height:100vh; }
-.portal-sidebar { background:var(--green-dark); color:#fff; padding:30px 20px; display:flex; flex-direction:column; gap:28px; position:sticky; top:0; height:100vh; }
+.portal-sidebar { background:var(--green-dark); color:#fff; padding:30px 20px; display:flex; flex-direction:column; gap:28px; position:sticky; top:0; height:100vh; overflow-y:auto; }
 .brand-logo { display:block; width:100%; max-width:210px; height:66px; object-fit:contain; background:#fff; border-radius:7px; padding:10px; }
 .brand-caption { display:block; margin-top:15px; font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:#d6dfcf; }
 .portal-nav { display:flex; flex-direction:column; gap:6px; }
@@ -41,9 +41,9 @@ a,button,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 .hero h1 { max-width:720px; margin-bottom:16px; font-size:clamp(2.1rem,3.2vw,3.2rem); }
 .hero p { max-width:650px; color:#d9e3d3; line-height:1.7; }
 .hero-footer { display:flex; flex-wrap:wrap; gap:12px 24px; border-top:1px solid #ffffff26; margin-top:27px; padding-top:20px; font-size:.875rem; color:#e1e8dd; }
-.module-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:34px; }
+.module-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; margin-bottom:34px; }
 .module-card { display:flex; flex-direction:column; padding:24px 20px; background:white; border:1px solid var(--line); border-radius:12px; transition:border-color .15s,transform .15s; }
-.module-card:hover { border-color:var(--sage); transform:translateY(-2px); }
+.module-card:hover { border-color:var(--sage); }
 .module-icon { height:46px; width:46px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:var(--sage-light); color:var(--green); margin-bottom:20px; }
 .module-card h2 { font-family:Arial,Helvetica,sans-serif; font-size:1rem; font-weight:600; margin-bottom:8px; }
 .module-card p { color:var(--muted); font-size:.875rem; line-height:1.6; }
@@ -157,10 +157,36 @@ input[type=checkbox],input[type=radio] { color:var(--green); border-color:#a6b39
 .login-foot { margin-top:28px; padding-top:25px; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; line-height:1.7; }
 .mobile-menu { display:none; }
 .account-name { min-width:0; overflow-wrap:anywhere; }
+.account-view-switch { flex:none; }
+.member-view-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding:16px 40px; border-bottom:1px solid var(--line); background:var(--sage-light); color:var(--green-dark); font-size:.875rem; line-height:1.6; }
+.member-view-banner strong { display:block; }
+.member-view-banner p { color:var(--muted); }
 .account-name,.account button,.login-card .text-link { display:inline-flex; align-items:center; min-height:44px; }
 .account button { padding:8px 4px; }
 .btn { max-width:100%; overflow-wrap:anywhere; }
 .portal-dialog { color:var(--ink); }
+.portal-form-open { overflow:hidden; }
+.portal-form-dialog { position:fixed; inset:0; width:min(760px,calc(100% - 40px)); max-width:none; max-height:calc(100vh - 48px); max-height:calc(100svh - 48px); margin:auto; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:white; color:var(--ink); box-shadow:0 20px 70px #15231833; }
+.portal-form-dialog::backdrop { background:rgba(38,51,41,.58); backdrop-filter:blur(3px); }
+.portal-form-dialog-shell { display:flex; flex-direction:column; max-height:calc(100vh - 50px); max-height:calc(100svh - 50px); min-height:0; }
+.portal-form-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; flex:none; gap:20px; padding:24px 28px 20px; border-bottom:1px solid var(--line); }
+.portal-form-dialog-header h2 { font:400 1.65rem/1.25 Georgia,serif; overflow-wrap:anywhere; min-width:0; padding-top:4px; }
+.portal-form-dialog-close { flex:none; padding:8px 12px; }
+.portal-form-dialog-close span:first-child { font-size:1.5rem; font-weight:400; line-height:1; }
+.portal-form-dialog-body { overflow-y:auto; overscroll-behavior:contain; padding:24px 28px 28px; min-height:0; }
+.portal-form-dialog .dialog-intro { margin-bottom:24px; }
+.portal-form-dialog .panel { border:0; border-radius:0; padding:0; }
+.portal-form-dialog .form-card { max-width:none; }
+.portal-form-dialog .field[aria-invalid=true],.portal-form-dialog input[aria-invalid=true] { border-color:#a74737; }
+.portal-form-dialog .error-summary a { text-decoration:underline; text-underline-offset:3px; }
+.portal-form-dialog .actions { padding-top:4px; }
+.portal-form-dialog-status { flex:none; margin:0; padding:12px 28px; border-top:1px solid var(--line); }
+.portal-form-dialog [data-portal-dialog-slot] > .btn { margin-top:20px; }
+.hero { padding:30px 34px; border-radius:12px; }
+.hero h1 { font-size:clamp(2rem,3vw,2.65rem); margin-bottom:12px; }
+.page-heading .eyebrow { color:var(--muted); font-size:.6875rem; letter-spacing:.07em; margin-bottom:7px; }
+.module-card { border-radius:10px; }
+.module-icon { width:40px; height:40px; border-radius:9px; margin-bottom:16px; }
 .profile-sections { gap:24px; }
 .portal-sidebar,.guest-brand,.hero { background-image:var(--brand-gradient); }
 @media (min-width:1600px) { .page { padding-top:44px; } }
@@ -168,10 +194,24 @@ input[type=checkbox],input[type=radio] { color:var(--green); border-color:#a6b39
 @media (max-width:960px) { .portal-shell { grid-template-columns:204px minmax(0,1fr); } .portal-sidebar { padding:24px 14px; } .dashboard-grid,.prayer-grid { grid-template-columns:1fr; } .topbar-note { display:none; } .portal-topbar { justify-content:flex-end; } .checkbox-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .guest { grid-template-columns:.85fr 1fr; } }
 @media (max-width:700px) { .portal-shell { display:block; } .portal-sidebar { display:none; } .mobile-menu { display:block; width:100%; } .mobile-menu summary { display:flex; justify-content:space-between; align-items:center; cursor:pointer; list-style:none; font-size:.875rem; font-weight:600; min-height:44px; } .mobile-menu summary::-webkit-details-marker { display:none; } .mobile-menu .portal-nav { margin-top:18px; background:var(--green-dark); border-radius:10px; padding:10px; } .portal-topbar { flex-wrap:wrap; padding:14px 20px; gap:10px; } .mobile-logo { width:150px; height:42px; object-fit:contain; object-position:left; } .account { width:100%; justify-content:flex-end; border-top:1px solid var(--line); padding-top:12px; } .account .avatar { width:32px; height:32px; } .page { padding:26px 20px 38px; } .page-heading { flex-direction:column; gap:16px; } .hero { padding:27px 25px; border-radius:12px; } .module-grid { gap:12px; } .module-card { padding:20px 16px; } .module-card .module-meta { font-size:.8125rem; } .member-grid { grid-template-columns:1fr; } .form-grid { grid-template-columns:1fr; } .panel,.notice { padding:22px 20px; } .guest { display:flex; flex-direction:column; } .guest-brand { padding:22px 24px; gap:20px; } .guest-brand .brand-logo { height:65px; max-width:205px; padding:8px; } .guest-brand h2 { font-size:1.6rem; margin-bottom:10px; } .guest-brand .brand-footer { display:none; } .guest-brand p { font-size:.9375rem; } .guest-content { padding:32px 24px 48px; } .guest h1 { font-size:2.1rem; } }
 @media (max-width:700px) {
+    .portal-form-dialog { width:calc(100% - 24px); max-height:calc(100vh - 24px); max-height:calc(100svh - 24px); border-radius:12px; }
+    .portal-form-dialog-shell { max-height:calc(100vh - 26px); max-height:calc(100svh - 26px); }
+    .portal-form-dialog-header { padding:18px 18px 16px; gap:12px; }
+    .portal-form-dialog-header h2 { font-size:1.45rem; }
+    .portal-form-dialog-close { width:44px; min-width:44px; padding:8px; }
+    .portal-form-dialog-close span:last-child { display:none; }
+    .portal-form-dialog-body { padding:20px 18px 24px; }
+    .portal-form-dialog-status { padding:12px 18px; }
+    .portal-form-dialog .checkbox-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; }
+    .portal-form-dialog .field { font-size:16px; }
     .portal-topbar { padding:12px 20px; }
     .mobile-menu summary { min-height:48px; border-radius:6px; }
     .mobile-menu .portal-nav { max-height:60vh; overflow-y:auto; overscroll-behavior:contain; background-image:var(--brand-gradient); }
     .account { justify-content:flex-start; gap:12px; padding-top:8px; }
+    .account:has(.account-view-switch) { flex-wrap:wrap; }
+    .account-view-switch { flex-basis:100%; }
+    .account-view-switch .btn { width:100%; }
+    .member-view-banner { padding:16px 20px; }
     .account-name { flex:1; }
     .account button { padding:8px 10px; border-radius:6px; }
     .account button:hover { background:var(--sage-light); }
@@ -229,6 +269,7 @@ input[type=checkbox],input[type=radio] { color:var(--green); border-color:#a6b39
     .preview-toolbar .btn { font-size:.8125rem; }
 }
 @media (max-width:359px) {
+    .portal-form-dialog .checkbox-grid { grid-template-columns:1fr; }
     .page,.portal-topbar { padding-left:16px; padding-right:16px; }
     .panel,.notice,.member-card,.form-tile { padding:20px 16px; }
     .mobile-logo { width:135px; }

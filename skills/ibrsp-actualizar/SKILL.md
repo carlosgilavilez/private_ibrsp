@@ -5,13 +5,19 @@ description: Guardar instrucciones, correcciones, decisiones, resultados y pendi
 
 # IBRSP · Actualización y continuidad
 
+Instrucción permanente de Carlos del 28/11/2026: mantener siempre actualizadas las skills. Incorporar nuevas instrucciones y correcciones en el mismo avance, sin esperar a que vuelva a pedirlo. Tras trabajo significativo actualizar el estado comprobado, revisar las cuatro skills y sincronizar/validar las modificadas; no repetir todo el diario ni cambiar archivos sin necesidad. Esta obligación no significa que una conexión o publicación pendiente esté terminada.
+
+Conservar la nueva preferencia minimalista y los formularios de oración/inscripción en pop-up con fondo semitransparente. Registrar pruebas de teclado, pantalla pequeña, errores que conservan los campos y envío real en base de ensayo; no confundir esos datos sintéticos con datos de la iglesia.
+
 Conservar la corrección de identidad: las cuentas genéricas de revisión usan nombres genéricos, con Administrador IBRSP para la cuenta administrativa. Al registrar una corrección, distinguir nombre de la cuenta, autoría relacionada y ficha real del directorio; no sustituir datos reales ni publicar credenciales.
 
 Registrar la preferencia por toda la aplicación elegante y amigable en teléfono, con resultados por ruta, perfil y anchura efectivamente medida. Distinguir medición de geometría, captura visual, interacción y prueba en dispositivo físico; no llamar teléfono real a un viewport emulado. Guardar reportes de QA sin valores de formularios, nombres, fotos, respuestas o contactos privados. Conservar el estado de otras tareas mientras se ejecuta esta revisión.
 
 Registrar y preservar las preferencias del directorio: 40 fichas por página y retratos de mayor tamaño con encuadres individuales y rostros completos. Diferenciar geometría preparada, inspección local y resultado publicado. Los mapas de encuadre y sus referencias visuales son privados; no incluir nombres, fotos ni datos de las fichas en las skills.
 
-Conservar Formulários como módulo principal y Orações dentro de él, formularios de participación configurables y previsualización donde haya archivos. Registrar separado modelo/borrador, actividad real, respuesta recibida y publicación; no convertir una plantilla de Drive con fechas de ejemplo en un evento de la iglesia.
+La corrección del 28/11/2026 sustituye la jerarquía anterior: **Orações** (corazón) y **Participação em atividades** son módulos principales separados. Formulários deja de ser su padre. Registrar formulario, seguimiento e impresión/PDF de oraciones con audiencia, formularios de actividades y previsualización autenticada donde haya archivos. Distinguir modelo/borrador, actividad real, respuesta y publicación; no convertir una plantilla de Drive con ejemplos en un evento real.
+
+Conservar «Ver como membro» para el administrador genérico, con restricciones efectivas de miembro sin cambiar su rol real. Registrar por separado implementación, pruebas y publicación. Guardar el gris suave pedido en fondos/bordes, con verde y degradado predominantes. Para WhatsApp, guardar las decisiones de publicación automática y funcionamiento con la computadora apagada; distinguir receptor preparado, servicio permanente instalado y sesión realmente conectada. No declarar automatización activa sin recepción comprobada.
 
 Carlos corrigió la continuidad: terminar/verificar una tarea y seguir con las demás autorizadas. Registrar bloqueos por tarea y conservar la autorización vigente; el acceso pendiente a Drive no convierte el resto del proyecto en bloqueado. Anotar el navegador y la cuenta realmente comprobados sin confundir sesiones de Chrome/Codex.
 
