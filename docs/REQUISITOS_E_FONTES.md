@@ -2,6 +2,8 @@
 
 ## Prioridade definida por Carlos
 
+28/11/2026: acessos genéricos devem usar nomes genéricos. O administrador de revisão é Administrador IBRSP; não usar o nome pessoal de Carlos na conta nem atribuir-lhe pessoalmente os comunicados importados. Preservar os autores relacionados e os nomes reais do diretório.
+
 27/11/2026: toda a aplicação deve ser elegante e amigável em telefone. Revisar e testar todos os módulos, com Admin/Membro, largura pequena e grande, sem transbordamentos, títulos comprimidos ou ações difíceis de tocar. Conservar o degradê e os retratos aprovados. Ver resultados e limites de emulação em docs/ESTILOS.md e docs/ESTADO_PROJETO.md.
 
 Diretório, correção de 27/11/2026: carregar 40 fichas por página para reduzir a paginação; ampliar os retratos e uniformizar o enquadramento dos rostos, aproximando ou afastando cada imagem quando necessário. Preservar originais, associações verificadas e privacidade. Atualizar e sincronizar as skills correspondentes.

@@ -5,6 +5,8 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 # IBRSP · Contexto del proyecto
 
+Las cuentas genéricas de revisión deben tener nombres genéricos: el administrador vigente se llama Administrador IBRSP. No usar el nombre personal de Carlos en esa cuenta ni atribuirle personalmente los comunicados importados. Conservar los nombres reales del directorio y los vínculos de autoría; la cabecera y los comunicados leen el nombre de users.
+
 Carlos exige una experiencia elegante y amigable en teléfono para toda la aplicación, con pruebas de navegación y formularios por perfil. La referencia reusable está en ibrsp-estilos; consultar docs/ESTILOS.md y el estado para las anchuras y pantallas efectivamente verificadas, conservando el degradado y los retratos aprobados.
 
 Preferencias del directorio confirmadas el 27/11/2026: 40 fichas por página y retratos mayores, con rostros completos y encuadre individual para equilibrar su escala. Consultar ibrsp-estilos y docs/ESTILOS.md antes de retocar fotos; preservar originales y asociaciones verificadas.

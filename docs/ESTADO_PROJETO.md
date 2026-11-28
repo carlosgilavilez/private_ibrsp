@@ -1,6 +1,6 @@
 # Estado de IBRSP
 
-Atualizado em 27/11/2026. Responsável: Carlos Gil. Laravel 12/Blade, interface pt-BR.
+Atualizado em 28/11/2026. Responsável: Carlos Gil. Laravel 12/Blade, interface pt-BR.
 
 Execução retomada por Carlos em 27/11/2026 com a instrução «continua». A pausa ao final deste documento é histórica; continuar as tarefas autorizadas a partir do estado comprovado.
 
@@ -98,3 +98,9 @@ Capturas de acesso, início, menu, criador, perfil, diálogo, diretório, restri
 Pendências anteriores preservadas: dois formulários do Drive da igreja, SMTP/recuperação efetiva, integração WordPress e migração/testes HostGator. A revisão móvel não depende delas. A recuperação continua avisando que o envio de e-mail ainda não está ativo.
 
 As quatro skills foram atualizadas com os critérios móveis, validadas e sincronizadas com SHA256 conferido. Viewport restaurado; entrega aberta no início com conta Membro. Referências, Gmail vencido e painel Hostinger encerrados. Duas abas antigas de erro localhost restauradas pela ferramenta não puderam ser encerradas: o resolvedor bloqueia a página interna data: antes de fornecer seu controle, e a janela nativa não expôs esses controles. Limpeza dessas duas abas permanece pendente; não são a entrega.
+
+## Nome do acesso genérico — 28/11/2026
+
+Carlos apontou seu nome na conta de revisão e na autoria dos comunicados. A conta administradora genérica havia recebido indevidamente um nome pessoal. Corrigido no servidor pelo formulário Meu perfil para **Administrador IBRSP**, mantendo o mesmo e-mail, senha, papel e vínculos de autoria. A cabecera e os quatro comunicados exibem agora Administrador IBRSP; ausência do nome anterior nessa página confirmada por DOM e captura. Não foi substituído o autor por um texto fixo na vista: o nome vem da conta relacionada. Nenhuma ficha real do diretório foi editada pela interface.
+
+Usar nomes genéricos nas contas genéricas de revisão, sem identificar Carlos como administrador da igreja ou autor pessoal do conteúdo importado. Manter a correção ao preparar migrações e nunca restaurar snapshots antigos sobre o banco vigente. A sessão de revisão em Codex ficou aberta em Comunicados como Administrador IBRSP. Senhas e dados privados permanecem fora da documentação e de Git.

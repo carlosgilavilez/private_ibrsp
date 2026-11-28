@@ -5,6 +5,8 @@ description: Automatizar diagnóstico, desarrollo, verificación, preparación e
 
 # IBRSP · Operación
 
+El administrador genérico de revisión se llama Administrador IBRSP. Al preparar una migración, conservar ese nombre y las credenciales vigentes; no restaurar el nombre personal de un snapshot antiguo. Una corrección del nombre se hace en el perfil de esa cuenta, sin cambiar contraseñas, roles, autores relacionados o fichas reales; no ocultar el problema mediante un autor fijo en las vistas.
+
 Para actualizar esta interfaz móvil, scripts/package-mobile-update.py empaqueta únicamente la lista explícita de código/vistas/build y la geometría privada de retratos ya instalada; excluye banco, .env y fotos. Construir antes con npm run build, comprobar las vistas Blade y aplicar fuera de public_html. Verificar el hash CSS nuevo, la cuenta Membro y las rutas privadas tras extraer. Conservar los cambios paralelos de otros chats y sus encuadres; consultar el estado actualizado antes de empaquetar.
 
 Directorio: mantener paginate(40) y comprobar la búsqueda al cambiar de página. Los retratos usan geometría de encuadre privada en storage/app/private/membros/portrait-framing.json y app/Support/MemberPortraits.php; incluir ambos, la vista y el build al desplegar cambios de retratos. El JSON y las fotos quedan fuera de Git y public_html. No sustituir los originales ni la base para aplicar encuadres; sin configuración, la vista muestra la imagen completa.
