@@ -28,6 +28,8 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        $request->session()->flash('portal_entry', true);
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

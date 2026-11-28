@@ -14,7 +14,7 @@
     <aside class="guest-brand">
         <a href="https://reformadasp.org/"><img class="brand-logo" src="{{ asset('images/logo-ibrsp.png') }}" alt="Igreja Batista Reformada de São Paulo"></a>
         <div class="guest-message"><h2>Caminhamos juntos,<br> firmados na mesma fé.</h2></div>
-        <p class="brand-footer">Soli Deo Gloria</p>
+        <p class="brand-footer" lang="la">Soli Deo Gloria</p>
     </aside>
     <main class="guest-content">{{ $slot }}</main>
 </div>

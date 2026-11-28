@@ -1,4 +1,13 @@
-IBRSP — Browser document preview: third-party notices
+IBRSP — Third-party notices
+
+UnifrakturMaguntia Book
+============================================================
+Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia.
+Copyright (c) 2009, Peter Wiegel.
+Licensed under the SIL Open Font License, Version 1.1.
+Complete license: /licenses/UnifrakturMaguntia-OFL.txt
+Source: https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia
+The unmodified font is hosted locally and used for the Latin motto on the login page.
 
 
 @office-kit/pptx 0.30.0

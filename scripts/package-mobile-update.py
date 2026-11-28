@@ -34,8 +34,18 @@ paths = [
     'resources/views/components/modal.blade.php',
 ]
 if entry_only:
-    paths = ['resources/css/app.css', 'resources/views/layouts/guest.blade.php', 'resources/views/auth/login.blade.php']
+    paths = [
+        'app/Http/Controllers/Auth/AuthenticatedSessionController.php',
+        'resources/css/app.css', 'resources/js/app.js',
+        'resources/views/layouts/guest.blade.php', 'resources/views/layouts/app.blade.php',
+        'resources/views/auth/login.blade.php',
+    ]
 files = {'ibrsp-app/' + p: root / p for p in paths}
+files.update({'ibrsp-app/resources/fonts/' + p.name: p
+              for p in (root / 'resources/fonts').glob('*') if p.is_file()})
+files['public_html/third-party-notices.txt'] = root / 'public/third-party-notices.txt'
+files.update({'public_html/licenses/' + p.name: p
+              for p in (root / 'public/licenses').glob('*') if p.is_file()})
 # The framing map is private presentation metadata for portraits already on this server.
 framing = root / 'storage/app/private/membros/portrait-framing.json'
 if not entry_only and framing.is_file():

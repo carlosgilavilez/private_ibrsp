@@ -12,6 +12,16 @@ Alpine.start();
 mountFilePreviews();
 mountPortalForms();
 
+const entryCurtain = document.querySelector('[data-entry-curtain]');
+if (entryCurtain) {
+    const retireCurtain = () => entryCurtain.remove();
+    entryCurtain.addEventListener('animationend', event => {
+        if (event.target === entryCurtain) retireCurtain();
+    });
+    window.addEventListener('pagehide', retireCurtain, { once: true });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) retireCurtain();
+}
+
 document.addEventListener('submit', event => {
     const form = event.target;
     if (form.matches('[data-member-view-switch]')) {

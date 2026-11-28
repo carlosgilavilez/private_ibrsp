@@ -11,6 +11,8 @@ Conservar la nueva preferencia minimalista, incluida la entrada con poco texto, 
 
 La tarjeta central de acceso fue rechazada por Carlos: sustituir esa instrucción anterior por la distribución lateral original, formulario a la derecha y panel verde/logo a la izquierda. Registrar minimalismo como reducción de texto en esa estructura; no presentar la versión centrada como aprobada.
 
+Conservar las preferencias del lema gótico «Soli Deo Gloria» y del telón con degradado al entrar con éxito. Registrar carga local/licencia de la fuente, verificación visual, apertura única después de autenticar y respeto del movimiento reducido; separar comportamiento probado de publicación comprobada.
+
 Conservar la corrección de identidad: las cuentas genéricas de revisión usan nombres genéricos, con Administrador IBRSP para la cuenta administrativa. Al registrar una corrección, distinguir nombre de la cuenta, autoría relacionada y ficha real del directorio; no sustituir datos reales ni publicar credenciales.
 
 Registrar la preferencia por toda la aplicación elegante y amigable en teléfono, con resultados por ruta, perfil y anchura efectivamente medida. Distinguir medición de geometría, captura visual, interacción y prueba en dispositivo físico; no llamar teléfono real a un viewport emulado. Guardar reportes de QA sin valores de formularios, nombres, fotos, respuestas o contactos privados. Conservar el estado de otras tareas mientras se ejecuta esta revisión.

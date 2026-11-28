@@ -28,18 +28,36 @@ class AuthenticationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertSessionHas('portal_entry', true);
+
+        $this->get('/dashboard')->assertOk()->assertSee('data-entry-curtain', false);
+        $this->get('/dashboard')->assertOk()->assertDontSee('data-entry-curtain', false);
+    }
+
+    public function test_login_curtain_keeps_the_requested_module(): void
+    {
+        $user = User::factory()->create();
+
+        $this->get('/materiais?category=ebd')->assertRedirect('/login');
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+            ->assertRedirect('/materiais?category=ebd');
+
+        $this->get('/materiais?category=ebd')->assertOk()->assertSee('data-entry-curtain', false);
+        $this->get('/membros')->assertOk()->assertDontSee('data-entry-curtain', false);
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void
     {
         $user = User::factory()->create();
 
-        $this->post('/login', [
+        $response = $this->post('/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
         ]);
 
         $this->assertGuest();
+        $response->assertSessionMissing('portal_entry');
+        $this->get('/login')->assertDontSee('data-entry-curtain', false);
     }
 
     public function test_users_can_logout(): void

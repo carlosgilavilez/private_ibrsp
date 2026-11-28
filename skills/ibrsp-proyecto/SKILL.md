@@ -7,7 +7,7 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 Carlos pidió una vista más minimalista y formularios de oración/inscripción en ventanas modales con fondo semitransparente. Mantener acceso autenticado, privacidad y validación dentro del diálogo; conservar una página funcional si JavaScript no está disponible. Consultar el estado para distinguir diseño local y publicación comprobada.
 
-Entrada: Carlos quiere conservar el formulario a un lado como estaba originalmente, con el panel verde/logo al otro; rechazó la tarjeta centrada. Reducir texto y adornos sin sustituir esa distribución. En móvil, logo compacto encima del formulario. Mantener el degradado y ayudas funcionales imprescindibles.
+Entrada: Carlos quiere conservar el formulario a un lado como estaba originalmente, con el panel verde/logo al otro; rechazó la tarjeta centrada. Reducir texto y adornos sin sustituir esa distribución. En móvil, logo compacto encima del formulario. Mantener el degradado y ayudas funcionales imprescindibles. Pidió un lema «Soli Deo Gloria» más elegante, de estilo gótico, y una entrada con telón del mismo degradado después de autenticar con éxito. Conservar apertura breve, sin repetición durante la navegación y con movimiento reducido respetado.
 
 Las cuentas genéricas de revisión deben tener nombres genéricos: el administrador vigente se llama Administrador IBRSP. No usar el nombre personal de Carlos en esa cuenta ni atribuirle personalmente los comunicados importados. Conservar los nombres reales del directorio y los vínculos de autoría; la cabecera y los comunicados leen el nombre de users.
 

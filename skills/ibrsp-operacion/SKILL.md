@@ -5,6 +5,8 @@ description: Automatizar diagnóstico, desarrollo, verificación, preparación e
 
 # IBRSP · Operación
 
+El telón de acceso se activa con un flash de sesión después de autenticar y se consume en el primer layout privado, conservando el destino solicitado. No activarlo al enviar credenciales sin validar ni al cambiar Admin/Membro. El paquete --entry-only incluye controlador de sesión, layouts guest/app, CSS/JS, fuente local/licencia y build; siempre sin banco o .env. Comprobar acceso correcto/incorrecto, no repetición y movimiento reducido al cambiar esta experiencia.
+
 Los formularios de oración e inscripción se presentan en diálogo modal con fondo semitransparente. La carga parcial y el envío JSON usan los mismos controladores y permisos que la página normal. Probar validación sin perder campos, archivos multipart, envío único, sesión vencida, cierre/teclado y retorno del foco. No crear actividades o pedidos ficticios en producción para probar; usar una base privada aislada para el ensayo completo.
 
 El administrador genérico de revisión se llama Administrador IBRSP. Al preparar una migración, conservar ese nombre y las credenciales vigentes; no restaurar el nombre personal de un snapshot antiguo. Una corrección del nombre se hace en el perfil de esa cuenta, sin cambiar contraseñas, roles, autores relacionados o fichas reales; no ocultar el problema mediante un autor fijo en las vistas.

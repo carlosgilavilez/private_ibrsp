@@ -10,6 +10,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+@if(session()->pull('portal_entry', false))
+<div class="portal-entry-curtain" data-entry-curtain aria-hidden="true" inert><span></span><span></span></div>
+@endif
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <div class="portal-shell">
     <aside class="portal-sidebar">
