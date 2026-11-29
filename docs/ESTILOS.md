@@ -1,6 +1,12 @@
 # Identidade visual de IBRSP
 
-## Pedidos recebidos e cabeçalho fixo — 28/11/2026
+## Correção vigente: cabeçalho móvel compacto — 29/11/2026
+
+Carlos rejeitou a altura anterior de 191,6 px, apesar dos testes geométricos, e exigiu critério visual permanente. Uma fila branca com logo à esquerda, troca de vista visível e hambúrguer à direita. Altura de 69 px no início e 57 px após scroll; botão com alvo de 44 px e largura 88→78 px. Retorno à administração visível (104→94 px). Nome/perfil e Sair no painel flutuante com o degradado verde original e texto claro; Carlos rejeitou sua substituição por branco. O menu aberto não aumenta a altura da barra; Escape fecha e devolve foco. Desktop permanece em 82 px. Esta decisão substitui o cabeçalho móvel alto do histórico abaixo.
+
+Publicado e verificado em 29/11: cabeçalho de 69→57 px em 390 px, alvo de 44 px, botão 88→78 px e degradado original computados no Hostinger. Inspeção local anterior em 320/390/430/600/660/700/768/1440 px sem transbordamento; capturas de início, scroll e menu inspecionadas. Escape fecha e devolve foco, e a troca de vista conserva o módulo. Em Membro, edição fica oculta e o retorno à administração continua visível. Editar dados abre o diálogo compartilhado, com foto autenticada e backdrop rgba(38,51,41,.58), dentro da tela em 320/390/768/1440 px. Transição de conteúdo de 180 ms nos seis módulos, sem camada de bloqueio, e preferência de movimento reduzido respeitada. Navegação normal e voltar/avançar verificados. Nenhuma ficha real foi salva nos ensaios remotos.
+
+## Pedidos recebidos e primeiro cabeçalho fixo — histórico de 28/11/2026
 
 Pedidos recebidos fica dentro de Orações, com acesso claro para liderança, filtros de busca/situação/compartilhamento e cartões com autor/data, pessoa, audiência e situação. Conteúdo completo em details nativo, ação de acompanhamento e impressão/PDF dos resultados. Grade de filtros em duas colunas intermediárias e uma em telefone; sem acrescentar outro módulo ao menu.
 

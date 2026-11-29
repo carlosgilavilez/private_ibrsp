@@ -7,7 +7,9 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 Carlos pidió una opción administrativa clara dentro de Orações para ver las peticiones enviadas: «Pedidos recebidos», con autor, fecha, audiencia, situación, lectura completa, búsqueda y exportación filtrada. Respeta el acceso de liderazgo existente; queda oculto y bloqueado para miembros y para el administrador en vista de miembro. No inventar peticiones en el servidor para llenar esa pantalla.
 
-Carlos pidió cabecera sticky en toda el área privada: cuenta, salida y cambio de vista en escritorio; también logo y hamburguesa del menú principal en móvil. Mantenerla arriba durante el desplazamiento, con menú desplegable utilizable y destinos/anclas sin quedar cubiertos.
+Carlos pidió cabecera sticky y después rechazó la versión móvil alta. Conservar una sola fila móvil con logo, cambio de vista siempre visible y hamburguesa; puede encogerse al hacer scroll. No esconder Ver como membro en el menú. Nombre/perfil y Sair van en un panel flotante; el regreso a administración permanece visible. Aplicar siempre criterio de ibrsp-estilos y revisión visual, además de medidas. Mantener escritorio, destinos y anclas funcionales.
+
+Carlos corrigió el color del desplegable: conservar su degradado verde original; el cambio a blanco no fue autorizado. La edición de fichas del directorio abre el pop-up compartido con fondo semitransparente, foto autenticada y validación, manteniendo permisos y página normal alternativa. Entre módulos pidió suavidad sin bloqueos: entrada breve del contenido, con navegación nativa y movimiento reducido respetado.
 
 Carlos pidió una vista más minimalista y formularios de oración/inscripción en ventanas modales con fondo semitransparente. Mantener acceso autenticado, privacidad y validación dentro del diálogo; conservar una página funcional si JavaScript no está disponible. Consultar el estado para distinguir diseño local y publicación comprobada.
 

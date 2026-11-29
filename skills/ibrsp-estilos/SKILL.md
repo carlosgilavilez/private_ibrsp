@@ -5,7 +5,9 @@ description: Diseñar e inspeccionar los estilos de toda el área de miembros IB
 
 # IBRSP · Diseño e inspección
 
-La cabecera privada debe permanecer sticky al hacer scroll, también en móvil con logo y hamburguesa. Conservar fondo blanco, una sombra discreta y los controles de cuenta. La altura real alimenta scroll-padding-top para no cubrir las anclas. Revisar desplazamiento largo, menú abierto/cerrado y horizontal; limitar la altura del menú con scroll propio para mantener accesibles sus enlaces.
+Carlos rechazó la cabecera móvil alta aunque pasaba las mediciones técnicas. Aplicar esta skill de forma habitual e inspeccionar composición, jerarquía y capturas, además de medidas. En móvil, una sola fila con logo, «Ver como membro» siempre visible y hamburguesa; no esconder el cambio de vista dentro del menú. La cabecera vigente mide 69 px al inicio y 57 px durante scroll. El botón se estrecha ligeramente sin reducir su área táctil de 44 px. Nombre/perfil y Sair quedan en el panel flotante con el degradado verde original y texto claro: Carlos rechazó cambiarlo a blanco. Compactar no autoriza cambiar su identidad. Conservar regreso visible a administración, cierre/Escape, foco y scroll propio del panel en horizontal. La altura real alimenta scroll-padding-top para las anclas; escritorio conserva su cabecera de 82 px.
+
+Editar datos del directorio debe abrir el diálogo compartido sobre fondo semitransparente, con formulario multipart, foto actual por ruta autenticada, validación sin perder lo escrito y retorno a búsqueda/página/ficha. Conservar página normal sin JavaScript y permisos efectivos. La navegación entre módulos lleva una entrada de contenido breve (180 ms), sin bloquear enlaces ni añadir esperas o una capa de carga. Respetar movimiento reducido y comprobar que el contenido permanece utilizable.
 
 En Orações, liderazgo ve «Pedidos recebidos». Mantener tarjetas sobrias con autor/fecha, persona, audiencia y situación, detalle desplegable de al menos 44 px, filtros apilados en móvil y acciones de impresión/PDF. Probar con datos sintéticos en base aislada y con el estado real del servidor; no llenar producción con ejemplos.
 

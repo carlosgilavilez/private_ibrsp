@@ -22,6 +22,7 @@ assert not audit['advisories'] and not audit['abandoned'], 'Review Composer audi
 paths = [
     'app/Models/User.php', 'app/Models/Member.php', 'app/Models/Arquivo.php',
     'app/Http/Controllers/ProfileController.php', 'app/Http/Controllers/UserController.php',
+    'app/Http/Controllers/MembroController.php',
     'app/Http/Controllers/MemberViewController.php', 'app/Http/Middleware/PortalRole.php',
     'app/Http/Controllers/CommunityFormController.php', 'app/Http/Controllers/PrayerRequestController.php',
     'app/Support/PrayerPdf.php', 'routes/web.php', 'composer.json', 'composer.lock',
@@ -33,6 +34,8 @@ paths = [
     'resources/views/forms/show.blade.php', 'resources/views/prayers/form.blade.php',
     'resources/views/prayers/index.blade.php', 'resources/views/prayers/report.blade.php',
     'resources/views/prayers/received.blade.php',
+    'resources/views/membros/index.blade.php', 'resources/views/membros/edit.blade.php',
+    'resources/views/membros/fields.blade.php', 'resources/views/membros/dialog.blade.php',
     'resources/views/prayers/dialog.blade.php', 'resources/views/prayers/fields.blade.php',
     'resources/views/forms/dialog.blade.php', 'resources/views/forms/participation.blade.php',
     'resources/views/components/portal-form-dialog.blade.php',

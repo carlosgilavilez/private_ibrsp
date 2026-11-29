@@ -2,6 +2,10 @@
 
 ## Prioridade definida por Carlos
 
+29/11/2026: edição de membros em pop-up com fundo semitransparente, conservando foto, validação e acesso restrito. Navegação entre módulos com suavidade breve, sem bloquear links ou acrescentar esperas. Carlos corrigiu o menu móvel: restaurar e conservar o degradado verde; compactar o cabeçalho não autoriza substituí-lo por branco.
+
+28/11, retomado em 29/11/2026: Carlos rejeitou o cabeçalho móvel alto e pediu uso permanente da skill de estilos com revisão estética. Uma só fila com logo, Ver como membro sempre visível e hambúrguer; reduzir discretamente ao rolar. Nome/perfil e Sair no painel flutuante. Não esconder a troca de vista no menu. Preservar navegação, alvo tátil confortável, retorno à administração e contexto da página.
+
 28/11/2026: opção de administração em Orações para consultar os pedidos enviados, «Pedidos recebidos», com autor/data, conteúdo, audiência, situação e consulta/exportação filtradas. Preservar o acesso já existente da liderança e bloquear a gestão na vista de membro. Cabeçalho da área privada sticky ao rolar, tanto em escritorio quanto em telefone, conservando logo e menu hambúrguer na versão móvel.
 
 28/11/2026, correção vigente: «Soli Deo Gloria» deve ser menos gótico para harmonizar com o portal; serif clássica leve em cursiva substitui a blackletter intensa anterior. Depois do acesso bem-sucedido, revelar o portal com uma cortina no mesmo degradê de fundo. Abertura breve, sem repetição na navegação, com opção de movimento reduzido respeitada. Conservar a entrada lateral aprovada.

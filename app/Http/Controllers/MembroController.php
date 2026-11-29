@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Member;
 use App\Support\MemberPortraits;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -74,15 +75,16 @@ class MembroController extends Controller
     /**
      * Muestra el formulario para editar un miembro.
      */
-    public function edit(Member $membro): View
+    public function edit(Request $request, Member $membro): View
     {
-        return view('membros.edit', compact('membro'));
+        $destination = $this->directoryDestination($request);
+        return view($request->header('X-Portal-Dialog') === '1' ? 'membros.dialog' : 'membros.edit', compact('membro', 'destination'));
     }
 
     /**
      * Actualiza la información de un miembro.
      */
-    public function update(Request $request, Member $membro): RedirectResponse
+    public function update(Request $request, Member $membro): RedirectResponse|JsonResponse
     {
         $validatedData = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -112,8 +114,23 @@ class MembroController extends Controller
         $membro->fill($validatedData);
         $membro->save();
 
-        // La redirección ahora va al index con un mensaje de éxito global.
-        return redirect()->route('membros.index')->with('success', 'Dados do membro atualizados com sucesso!');
+        $destination = $this->directoryDestination($request);
+        if ($request->expectsJson()) {
+            $request->session()->flash('success', 'Dados do membro atualizados com sucesso!');
+            return response()->json(['redirect' => $destination]);
+        }
+        return redirect($destination)->with('success', 'Dados do membro atualizados com sucesso!');
+    }
+
+    private function directoryDestination(Request $request): string
+    {
+        $target = $request->input('return_to');
+        if (!is_string($target) || strlen($target) > 2048 || preg_match('/[\x00-\x1F\x7F\\\\]/', rawurldecode($target))) {
+            return route('membros.index', absolute: false);
+        }
+        $parts = parse_url($target);
+        return $parts !== false && !isset($parts['host']) && !isset($parts['scheme']) && ($parts['path'] ?? '') === '/membros'
+            ? $target : route('membros.index', absolute: false);
     }
 
     /**

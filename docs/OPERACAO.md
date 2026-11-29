@@ -2,6 +2,8 @@
 
 ## Trabalho local
 
+Editar dados do diretório aceita parcial autenticado por X-Portal-Dialog e atualização multipart/JSON nas mesmas rotas protegidas. A página HTML normal continua disponível; return_to é limitado a /membros para preservar filtros/página/ficha. Empacotadores de atividades e mobile incluem campos/diálogo e controlador, sem fonte de dados. Testes de imagem usam PNG mínimo sem depender de GD. Transição entre módulos é CSS de 180 ms, com navegação nativa e redução de movimento; não introduzir interceptador ou espera de navegação.
+
 Gestão de oração: /oracao/recebidos e exportações /imprimir e /pdf exigem canManageContent efetivo; Membro e a vista Membro do Admin recebem 403. A consulta/exportação usa busca + situação + audiência e não inclui arquivados. Não há mudança de esquema. scripts/package-activities-update.py --code-only inclui controlador, rotas, vista received, relatório, alternância contextual e CSS/JS da cabecera sticky, sem banco, .env ou vendor. Exercitar formulários com base sintética isolada e verificar o estado real em Hostinger sem pedidos fictícios.
 
 Na raiz do projeto:

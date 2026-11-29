@@ -24,6 +24,8 @@ paths = [
     'resources/views/profile/partials/delete-user-form.blade.php',
     'resources/views/forms/edit.blade.php',
     'resources/views/membros/index.blade.php',
+    'resources/views/membros/edit.blade.php', 'resources/views/membros/fields.blade.php',
+    'resources/views/membros/dialog.blade.php',
     'resources/views/components/text-input.blade.php',
     'resources/views/components/input-label.blade.php',
     'resources/views/components/input-error.blade.php',

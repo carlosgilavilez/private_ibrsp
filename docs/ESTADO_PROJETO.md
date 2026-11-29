@@ -1,6 +1,6 @@
 # Estado de IBRSP
 
-Atualizado em 28/11/2026. Responsável: Carlos Gil. Laravel 12/Blade, interface pt-BR.
+Atualizado em 29/11/2026. Responsável: Carlos Gil. Laravel 12/Blade, interface pt-BR.
 
 Execução retomada por Carlos em 27/11/2026 com a instrução «continua». A pausa ao final deste documento é histórica; continuar as tarefas autorizadas a partir do estado comprovado.
 
@@ -58,6 +58,16 @@ WordPress /membros/ ainda não foi alterado. Há trecho de botão de acesso em d
 As quatro skills canônicas ficam em skills/ibrsp-*. Atualizar e sincronizar suas cópias pessoais ao concluir instruções reutilizáveis. Carlos pediu continuidade: concluir e verificar uma tarefa e seguir com as demais autorizadas; registrar bloqueios específicos e avançar nas partes independentes. Respeitar interrupções obrigatórias da ferramenta e retomar os pendentes no turno seguinte.
 
 ## Trabalho vigente — 28/11/2026
+
+**Concluído em 29/11/2026: cabeçalho compacto, edição em pop-up e navegação suave publicados e verificados.** Carlos retomou após desligar o portátil. Cabeçalho móvel de 69 px no início e 57 px após scroll, logo e Ver como membro sempre visíveis, botão com alvo de 44 px e largura 88→78 px. Nome/perfil e Sair no painel flutuante. O degradado verde original foi restaurado após Carlos corrigir sua troca por branco; compactar não altera a identidade. Escape/foco, troca de vista e retorno à administração verificados, sem mudar papéis reais.
+
+Editar dados do diretório abre o diálogo compartilhado com backdrop rgba(38,51,41,.58), sete campos e foto atual autenticada. Validação preserva os campos, multipart/JSON salva pelas rotas protegidas; página HTML alternativa e destino limitado ao diretório conservam busca/página/ficha. Trinta e nove testes/346 asserções passaram, incluindo permissões, validação sem alteração, upload com preservação da foto anterior, resposta JSON/HTML e retorno local seguro. Blade e build passaram. A imagem de teste não requer GD.
+
+Pacote final `ibrsp-portal-dialogs-20261129-121432.zip`, SHA256 `73a1ff04adb9d8098d96b48e7e934a41dfc15d5e9c0caf496bdf8c8b9529414c`, 1024927 bytes, 50 arquivos de código/build, sem banco, .env ou vendor. Extração dos 50 itens confirmada no Hostinger; CSS app-CXZDms8d.css e JS app-DgSYX7q-.js. O pacote anterior 120546 publicou inicialmente apenas a cabecera compacta; é substituído pelo final, que também restaura o menu verde e inclui o pop-up e a transição.
+
+No servidor, diálogo aberto/fechado e foto carregada; nome obrigatório vazio bloqueou o envio e foi restaurado no navegador antes de fechar. Nenhuma ficha, foto, conta ou senha real foi modificada. Diálogo dentro da tela sem transbordamento em 320×844, 390×844, 768×1024 e 1440×900. Troca Admin/Membro conservou /membros, retirou os links de edição e manteve retorno visível. Cabeçalho final medido em 57 px/top:0, botão 44×78 px, Escape fechou o menu e devolveu foco. Captura do menu verde inspecionada.
+
+Os seis módulos principais responderam com título/conteúdo visíveis e animação de 180 ms, pointer-events:auto e sem bloqueador de navegação; voltar/avançar também funcionaram. A preferência por movimento reduzido desativa o efeito. Viewport restaurado e entrega em /membros como Admin. Painéis Hostinger e login Gmail antigos fechados; duas abas restauradas de localhost com erro não puderam ser vinculadas/fechadas pela API por bloqueio de URL data: do navegador. Não contornar esse bloqueio. As skills registram a correção verde, edição modal e navegação; evidências privadas em project-context/compact-header-20261129.
 
 **Pedidos recebidos e cabeçalho sticky — publicados e verificados:** opção de liderança dentro de Orações, com busca por título/pessoa/autor, situação e audiência, leitura completa, acompanhamento e impressão/PDF de todos os resultados filtrados. Autor/data e privacidade preservados; Membro e Admin na vista Membro sem acesso à gestão/exportações. Alternar dessa tela vai à vista permitida de Orações com situação conservada; retorno de administração ao endereço recebido preserva os filtros. Nenhuma migração ou mudança de contas.
 

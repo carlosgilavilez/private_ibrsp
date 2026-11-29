@@ -25,9 +25,25 @@
 @elseif(config('ibrsp.review'))<div class="demo-banner">Área de membros em preparação · Acesso de revisão</div>
 @endif
         <header class="portal-topbar">
-            <details class="mobile-menu"><summary><img class="mobile-logo" src="{{ asset('images/logo-ibrsp.png') }}" alt="IBRSP"><span class="actions">Menu <x-icon name="menu"/></span></summary>@include('layouts.portal-nav')</details>
+            <div class="mobile-topbar">
+                <a class="mobile-brand" href="{{ route('dashboard') }}" aria-label="IBRSP · Início"><img class="mobile-logo" src="{{ asset('images/logo-ibrsp.png') }}" alt="IBRSP"></a>
+                <div class="mobile-tools">
+                    @if(auth()->user()->isAdministrator())
+                        <form data-member-view-switch method="POST" action="{{ route('member-view.start') }}">@csrf<input type="hidden" name="return_to" value="{{ request()->getRequestUri() }}"><button class="mobile-mode-switch" type="submit">Ver como membro</button></form>
+                    @elseif(auth()->user()->isViewingAsMember())
+                        <form data-member-view-switch method="POST" action="{{ route('member-view.stop') }}">@csrf @method('DELETE')<input type="hidden" name="return_to" value="{{ request()->getRequestUri() }}"><button class="mobile-mode-switch mobile-mode-return" type="submit">Voltar à administração</button></form>
+                    @endif
+                    <details class="mobile-menu">
+                        <summary aria-label="Menu principal"><span class="mobile-menu-open"><x-icon name="menu"/></span><span class="mobile-menu-close" aria-hidden="true">×</span></summary>
+                        <div class="mobile-menu-panel">
+                            @include('layouts.portal-nav')
+                            <div class="mobile-account"><span class="avatar" aria-hidden="true">{{ mb_substr(auth()->user()->name,0,1) }}</span><a class="account-name" href="{{ route('profile.edit') }}">{{ auth()->user()->name }}</a><form method="POST" action="{{ route('logout') }}">@csrf<button class="text-link" type="submit">Sair</button></form></div>
+                        </div>
+                    </details>
+                </div>
+            </div>
             <span class="topbar-note">Igreja Batista Reformada de São Paulo</span>
-            <div class="account"><span class="avatar" aria-hidden="true">{{ mb_substr(auth()->user()->name,0,1) }}</span><a class="account-name" href="{{ route('profile.edit') }}">{{ auth()->user()->name }}</a><form method="POST" action="{{ route('logout') }}">
+            <div class="account desktop-account"><span class="avatar" aria-hidden="true">{{ mb_substr(auth()->user()->name,0,1) }}</span><a class="account-name" href="{{ route('profile.edit') }}">{{ auth()->user()->name }}</a><form method="POST" action="{{ route('logout') }}">
 @csrf<button class="text-link" type="submit">Sair</button></form>
                 @if(auth()->user()->isAdministrator())<form data-member-view-switch class="account-view-switch" method="POST" action="{{ route('member-view.start') }}">@csrf<input type="hidden" name="return_to" value="{{ request()->getRequestUri() }}"><button class="btn" type="submit"><x-icon name="users"/>Ver como membro</button></form>@endif
             </div>

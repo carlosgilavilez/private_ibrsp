@@ -8,7 +8,7 @@
     <p class="help" style="margin-bottom:20px">{{ $membros->total() }} {{ $membros->total()===1 ? 'pessoa encontrada' : 'pessoas encontradas' }} · Informações exclusivas para a comunidade da igreja.</p>
     <div class="member-grid">
         @forelse($membros as $membro)
-        <article class="member-card">
+        <article class="member-card" id="membro-{{ $membro->id }}">
             <div class="member-head">
 @if($membro->foto && Storage::disk('local')->exists('membros/'.basename($membro->foto)))<span class="member-portrait" style="{{ $portraitStyles[basename($membro->foto)] ?? '' }}"><img class="member-photo {{ isset($portraitStyles[basename($membro->foto)]) ? 'member-photo-framed' : '' }}" src="{{ route('membros.photo',$membro) }}" alt="Foto de {{ $membro->name }}" width="144" height="144" loading="lazy" decoding="async"></span>
 @else<span class="avatar member-portrait member-initial" aria-hidden="true">{{ mb_substr($membro->name,0,1) }}</span>
@@ -18,7 +18,7 @@
 @if($membro->$field)<div><dt>{{ $label }}</dt><dd>{{ $membro->$field }}</dd></div>
 @endif
 @endforeach</dl>
-            @if(auth()->user()->canManageContent())<div class="card-actions"><a class="btn" href="{{ route('membros.edit',$membro) }}">Editar dados</a>
+            @if(auth()->user()->canManageContent())<div class="card-actions"><a class="btn" data-portal-form href="{{ route('membros.edit',['membro'=>$membro,'return_to'=>request()->getRequestUri().'#membro-'.$membro->id]) }}">Editar dados</a>
 @if(!$membro->isAdministrator())<details style="width:100%"><summary class="help" style="cursor:pointer">Arquivar membro</summary><form action="{{ route('membros.exclude',$membro) }}" method="POST" style="margin-top:12px">
 @csrf<label class="form-label" for="motivo-{{ $membro->id }}">Motivo do arquivamento</label><input class="field" id="motivo-{{ $membro->id }}" name="motivo_exclusao" required maxlength="255"><button class="btn btn-danger" style="margin-top:10px">Arquivar</button></form></details>
 @endif</div>
