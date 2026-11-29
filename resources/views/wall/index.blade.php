@@ -2,7 +2,11 @@
     <div class="page-heading"><div><p class="eyebrow">Na vida da igreja</p><h1>Mural</h1><p class="muted">Avisos, encontros e conteúdos para caminhar juntos.</p></div><div class="actions"><a class="btn" href="{{ route('calendar.index') }}"><x-icon name="calendar"/>Calendário</a>@if(auth()->user()->canManageContent())<a class="btn btn-primary" data-portal-form href="{{ route('wall.create') }}"><x-icon name="plus"/>Publicar</a>@endif</div></div>
     <nav class="wall-tabs" aria-label="Tipos de conteúdo"><a href="{{ route('wall.index', array_filter(['search'=>$search])) }}" @if(!$type) aria-current="page" @endif>Tudo</a>@foreach(\App\Support\CommunityWall::TYPES as $key=>$label)<a href="{{ route('wall.index', array_filter(['type'=>$key,'search'=>$search])) }}" @if($type===$key) aria-current="page" @endif>{{ $label }}</a>@endforeach</nav>
     <form class="filters wall-search" method="GET">@if($type)<input type="hidden" name="type" value="{{ $type }}">@endif<div class="field-wrap"><label for="wall-search" class="sr-only">Buscar no mural</label><input class="field" id="wall-search" name="search" value="{{ $search }}" maxlength="200" placeholder="Buscar no mural"></div><button class="btn" type="submit">Buscar</button>@if($search)<a class="btn" href="{{ route('wall.index', array_filter(['type'=>$type])) }}">Limpar</a>@endif</form>
-    <div class="wall-layout"><section class="wall-feed" aria-label="Publicações"><div class="stack">
+    <div class="wall-layout"><section class="wall-feed" aria-label="Publicações">
+    @if(!$search && in_array((string) $type, ['', 'biblioteca'], true) && (int) request()->query('page', 1) === 1)
+        <x-featured-ebd/>
+    @endif
+    <div class="stack">
     @forelse($entries as $entry)
         @php
             $url = match($entry->source) { 'file' => route('files.show',$entry->id), 'form' => route('forms.show',$entry->id), default => route('wall.show',$entry->id) };
