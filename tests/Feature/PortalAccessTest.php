@@ -44,7 +44,8 @@ class PortalAccessTest extends TestCase
     public function test_members_can_navigate_every_main_module(): void
     {
         $this->actingAs($this->person());
-        foreach (['/dashboard', '/membros', '/comunicados', '/oracao', '/materiais', '/oracao/novo', '/files/upload'] as $url) {
+        $this->get('/dashboard')->assertRedirect('/mural');
+        foreach (['/membros', '/comunicados', '/oracao', '/materiais', '/oracao/novo', '/files/upload'] as $url) {
             $this->get($url)->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         }
     }

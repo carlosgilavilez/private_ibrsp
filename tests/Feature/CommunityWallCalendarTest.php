@@ -227,4 +227,16 @@ class CommunityWallCalendarTest extends TestCase
         $this->actingAs($this->person('Admin'))->post('/mural', ['title'=>'Cartaz','body'=>'Descrição','kind'=>'comunicado','publish'=>'published','cover_image'=>UploadedFile::fake()->create('unsafe.svg',1,'image/svg+xml')])->assertSessionHasErrors('cover_image');
         $this->assertDatabaseCount('announcements',0);
     }
+
+    public function test_member_home_opens_wall_while_admin_keeps_dashboard(): void
+    {
+        $member = $this->person();
+        $leader = $this->person('Líder');
+        $admin = $this->person('Admin');
+        $this->actingAs($member)->get('/dashboard')->assertRedirect('/mural');
+        $this->actingAs($leader)->get('/dashboard')->assertRedirect('/mural');
+        $this->actingAs($admin)->get('/dashboard')->assertOk()->assertSee('Áreas da comunidade');
+        $this->post('/visualizacao/membro', ['return_to'=>'/dashboard'])->assertRedirect('/dashboard');
+        $this->get('/dashboard')->assertRedirect('/mural');
+    }
 }
