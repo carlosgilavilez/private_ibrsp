@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="page-heading"><div><p class="eyebrow">Cuidando uns dos outros</p><h1>Orações</h1><p class="muted">Compartilhe seus motivos e acompanhe os pedidos da comunidade.</p></div><a class="btn btn-primary" data-portal-form href="{{ route('prayers.create') }}"><x-icon name="heart"/>Enviar pedido de oração</a></div>
+    <div class="page-heading"><div><p class="eyebrow">Cuidando uns dos outros</p><h1>Orações</h1><p class="muted">Compartilhe seus motivos e acompanhe os pedidos da comunidade.</p></div><div class="actions">@if(auth()->user()->canManageContent())<a class="btn" href="{{ route('prayers.received') }}">Pedidos recebidos</a>@endif<a class="btn btn-primary" data-portal-form href="{{ route('prayers.create') }}"><x-icon name="heart"/>Enviar pedido de oração</a></div></div>
     <nav class="tabs" aria-label="Situação dos pedidos">
 @foreach(['em_oracao'=>'Em oração','respondido'=>'Ações de graças','todos'=>'Todos os pedidos'] as $key=>$label)<a href="{{ route('prayers.index',['status'=>$key]) }}" @if($status===$key) aria-current="page" @endif>{{ $label }}</a>
 @endforeach</nav>

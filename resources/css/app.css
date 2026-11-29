@@ -5,7 +5,7 @@
 :root { --green:#43583d; --green-dark:#293d2b; --sage:#7a8c73; --sage-light:#edf0eb; --gold:#efbf00; --ink:#263329; --muted:#656d67; --line:#dcdedc; --surface:#f3f4f3; --neutral:#e9ece9; --brand-gradient:linear-gradient(104deg, rgb(84,92,61) 0%, rgba(97,122,74,.83) 37%, rgba(96,120,73,.66) 53%, rgba(92,111,69,.89) 74%, rgb(84,92,61) 100%); }
 [x-cloak] { display:none!important; }
 [hidden] { display:none!important; }
-html { color-scheme:light; -webkit-text-size-adjust:100%; }
+html { color-scheme:light; -webkit-text-size-adjust:100%; scroll-padding-top:calc(var(--portal-header-height,0px) + 16px); }
 body { color:var(--ink); font-family:Arial,Helvetica,sans-serif; font-size:1rem; background:var(--surface); }
 a,button,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 :focus-visible { outline:3px solid #9d7c00; outline-offset:4px; }
@@ -23,7 +23,7 @@ a,button,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 .sidebar-foot { margin-top:auto; padding:18px 12px 0; border-top:1px solid #ffffff26; font-size:.875rem; color:#d6dfcf; }
 .sidebar-foot p { margin-top:12px; font-family:Georgia,serif; font-style:italic; }
 .portal-main { min-width:0; }
-.portal-topbar { background:white; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:82px; padding:18px 40px; }
+.portal-topbar { position:sticky; top:0; z-index:40; background:white; border-bottom:1px solid var(--line); box-shadow:0 4px 14px #26332908; display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:82px; padding:18px 40px; }
 .topbar-note { font-size:.875rem; color:var(--muted); }
 .account { display:flex; align-items:center; gap:14px; font-size:.875rem; }
 .account-name { font-weight:600; }
@@ -282,6 +282,22 @@ input[type=checkbox],input[type=radio] { color:var(--green); border-color:#a6b39
 .guest-lateral .guest-brand h2 { margin:0; font-size:clamp(2.1rem,3.6vw,3.4rem); }
 .guest-lateral h1 { font-size:2.1rem; }
 .guest-lateral .brand-footer { font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.25rem,1.6vw,1.5rem); font-style:italic; font-weight:400; letter-spacing:.035em; line-height:1.6; color:#f5f3e9; }
+
+.prayer-inbox-filters { display:grid; grid-template-columns:minmax(180px,1fr) minmax(150px,.6fr) minmax(180px,.8fr) auto; align-items:end; gap:16px; margin-bottom:24px; }
+.prayer-inbox-filters .field-wrap { margin:0; }
+.prayer-inbox-filters .text-link { display:inline-flex; align-items:center; min-height:44px; }
+.prayer-inbox-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.prayer-inbox-toolbar .help { margin:0; }
+.prayer-inbox-privacy { margin-bottom:22px; }
+.prayer-inbox-list { display:grid; gap:18px; }
+.prayer-inbox-item { min-width:0; overflow-wrap:anywhere; }
+.prayer-inbox-person { margin-top:14px; }
+.prayer-inbox-detail { margin-top:12px; }
+.prayer-inbox-detail summary { display:list-item; width:fit-content; min-height:44px; padding:10px 0; font-weight:600; color:var(--green); cursor:pointer; }
+.prayer-inbox-detail .prayer-body { margin-top:8px; }
+.mobile-menu[open] .portal-nav { max-height:min(40vh,320px); overflow-y:auto; overscroll-behavior:contain; }
+@media (max-width:1100px) { .prayer-inbox-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:700px) { .prayer-inbox-filters { grid-template-columns:1fr; } .prayer-inbox-toolbar .actions { width:100%; } .prayer-inbox-toolbar .btn { flex:1 1 auto; } }
 .login-review { margin-top:8px; color:var(--muted); font-size:.8125rem; line-height:1.6; }
 .guest-lateral .login-card form { margin-top:24px; }
 .login-options { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 14px; font-size:.8125rem; }

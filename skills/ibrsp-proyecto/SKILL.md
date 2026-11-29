@@ -5,6 +5,10 @@ description: Retomar el área de miembros Laravel de la Igreja Batista Reformada
 
 # IBRSP · Contexto del proyecto
 
+Carlos pidió una opción administrativa clara dentro de Orações para ver las peticiones enviadas: «Pedidos recebidos», con autor, fecha, audiencia, situación, lectura completa, búsqueda y exportación filtrada. Respeta el acceso de liderazgo existente; queda oculto y bloqueado para miembros y para el administrador en vista de miembro. No inventar peticiones en el servidor para llenar esa pantalla.
+
+Carlos pidió cabecera sticky en toda el área privada: cuenta, salida y cambio de vista en escritorio; también logo y hamburguesa del menú principal en móvil. Mantenerla arriba durante el desplazamiento, con menú desplegable utilizable y destinos/anclas sin quedar cubiertos.
+
 Carlos pidió una vista más minimalista y formularios de oración/inscripción en ventanas modales con fondo semitransparente. Mantener acceso autenticado, privacidad y validación dentro del diálogo; conservar una página funcional si JavaScript no está disponible. Consultar el estado para distinguir diseño local y publicación comprobada.
 
 Entrada: Carlos quiere conservar el formulario a un lado como estaba originalmente, con el panel verde/logo al otro; rechazó la tarjeta centrada. Reducir texto y adornos sin sustituir esa distribución. En móvil, logo compacto encima del formulario. Mantener el degradado y ayudas funcionales imprescindibles. Corrigió el lema «Soli Deo Gloria» para que fuera menos gótico y armonizara: Georgia en cursiva clásica y ligera sustituye a la blackletter intensa. Conservar el telón del degradado después de autenticar con éxito, breve, sin repetición durante la navegación y con movimiento reducido respetado.

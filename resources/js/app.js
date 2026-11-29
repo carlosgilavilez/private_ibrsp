@@ -12,6 +12,13 @@ Alpine.start();
 mountFilePreviews();
 mountPortalForms();
 
+const portalTopbar = document.querySelector('.portal-topbar');
+if (portalTopbar && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--portal-header-height', `${Math.ceil(portalTopbar.getBoundingClientRect().height)}px`);
+    }).observe(portalTopbar);
+}
+
 const entryCurtain = document.querySelector('[data-entry-curtain]');
 if (entryCurtain) {
     const retireCurtain = () => entryCurtain.remove();

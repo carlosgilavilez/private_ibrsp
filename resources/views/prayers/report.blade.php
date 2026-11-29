@@ -32,7 +32,7 @@
 </head>
 <body>
 @unless($forPdf)
-    <div class="print-toolbar"><a href="{{ route('prayers.index',['status'=>$status]) }}">Voltar a Orações</a><button type="button" onclick="window.print()">Imprimir / Salvar como PDF</button></div>
+    <div class="print-toolbar"><a href="{{ $backUrl }}">{{ $backLabel }}</a><button type="button" onclick="window.print()">Imprimir / Salvar como PDF</button></div>
 @endunless
 <main class="report">
     <header class="report-header">
@@ -40,6 +40,7 @@
         <h1>Pedidos de oração</h1>
         <p>Igreja Batista Reformada de São Paulo</p>
         <p class="meta">{{ $statusLabel }} · {{ $prayers->count() }} {{ $prayers->count()===1 ? 'pedido' : 'pedidos' }}<br>Gerado em {{ $generatedAt->format('d/m/Y \à\s H:i') }} · Brasília</p>
+        @foreach($filterLabels as $label)<p class="meta">{{ $label }}</p>@endforeach
     </header>
     @forelse($prayers as $prayer)
         <article class="prayer">

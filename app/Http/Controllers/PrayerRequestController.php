@@ -29,6 +29,14 @@ class PrayerRequestController extends Controller
         return view('prayers.report', $this->reportData($request) + ['forPdf' => false]);
     }
 
+    public function received(Request $request): View
+    {
+        $filters = $this->receivedFilters($request);
+        $prayers = $this->receivedRequests($request, $filters)->paginate(12)->withQueryString();
+
+        return view('prayers.received', compact('prayers', 'filters'));
+    }
+
     public function pdf(Request $request, PrayerPdf $pdf): Response
     {
         $data = $this->reportData($request);
@@ -58,16 +66,51 @@ class PrayerRequestController extends Controller
 
     private function reportData(Request $request): array
     {
-        $status = $this->statusFilter($request);
+        $received = $request->routeIs('prayers.received.*');
+        $filters = $received ? $this->receivedFilters($request) : [];
+        $status = $filters['status'] ?? $this->statusFilter($request);
         $logo = public_path('images/logo-ibrsp.png');
 
         return [
-            'prayers' => $this->visibleRequests($request, $status)->get(),
+            'prayers' => ($received ? $this->receivedRequests($request, $filters) : $this->visibleRequests($request, $status))->get(),
             'status' => $status,
             'statusLabel' => ['em_oracao' => 'Em oração', 'respondido' => 'Ações de graças', 'todos' => 'Todos os pedidos'][$status],
+            'backUrl' => $received ? route('prayers.received', $filters) : route('prayers.index', ['status' => $status]),
+            'backLabel' => $received ? 'Voltar aos pedidos recebidos' : 'Voltar a Orações',
+            'filterLabels' => $received ? array_filter([
+                $filters['search'] !== '' ? 'Busca: '.$filters['search'] : null,
+                ['lideranca' => 'Somente a liderança e o autor', 'membros' => 'Compartilhado com os membros'][$filters['audience']] ?? null,
+            ]) : [],
             'generatedAt' => now()->timezone('America/Sao_Paulo'),
             'logo' => is_file($logo) ? 'data:image/png;base64,'.base64_encode(file_get_contents($logo)) : null,
         ];
+    }
+
+    private function receivedFilters(Request $request): array
+    {
+        abort_unless($request->user()->canManageContent(), 403);
+        $data = $request->validate([
+            'search' => ['nullable', 'string', 'max:150'],
+            'status' => ['nullable', Rule::in(['todos', 'em_oracao', 'respondido'])],
+            'audience' => ['nullable', Rule::in(['todos', 'lideranca', 'membros'])],
+        ], [], ['search' => 'busca', 'status' => 'situação', 'audience' => 'compartilhamento']);
+
+        return [
+            'search' => trim($data['search'] ?? ''),
+            'status' => $data['status'] ?? 'todos',
+            'audience' => $data['audience'] ?? 'todos',
+        ];
+    }
+
+    private function receivedRequests(Request $request, array $filters): Builder
+    {
+        return $this->visibleRequests($request, $filters['status'])
+            ->when($filters['audience'] !== 'todos', fn ($query) => $query->where('audience', $filters['audience']))
+            ->when($filters['search'] !== '', function ($query) use ($filters) {
+                $term = '%'.$filters['search'].'%';
+                $query->where(fn ($q) => $q->where('subject', 'like', $term)->orWhere('person', 'like', $term)
+                    ->orWhereHas('user', fn ($user) => $user->where('name', 'like', $term)));
+            })->latest('id');
     }
 
     public function create(Request $request): View

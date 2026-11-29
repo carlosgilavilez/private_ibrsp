@@ -32,6 +32,7 @@ paths = [
     'resources/views/forms/index.blade.php', 'resources/views/forms/responses.blade.php',
     'resources/views/forms/show.blade.php', 'resources/views/prayers/form.blade.php',
     'resources/views/prayers/index.blade.php', 'resources/views/prayers/report.blade.php',
+    'resources/views/prayers/received.blade.php',
     'resources/views/prayers/dialog.blade.php', 'resources/views/prayers/fields.blade.php',
     'resources/views/forms/dialog.blade.php', 'resources/views/forms/participation.blade.php',
     'resources/views/components/portal-form-dialog.blade.php',

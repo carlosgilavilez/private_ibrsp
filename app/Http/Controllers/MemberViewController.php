@@ -66,6 +66,14 @@ class MemberViewController extends Controller
             return $user->isAdministrator() ? $target : route('profile.edit', absolute: false);
         }
         if (str_starts_with($name, 'prayers.')) {
+            if ($name === 'prayers.received' || str_starts_with($name, 'prayers.received.')) {
+                if ($user->canManageContent()) {
+                    return $name === 'prayers.received' ? $target : route('prayers.received', absolute: false);
+                }
+                parse_str($parts['query'] ?? '', $filters);
+                $status = $filters['status'] ?? 'todos';
+                return route('prayers.index', ['status' => in_array($status, ['todos', 'em_oracao', 'respondido'], true) ? $status : 'todos'], absolute: false);
+            }
             $prayer = $name === 'prayers.edit' ? PrayerRequest::find($route->parameter('prayer')) : null;
             return $prayer?->canBeEditedBy($user) ? $target : route('prayers.index', absolute: false);
         }

@@ -5,6 +5,10 @@ description: Diseñar e inspeccionar los estilos de toda el área de miembros IB
 
 # IBRSP · Diseño e inspección
 
+La cabecera privada debe permanecer sticky al hacer scroll, también en móvil con logo y hamburguesa. Conservar fondo blanco, una sombra discreta y los controles de cuenta. La altura real alimenta scroll-padding-top para no cubrir las anclas. Revisar desplazamiento largo, menú abierto/cerrado y horizontal; limitar la altura del menú con scroll propio para mantener accesibles sus enlaces.
+
+En Orações, liderazgo ve «Pedidos recebidos». Mantener tarjetas sobrias con autor/fecha, persona, audiencia y situación, detalle desplegable de al menos 44 px, filtros apilados en móvil y acciones de impresión/PDF. Probar con datos sintéticos en base aislada y con el estado real del servidor; no llenar producción con ejemplos.
+
 Preferencia de Carlos del 28/11/2026: presentación algo más minimalista, con menos adornos y texto repetido, conservando identidad, contraste y controles táctiles. El envío de oración y la inscripción en actividades deben abrirse como pop-ups sobre fondo semitransparente. Verificar altura y desplazamiento propio, cierre/Escape, foco dentro de la ventana y regreso al activador; conservar lo escrito al validar y mostrar los errores dentro del diálogo.
 
 Corrección vigente de la entrada: Carlos rechazó la tarjeta central sobre el degradado. Conservar el diseño lateral original en escritorio, panel verde/logo a la izquierda y formulario a la derecha; minimalismo significa reducir texto y adornos en esa distribución. Mantener una frase breve de marca sin párrafo promocional ni bienvenida duplicada. En teléfono, logo compacto arriba y formulario debajo. Conservar degradado, bordes grises suaves, labels, errores y aviso breve de revisión/datos ficticios. Verificar recuperación, restablecimiento y 403 por el layout compartido, sin ocultar avisos funcionales ni abrir el teclado automáticamente.

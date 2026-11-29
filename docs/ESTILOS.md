@@ -1,5 +1,13 @@
 # Identidade visual de IBRSP
 
+## Pedidos recebidos e cabeçalho fixo — 28/11/2026
+
+Pedidos recebidos fica dentro de Orações, com acesso claro para liderança, filtros de busca/situação/compartilhamento e cartões com autor/data, pessoa, audiência e situação. Conteúdo completo em details nativo, ação de acompanhamento e impressão/PDF dos resultados. Grade de filtros em duas colunas intermediárias e uma em telefone; sem acrescentar outro módulo ao menu.
+
+O cabeçalho branco usa position:sticky/top:0, acima do conteúdo, com sombra discreta. Inclui os controles de conta e, em telefone, logo e hambúrguer. ResizeObserver informa sua altura ao scroll-padding para as âncoras. Menu aberto tem rolagem própria e limite de min(40vh,320px). Ensaio local em 320/390/430/660/768/1024/1440 px: cabeçalho em top:0 após rolagem longa, sem transbordamento horizontal nem campos abaixo de 16 px. Em 660×390, menu aberto terminou em 365,75 px e permaneceu utilizável. Capturas do recebimento e menu móvel inspecionadas.
+
+Publicado no Hostinger com CSS app-D93-QqG5.css e JS app-CowNW3wW.js. Recebidos e diretório medidos em 320/390/768/1440 px, sem transbordamento ou controles/campos pequenos. Cabeçalho do diretório em top:0 após scroll, com altura 191,6 px em móvel e 82 px em tableta/escritorio. Logo e menu operados após scroll como Admin/Membro em 390 px; captura móvel de Recebidos inspecionada. Viewports emulados, não aparelhos físicos. Estado real sem pedidos fictícios; evidências privadas em project-context/prayer-inbox-20261128.
+
 ## Lema e abertura do portal — 28/11/2026
 
 Carlos corrigiu o lema: menos gótico para não destoar. Georgia em cursiva clássica e leve, de 20–24 px, espaçamento discreto de .035em e tom marfim, substitui a blackletter UnifrakturMaguntia. A fonte acompanha os títulos e o lema do menu, sem download de fonte adicional. O arquivo original anterior e sua licença foram preservados no arquivo privado de referências. A distribuição lateral e o cabeçalho compacto do telefone são preservados.

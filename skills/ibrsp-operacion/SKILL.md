@@ -5,6 +5,10 @@ description: Automatizar diagnóstico, desarrollo, verificación, preparación e
 
 # IBRSP · Operación
 
+Pedidos recebidos usa /oracao/recebidos y sus rutas /imprimir y /pdf. Autorizar con canManageContent efectivo antes de consultar datos, preservando la vista Membro. Búsqueda, situación y audiencia se aplican juntos y a todas las páginas exportadas; las respuestas archivadas quedan fuera. El cambio a vista miembro desde la gestión vuelve a Orações con la situación permitida. No hay migración para esta pantalla: empaquetar con scripts/package-activities-update.py --code-only, incluida prayers/received.blade.php, después de build/Blade y pruebas de acceso/exportación.
+
+La cabecera sticky se comparte por layouts/app y app.css; app.js mide su altura con ResizeObserver para las anclas. Comprobar logo/hamburguesa y navegación del menú después de scroll en móvil, restaurar viewport y cerrar las pruebas locales. Preservar los datos del servidor al publicar ambos cambios.
+
 El telón de acceso se activa con un flash de sesión después de autenticar y se consume en el primer layout privado, conservando el destino solicitado. No activarlo al enviar credenciales sin validar ni al cambiar Admin/Membro. El paquete --entry-only incluye controlador de sesión, layouts guest/app, CSS/JS, avisos y build; siempre sin banco o .env. El lema usa Georgia local en cursiva, sin descarga de fuentes. Comprobar acceso correcto/incorrecto, no repetición y movimiento reducido al cambiar esta experiencia.
 
 Los formularios de oración e inscripción se presentan en diálogo modal con fondo semitransparente. La carga parcial y el envío JSON usan los mismos controladores y permisos que la página normal. Probar validación sin perder campos, archivos multipart, envío único, sesión vencida, cierre/teclado y retorno del foco. No crear actividades o pedidos ficticios en producción para probar; usar una base privada aislada para el ensayo completo.
@@ -13,7 +17,7 @@ El administrador genérico de revisión se llama Administrador IBRSP. Al prepara
 
 Para actualizar esta interfaz móvil, scripts/package-mobile-update.py empaqueta únicamente la lista explícita de código/vistas/build y la geometría privada de retratos ya instalada; excluye banco, .env y fotos. Construir antes con npm run build, comprobar las vistas Blade y aplicar fuera de public_html. Verificar el hash CSS nuevo, la cuenta Membro y las rutas privadas tras extraer. Conservar los cambios paralelos de otros chats y sus encuadres; consultar el estado actualizado antes de empaquetar.
 
-Para cambios limitados a la entrada, usar scripts/package-mobile-update.py --entry-only después del build: incluye solo guest.blade.php, login.blade.php, CSS y build, sin geometría privada ni otros módulos. El layout de invitado es compartido por recuperación, restablecimiento y errores; verificar esas páginas y el login Admin/Membro, sin cambiar contraseñas ni enviar correos de prueba reales.
+Para cambios limitados a la entrada, usar scripts/package-mobile-update.py --entry-only después del build: incluye controlador de sesión, layouts guest/app, login, CSS/JS, avisos y build, sin geometría privada, banco o .env. El layout de invitado es compartido por recuperación, restablecimiento y errores; verificar esas páginas y el login Admin/Membro, sin cambiar contraseñas ni enviar correos de prueba reales.
 
 Directorio: mantener paginate(40) y comprobar la búsqueda al cambiar de página. Los retratos usan geometría de encuadre privada en storage/app/private/membros/portrait-framing.json y app/Support/MemberPortraits.php; incluir ambos, la vista y el build al desplegar cambios de retratos. El JSON y las fotos quedan fuera de Git y public_html. No sustituir los originales ni la base para aplicar encuadres; sin configuración, la vista muestra la imagen completa.
 

@@ -2,6 +2,8 @@
 
 ## Trabalho local
 
+Gestão de oração: /oracao/recebidos e exportações /imprimir e /pdf exigem canManageContent efetivo; Membro e a vista Membro do Admin recebem 403. A consulta/exportação usa busca + situação + audiência e não inclui arquivados. Não há mudança de esquema. scripts/package-activities-update.py --code-only inclui controlador, rotas, vista received, relatório, alternância contextual e CSS/JS da cabecera sticky, sem banco, .env ou vendor. Exercitar formulários com base sintética isolada e verificar o estado real em Hostinger sem pedidos fictícios.
+
 Na raiz do projeto:
 
 ```powershell

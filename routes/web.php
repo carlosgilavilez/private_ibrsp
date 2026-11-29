@@ -52,6 +52,9 @@ Route::middleware(['auth', PrivateResponse::class])->group(function () {
     Route::delete('/formularios/{form}', [CommunityFormController::class, 'destroy']);
 
     Route::get('/oracao', [PrayerRequestController::class, 'index'])->name('prayers.index');
+    Route::get('/oracao/recebidos', [PrayerRequestController::class, 'received'])->name('prayers.received');
+    Route::get('/oracao/recebidos/imprimir', [PrayerRequestController::class, 'print'])->name('prayers.received.print');
+    Route::get('/oracao/recebidos/pdf', [PrayerRequestController::class, 'pdf'])->name('prayers.received.pdf');
     Route::get('/oracao/imprimir', [PrayerRequestController::class, 'print'])->name('prayers.print');
     Route::get('/oracao/pdf', [PrayerRequestController::class, 'pdf'])->name('prayers.pdf');
     Route::get('/oracao/novo', [PrayerRequestController::class, 'create'])->name('prayers.create');
