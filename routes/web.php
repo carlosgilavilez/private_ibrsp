@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\MuralController;
 use App\Http\Controllers\CommunityFormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FileController;
@@ -16,6 +18,9 @@ Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'logi
 
 Route::middleware(['auth', PrivateResponse::class])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/mural', [MuralController::class, 'index'])->name('wall.index');
+    Route::get('/mural/{announcement}/imagem', [MuralController::class, 'image'])->whereNumber('announcement')->name('wall.image');
+    Route::get('/calendario', CalendarController::class)->name('calendar.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -75,6 +80,11 @@ Route::middleware(['auth', PrivateResponse::class])->group(function () {
 });
 
 Route::middleware(['auth', PrivateResponse::class, PortalRole::class.':Admin|Administrador|Líder|Lider'])->group(function () {
+    Route::get('/mural/novo', [MuralController::class, 'create'])->name('wall.create');
+    Route::post('/mural', [MuralController::class, 'store'])->name('wall.store');
+    Route::get('/mural/{announcement}/editar', [MuralController::class, 'edit'])->name('wall.edit');
+    Route::put('/mural/{announcement}', [MuralController::class, 'update'])->name('wall.update');
+    Route::delete('/mural/{announcement}', [MuralController::class, 'destroy'])->name('wall.destroy');
     Route::get('/comunicados/novo', [AnnouncementController::class, 'create'])->name('announcements.create');
     Route::post('/comunicados', [AnnouncementController::class, 'store'])->name('announcements.store');
     Route::get('/comunicados/{announcement}/editar', [AnnouncementController::class, 'edit'])->name('announcements.edit');
@@ -96,3 +106,5 @@ Route::middleware(['auth', PrivateResponse::class, PortalRole::class.':Admin|Adm
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/mural/{announcement}', [MuralController::class, 'show'])->whereNumber('announcement')->middleware(['auth', PrivateResponse::class])->name('wall.show');

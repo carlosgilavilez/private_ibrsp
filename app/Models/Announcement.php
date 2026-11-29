@@ -10,11 +10,13 @@ class Announcement extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['user_id', 'title', 'body', 'pinned', 'published_at'];
+    public const KINDS = ['comunicado' => 'Comunicados', 'atividade' => 'Atividades', 'culto' => 'Cultos e pregações', 'link' => 'Links'];
+
+    protected $fillable = ['user_id', 'title', 'body', 'pinned', 'published_at', 'kind', 'external_url', 'cover_image_path', 'starts_at', 'ends_at', 'location'];
 
     protected function casts(): array
     {
-        return ['pinned' => 'boolean', 'published_at' => 'datetime'];
+        return ['pinned' => 'boolean', 'published_at' => 'datetime', 'starts_at' => 'datetime', 'ends_at' => 'datetime'];
     }
 
     public function user()

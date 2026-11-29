@@ -56,6 +56,16 @@ class MemberViewController extends Controller
         if (in_array($name, ['dashboard', 'profile.edit', 'announcements.index', 'membros.index', 'prayers.index', 'prayers.create', 'files.index', 'files.create', 'files.show', 'forms.index'], true)) {
             return $target;
         }
+        if (in_array($name, ['wall.index', 'calendar.index'], true)) {
+            return $target;
+        }
+        if (str_starts_with($name, 'wall.')) {
+            if ($user->canManageContent()) {
+                return $target;
+            }
+            $post = \App\Models\Announcement::find($route->parameter('announcement'));
+            return $name === 'wall.show' && $post?->published_at && $post->published_at->lte(now()) ? $target : route('wall.index', absolute: false);
+        }
         if (str_starts_with($name, 'membros.')) {
             return $user->canManageContent() && $name !== 'membros.photo' ? $target : route('membros.index', absolute: false);
         }

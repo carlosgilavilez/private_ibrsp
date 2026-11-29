@@ -20,7 +20,11 @@ audit = json.loads((root / 'storage/app/private/project-context/member-view-2026
 assert not audit['advisories'] and not audit['abandoned'], 'Review Composer audit before packaging'
 
 paths = [
-    'app/Models/User.php', 'app/Models/Member.php', 'app/Models/Arquivo.php',
+    'app/Models/User.php', 'app/Models/Member.php', 'app/Models/Arquivo.php', 'app/Models/Announcement.php',
+    'app/Http/Controllers/MuralController.php', 'app/Http/Controllers/CalendarController.php',
+    'app/Http/Controllers/AnnouncementController.php', 'app/Http/Controllers/DashboardController.php',
+    'app/Support/CommunityWall.php', 'app/Support/ChurchCalendar.php', 'app/Support/YouTubeLink.php',
+    'config/community.php', 'database/migrations/2026_11_29_000005_extend_announcements_for_wall_and_calendar.php',
     'app/Http/Controllers/ProfileController.php', 'app/Http/Controllers/UserController.php',
     'app/Http/Controllers/MembroController.php',
     'app/Http/Controllers/MemberViewController.php', 'app/Http/Middleware/PortalRole.php',
@@ -39,6 +43,10 @@ paths = [
     'resources/views/prayers/dialog.blade.php', 'resources/views/prayers/fields.blade.php',
     'resources/views/forms/dialog.blade.php', 'resources/views/forms/participation.blade.php',
     'resources/views/components/portal-form-dialog.blade.php',
+    'resources/views/components/icon.blade.php', 'resources/views/components/video-preview.blade.php',
+    'resources/views/wall/index.blade.php', 'resources/views/wall/show.blade.php',
+    'resources/views/wall/form.blade.php', 'resources/views/wall/fields.blade.php', 'resources/views/wall/dialog.blade.php',
+    'resources/views/calendar/index.blade.php', 'resources/views/files/show.blade.php', 'resources/views/files/index.blade.php',
     'resources/css/app.css', 'resources/js/app.js', 'resources/js/portal-forms.js',
 ]
 files = {'ibrsp-app/' + name: root / name for name in paths}
@@ -48,7 +56,7 @@ if include_vendor:
 files.update({'public_html/build/' + path.relative_to(root / 'public/build').as_posix(): path
               for path in (root / 'public/build').rglob('*') if path.is_file()})
 assert all(source.is_file() for source in files.values())
-assert all(not name.startswith(('ibrsp-app/storage/', 'ibrsp-app/database/')) and '.env' not in Path(name).name
+assert all(not name.startswith('ibrsp-app/storage/') and (not name.startswith('ibrsp-app/database/') or name.startswith('ibrsp-app/database/migrations/')) and '.env' not in Path(name).name
            and not name.endswith(('.sqlite', '.db')) for name in files)
 manifest = json.loads((root / 'public/build/manifest.json').read_text(encoding='utf-8'))
 css = manifest['resources/css/app.css']['file']

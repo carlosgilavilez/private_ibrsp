@@ -1,0 +1,1 @@
+<x-app-layout><div class="page-heading"><div><p class="eyebrow">Mural</p><h1>{{ $announcement->exists ? 'Editar publicação' : 'Nova publicação' }}</h1></div><a class="btn" href="{{ route('wall.index') }}">Voltar ao mural</a></div><div class="panel form-card">@include('wall.fields')</div></x-app-layout>

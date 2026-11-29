@@ -13,6 +13,7 @@ class AnnouncementController extends Controller
     {
         $search = trim((string) $request->query('search'));
         $announcements = Announcement::visibleTo($request->user())->with('user')
+            ->where('kind', 'comunicado')
             ->when($search, fn ($q) => $q->where(fn ($q) => $q->where('title', 'like', '%'.$search.'%')->orWhere('body', 'like', '%'.$search.'%')))
             ->orderByDesc('pinned')->latest('published_at')->paginate(10)->withQueryString();
 

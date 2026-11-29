@@ -12,6 +12,32 @@ Alpine.start();
 mountFilePreviews();
 mountPortalForms();
 
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-video-play]');
+    if (!button || !/^[A-Za-z0-9_-]{11}$/.test(button.dataset.videoPlay)) return;
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.videoPlay}`;
+    frame.title = button.getAttribute('aria-label') || 'Pregação no YouTube';
+    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    button.replaceWith(frame);
+});
+
+document.addEventListener('error', event => {
+    if (event.target.matches?.('[data-video-thumbnail]')) event.target.hidden = true;
+}, true);
+document.addEventListener('change', event => {
+    const input = event.target;
+    if (!input.matches('[data-cover-input]') || !input.files?.[0]) return;
+    const image = input.closest('form')?.querySelector('[data-cover-preview]');
+    if (!image || !['image/jpeg','image/png','image/webp'].includes(input.files[0].type)) return;
+    const url = URL.createObjectURL(input.files[0]);
+    image.addEventListener('load', () => URL.revokeObjectURL(url), {once:true});
+    image.src = url;
+    image.hidden = false;
+});
+
 const portalTopbar = document.querySelector('.portal-topbar');
 if (portalTopbar) {
     let compact = false;

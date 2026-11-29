@@ -10,7 +10,10 @@
 @if($file->series)<p class="help">{{ $file->series }}</p>
 @endif
 @if($file->lesson_date)<p class="help">Aula de {{ $file->lesson_date->format('d/m/Y') }}</p>
-@endif<p class="muted" style="margin-top:14px">{{ Str::limit($file->description,140) }}</p><div class="card-actions"><a class="btn" href="{{ route('files.show',$file) }}">{{ $file->path ? 'Pré-visualizar' : 'Abrir material' }}</a></div></article>
+@endif
+@if($file->external_url)<x-video-preview :url="$file->external_url" :title="$file->name"/>
+@elseif(\App\Support\FilePreview::kind($file->path)==='image')<a class="wall-cover" href="{{ route('files.show',$file) }}"><img src="{{ route('files.preview',$file) }}" alt="{{ $file->name }}" loading="lazy" decoding="async"></a>@endif
+<p class="muted" style="margin-top:14px">{{ Str::limit($file->description,140) }}</p><div class="card-actions"><a class="btn" href="{{ route('files.show',$file) }}">Ver detalhes</a>@if($file->external_url)<a class="text-link" href="{{ $file->external_url }}" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>@endif</div></article>
         @empty<div class="empty full"><h2>A biblioteca está pronta para receber materiais</h2><p>Os arquivos e os links adicionados aparecerão aqui.</p></div>
 @endforelse
     </div><div class="pagination">{{ $files->links() }}</div>

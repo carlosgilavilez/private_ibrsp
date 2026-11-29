@@ -12,5 +12,6 @@
 @csrf @method('DELETE')<button class="btn btn-danger">Arquivar material</button></form>
 @endif
     </div></div>
+    @if($file->external_url)<x-video-preview :url="$file->external_url" :title="$file->name"/>@endif
     @if($file->path && $file->disk==='local')<x-file-preview :path="$file->path" :url="route('files.preview',$file)" :title="$file->name"/>@endif
 </x-app-layout>
