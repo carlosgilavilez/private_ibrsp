@@ -11,7 +11,7 @@ Conservar la nueva preferencia minimalista, incluida la entrada con poco texto, 
 
 La tarjeta central de acceso fue rechazada por Carlos: sustituir esa instrucción anterior por la distribución lateral original, formulario a la derecha y panel verde/logo a la izquierda. Registrar minimalismo como reducción de texto en esa estructura; no presentar la versión centrada como aprobada.
 
-Conservar las preferencias del lema gótico «Soli Deo Gloria» y del telón con degradado al entrar con éxito. Registrar carga local/licencia de la fuente, verificación visual, apertura única después de autenticar y respeto del movimiento reducido; separar comportamiento probado de publicación comprobada.
+Conservar la corrección vigente del lema «Soli Deo Gloria»: menos gótico para armonizar, con serif clásica ligera en cursiva; sustituye la blackletter anterior. Mantener el telón con degradado al entrar con éxito. Registrar verificación visual, apertura única después de autenticar y respeto del movimiento reducido; separar comportamiento probado de publicación comprobada.
 
 Conservar la corrección de identidad: las cuentas genéricas de revisión usan nombres genéricos, con Administrador IBRSP para la cuenta administrativa. Al registrar una corrección, distinguir nombre de la cuenta, autoría relacionada y ficha real del directorio; no sustituir datos reales ni publicar credenciales.
 

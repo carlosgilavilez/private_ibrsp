@@ -2,7 +2,7 @@
 
 ## Prioridade definida por Carlos
 
-28/11/2026: «Soli Deo Gloria» mais elegante, em estilo gótico legível; fonte local com licença preservada. Depois do acesso bem-sucedido, revelar o portal com uma cortina no mesmo degradê de fundo. Abertura breve, sem repetição na navegação, com opção de movimento reduzido respeitada. Conservar a entrada lateral aprovada.
+28/11/2026, correção vigente: «Soli Deo Gloria» deve ser menos gótico para harmonizar com o portal; serif clássica leve em cursiva substitui a blackletter intensa anterior. Depois do acesso bem-sucedido, revelar o portal com uma cortina no mesmo degradê de fundo. Abertura breve, sem repetição na navegação, com opção de movimento reduzido respeitada. Conservar a entrada lateral aprovada.
 
 28/11/2026: o botão Admin/Membro conserva a página/módulo atual em ambas as direções, incluindo filtros, paginação e âncora. Não redirecionar sempre ao início. Se a página de gestão não existir para membros, escolher a vista permitida do mesmo módulo; preservar privacidade. Usuários e acessos remete ao perfil próprio no modo membro.
 

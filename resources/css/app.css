@@ -2,14 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-    font-family:'UnifrakturMaguntia';
-    src:url('../fonts/UnifrakturMaguntia-Book.ttf') format('truetype');
-    font-style:normal;
-    font-weight:400;
-    font-display:swap;
-}
-
 :root { --green:#43583d; --green-dark:#293d2b; --sage:#7a8c73; --sage-light:#edf0eb; --gold:#efbf00; --ink:#263329; --muted:#656d67; --line:#dcdedc; --surface:#f3f4f3; --neutral:#e9ece9; --brand-gradient:linear-gradient(104deg, rgb(84,92,61) 0%, rgba(97,122,74,.83) 37%, rgba(96,120,73,.66) 53%, rgba(92,111,69,.89) 74%, rgb(84,92,61) 100%); }
 [x-cloak] { display:none!important; }
 [hidden] { display:none!important; }
@@ -289,7 +281,7 @@ input[type=checkbox],input[type=radio] { color:var(--green); border-color:#a6b39
 
 .guest-lateral .guest-brand h2 { margin:0; font-size:clamp(2.1rem,3.6vw,3.4rem); }
 .guest-lateral h1 { font-size:2.1rem; }
-.guest-lateral .brand-footer { font-family:'UnifrakturMaguntia',Georgia,serif; font-size:clamp(1.75rem,2.1vw,2.125rem); font-style:normal; font-weight:400; line-height:1.4; color:#f5f3e9; }
+.guest-lateral .brand-footer { font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.25rem,1.6vw,1.5rem); font-style:italic; font-weight:400; letter-spacing:.035em; line-height:1.6; color:#f5f3e9; }
 .login-review { margin-top:8px; color:var(--muted); font-size:.8125rem; line-height:1.6; }
 .guest-lateral .login-card form { margin-top:24px; }
 .login-options { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 14px; font-size:.8125rem; }

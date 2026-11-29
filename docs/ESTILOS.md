@@ -2,11 +2,13 @@
 
 ## Lema e abertura do portal — 28/11/2026
 
-Carlos pediu «Soli Deo Gloria» mais elegante, sugerindo estilo gótico, e uma abertura como cortina do mesmo degradê após entrar com sucesso. UnifrakturMaguntia Book fica restrita ao lema latino do painel de acesso, em 28–34 px e tom marfim; o formulário e os textos mantêm as fontes existentes. TTF original local de Google Fonts, licença SIL OFL 1.1 em public/licenses/UnifrakturMaguntia-OFL.txt, sem consulta a serviços de fontes durante o uso. A distribuição lateral e o cabeçalho compacto do telefone são preservados.
+Carlos corrigiu o lema: menos gótico para não destoar. Georgia em cursiva clássica e leve, de 20–24 px, espaçamento discreto de .035em e tom marfim, substitui a blackletter UnifrakturMaguntia. A fonte acompanha os títulos e o lema do menu, sem download de fonte adicional. O arquivo original anterior e sua licença foram preservados no arquivo privado de referências. A distribuição lateral e o cabeçalho compacto do telefone são preservados.
 
 A cortina cobre a tela com duas metades do degradê original e abre lateralmente em 900 ms, apenas após autenticação bem-sucedida. O flash é consumido no primeiro layout privado; navegação normal e erros de senha não o ativam. Camada decorativa, sem foco ou bloqueio de controles; CSS a oculta no final mesmo sem JavaScript. A preferência por movimento reduzido suprime a animação. Não introduzir espera artificial, texto de carregamento ou efeitos nos outros módulos.
 
-Publicado e verificado no Hostinger: fonte carregada e capturas de lema/acesso/cortina em abertura inspecionadas. Medidas em 1440×900, 768×1024, 390×844 e 844×390 sem transbordamento; Admin em 390 px e Membro em 1440 px entraram com cortina, sem repetição ao navegar/recarregar. Login inválido não a exibiu. Regra de movimento reduzido conferida no CSS remoto; a preferência do sistema não foi emulada. Evidências privadas em project-context/entry-motion-20261128.
+Correção tipográfica publicada e verificada no Hostinger: CSS app-CUwRmype.css, Georgia italic, 23,04 px em 1440 e 20 px em 1024/768; oculto em 390 px. As quatro larguras foram medidas sem transbordamento horizontal e a captura de escritorio foi inspecionada. Build Vite passou; nenhuma lógica de acesso foi alterada nesta correção. Evidências privadas em project-context/motto-soft-20261128.
+
+A cortina foi verificada na etapa anterior em 390/1440 px, incluindo captura da abertura, ausência em login inválido/navegação/recarga e destino solicitado preservado. Regra de movimento reduzido conferida no CSS remoto; a preferência do sistema não foi emulada. Evidências dessa etapa em project-context/entry-motion-20261128.
 
 A fonte visual é a web existente https://reformadasp.org/, lida no navegador em 27/11/2026. Não utilizar a identidade de Igreja Palma. O logo local está em `public/images/logo-ibrsp.png`; `public/images/icono.jpg` é o ícone existente.
 
